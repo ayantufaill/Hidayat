@@ -30,7 +30,7 @@ function Hero() {
   const navigate = useNavigate()
   const { role } = useRole()
   return (
-    <section className="relative min-h-[50vh] lg:min-h-[600px] flex items-center overflow-hidden bg-white pt-2 sm:pt-4">
+    <section className="relative min-h-[50vh] lg:min-h-[560px] flex items-center overflow-hidden bg-white py-6 sm:py-8 lg:py-10">
       {/* Mobile background */}
       <div className="absolute inset-0 lg:hidden pointer-events-none z-0">
         <img src="/assets/open.webp" alt="" className="absolute inset-0 w-full h-full object-cover opacity-10" />
@@ -50,7 +50,7 @@ function Hero() {
         <div className="w-full h-full bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary-200/30 via-transparent to-transparent" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 py-12 lg:py-0">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10 py-6 lg:py-0">
         {/* LEFT CONTENT */}
         <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-center lg:text-left">
           <div className="inline-flex items-center space-x-2 bg-primary-50 text-primary-700 px-3 sm:px-4 py-1 rounded-full border border-primary-200">
@@ -691,9 +691,7 @@ export default function HomePage() {
         structuredData={homeStructuredData}
       />
       <PublicTopNav />
-      <div className="pt-[57px] sm:pt-[65px]">
-        <Hero />
-      </div>
+      <Hero />
 
       <Vision />
 

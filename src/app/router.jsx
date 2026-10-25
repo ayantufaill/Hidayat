@@ -55,7 +55,7 @@ function PublicShell({ children }) {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <PublicTopNav />
-      <main className="flex-1 pt-[57px] sm:pt-[65px]">
+      <main className="flex-1">
         {children}
       </main>
     </div>

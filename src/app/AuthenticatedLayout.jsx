@@ -107,14 +107,28 @@ export default function AuthenticatedLayout({ children }) {
 
   return (
     <div className="min-h-screen flex bg-neutral-50/80 dark:bg-[#070d0a] text-neutral-900 dark:text-neutral-100 overflow-x-hidden font-sans transition-colors duration-200">
-      {/* Desktop SideNav (fixed sticky on left) */}
-      <div className="hidden md:block flex-shrink-0 sticky top-0 h-screen z-30">
+      {/* Desktop SideNav (fixed to viewport so you never scroll past it) */}
+      <div
+        className={cn(
+          'hidden md:block flex-shrink-0 fixed top-0 left-0 h-screen z-30 transition-all duration-300 ease-in-out',
+          collapsed ? 'w-[72px]' : 'w-[270px]'
+        )}
+      >
         <SideNav
           collapsed={collapsed}
           onToggleCollapse={toggleCollapse}
           isMobile={false}
         />
       </div>
+
+      {/* Spacer to preserve document flow for fixed sidebar */}
+      <div
+        className={cn(
+          'hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out',
+          collapsed ? 'w-[72px]' : 'w-[270px]'
+        )}
+        aria-hidden="true"
+      />
 
       {/* Mobile Drawer Backdrop and SideNav */}
       <AnimatePresence>
