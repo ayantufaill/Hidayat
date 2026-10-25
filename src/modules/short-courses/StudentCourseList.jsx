@@ -1,14 +1,15 @@
 import { useState, useEffect, useMemo } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useRole } from '../../app/RoleProvider'
 import { GraduationCap, Search, Signal, Landmark, Sparkles, CheckCircle2, Clock } from 'lucide-react'
 import { Button, Input, Badge, EmptyState, Spinner, CourseGridSkeleton } from '../../shared/ui'
 import { Helmet } from 'react-helmet-async'
-import { WhatsAppButton } from '../../shared/WhatsAppButton'
 import { generateCourseSchema } from '../fatwa-platform/utils/structuredData'
 import { personalBrandingCourse } from './data/personalBrandingCourse'
 
 export function StudentCourseList({ onSelectCourse }) {
+  const navigate = useNavigate()
   const { userId, role } = useRole()
   const isAdmin = role === 'admin'
   const [courses, setCourses] = useState([])
@@ -200,7 +201,10 @@ export function StudentCourseList({ onSelectCourse }) {
             return (
               <div
                 key={course.id}
-                onClick={() => onSelectCourse(course)}
+                onClick={() => {
+                  if (onSelectCourse) onSelectCourse(course)
+                  navigate(`/short-courses/${course.id}`)
+                }}
                 className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1 cursor-pointer"
               >
                 {/* Thumbnail */}
@@ -263,18 +267,6 @@ export function StudentCourseList({ onSelectCourse }) {
                       {course.is_free ? 'Free' : `$${course.fee}`}
                     </span>
                   </div>
-
-                  {/* WhatsApp CTA Button if not enrolled */}
-                  {!isEnrolled && !isPending && (
-                    <div className="pt-3">
-                      <WhatsAppButton
-                        message={`Hi, I'm interested in enrolling in ${course.title}`}
-                        label="Enroll via WhatsApp"
-                        className="w-full justify-center text-xs py-2 px-3 font-semibold shadow-none border border-[#25D366]/20"
-                        onClick={(e) => e.stopPropagation()}
-                      />
-                    </div>
-                  )}
                 </div>
               </div>
             )

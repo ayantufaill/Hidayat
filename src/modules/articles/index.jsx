@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, useNavigate, useParams, Navigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useRole } from '../../app/RoleProvider'
 import ReactQuill from 'react-quill'
@@ -7,17 +8,16 @@ import { Search, Plus, ArrowLeft, Image, CloudUpload, FileText, Download, User }
 import { Button, Input, Textarea, Label, EmptyState, Spinner, buttonVariants, CourseGridSkeleton } from '../../shared/ui'
 import SEOHead from '../fatwa-platform/components/SEOHead'
 
-export default function ArticlesPage() {
+function ArticlesList() {
   const { role } = useRole()
   const isAdmin = role === 'admin'
+  const navigate = useNavigate()
 
   const [articles, setArticles] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [categories, setCategories] = useState([])
-  const [selectedArticle, setSelectedArticle] = useState(null)
-  const [showForm, setShowForm] = useState(false)
 
   useEffect(() => { loadArticles() }, [])
 
@@ -47,14 +47,6 @@ export default function ArticlesPage() {
     return true
   })
 
-  if (showForm && isAdmin) {
-    return <ArticleForm onComplete={() => { setShowForm(false); loadArticles() }} onCancel={() => setShowForm(false)} />
-  }
-
-  if (selectedArticle) {
-    return <ArticleDetail article={selectedArticle} onBack={() => setSelectedArticle(null)} />
-  }
-
   return (
     <div className="bg-neutral-50 min-h-screen">
       <SEOHead
@@ -74,7 +66,7 @@ export default function ArticlesPage() {
             </p>
           </div>
           {isAdmin && (
-            <Button onClick={() => setShowForm(true)} className="shrink-0">
+            <Button onClick={() => navigate('/articles/new')} className="shrink-0">
               <Plus className="w-5 h-5 mr-2" />
               Add Article
             </Button>
@@ -118,12 +110,85 @@ export default function ArticlesPage() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map(article => (
-              <ArticleCard key={article.id} article={article} onClick={() => setSelectedArticle(article)} />
+              <ArticleCard key={article.id} article={article} onClick={() => navigate(`/articles/${article.id}`)} />
             ))}
           </div>
         )}
       </section>
     </div>
+  )
+}
+
+function ArticleDetailRoute() {
+  const { id } = useParams()
+  const navigate = useNavigate()
+  const [article, setArticle] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    const load = async () => {
+      setLoading(true)
+      const { data } = await supabase
+        .from('articles')
+        .select('*')
+        .eq('id', id)
+        .maybeSingle()
+
+      if (mounted) {
+        setArticle(data)
+        setLoading(false)
+      }
+    }
+    load()
+    return () => { mounted = false }
+  }, [id])
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-neutral-50 flex items-center justify-center">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  if (!article) {
+    return (
+      <div className="min-h-screen bg-neutral-50 flex flex-col items-center justify-center p-8 text-center">
+        <h2 className="font-serif text-2xl font-bold text-gray-800 mb-2">Article Not Found</h2>
+        <p className="text-gray-500 mb-6 text-sm">The article you are looking for may have been moved or unpublished.</p>
+        <Button variant="primary" onClick={() => navigate('/articles')}>
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Back to Articles
+        </Button>
+      </div>
+    )
+  }
+
+  return <ArticleDetail article={article} onBack={() => navigate('/articles')} />
+}
+
+function ArticleFormRoute() {
+  const navigate = useNavigate()
+  const { role } = useRole()
+  if (role !== 'admin') {
+    return <Navigate to="/articles" replace />
+  }
+  return (
+    <ArticleForm
+      onComplete={() => navigate('/articles')}
+      onCancel={() => navigate('/articles')}
+    />
+  )
+}
+
+export default function ArticlesPage() {
+  return (
+    <Routes>
+      <Route path="new" element={<ArticleFormRoute />} />
+      <Route path=":id" element={<ArticleDetailRoute />} />
+      <Route index element={<ArticlesList />} />
+    </Routes>
   )
 }
 

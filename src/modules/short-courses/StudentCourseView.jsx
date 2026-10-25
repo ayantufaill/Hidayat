@@ -1,10 +1,9 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useParams, useNavigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useRole } from '../../app/RoleProvider'
 import { Button, Input, Label, Spinner, Modal } from '../../shared/ui'
 import { Helmet } from 'react-helmet-async'
-import { WhatsAppButton } from '../../shared/WhatsAppButton'
 import { generateCourseSchema } from '../fatwa-platform/utils/structuredData'
 import { getCourseQuizzes, getStudentAttempts } from './services/quizService'
 import { QuizTaker } from './components/QuizTaker'
@@ -43,7 +42,7 @@ function getYouTubeId(url) {
     const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`)
     const v = parsed.searchParams.get('v')
     if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v
-  } catch {}
+  } catch { }
 
   return null
 }
@@ -172,7 +171,7 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
     return () => {
       stopTracking()
       if (playerRef.current && playerRef.current.destroy) {
-        try { playerRef.current.destroy() } catch {}
+        try { playerRef.current.destroy() } catch { }
       }
       playerRef.current = null
     }
@@ -201,7 +200,7 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
             handleWatchComplete()
           }
         }
-      } catch {}
+      } catch { }
     }, 15000) // Save every 15 seconds
   }
 
@@ -362,22 +361,20 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
               <button
                 type="button"
                 onClick={() => setPaymentMethod('easypaisa')}
-                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${
-                  paymentMethod === 'easypaisa'
-                    ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
-                    : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
-                }`}
+                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${paymentMethod === 'easypaisa'
+                  ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
+                  : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
+                  }`}
               >
                 EasyPaisa
               </button>
               <button
                 type="button"
                 onClick={() => setPaymentMethod('nayapay')}
-                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${
-                  paymentMethod === 'nayapay'
-                    ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300'
-                    : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
-                }`}
+                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${paymentMethod === 'nayapay'
+                  ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300'
+                  : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
+                  }`}
               >
                 NayaPay
               </button>
@@ -533,9 +530,14 @@ function LectureDetails({ lecture, courseId, studentId, enrolled }) {
 }
 
 // ─── Main Component ──────────────────────────────────────────
-export function StudentCourseView({ course, onBack }) {
+export function StudentCourseView({ course: propCourse, onBack }) {
+  const { courseId: paramCourseId, lectureId: paramLectureId } = useParams()
+  const navigate = useNavigate()
   const { userId, role } = useRole()
   const isAdmin = role === 'admin'
+
+  const [course, setCourse] = useState(propCourse || null)
+  const [courseLoading, setCourseLoading] = useState(!propCourse)
   const [sections, setSections] = useState([])
   const [activeLecture, setActiveLecture] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -556,8 +558,60 @@ export function StudentCourseView({ course, onBack }) {
   const [invoice, setInvoice] = useState(null)
   const [studentId, setStudentId] = useState(null)
 
-  // Check enrollment + load curriculum
+  // If course was not passed via props, fetch it using paramCourseId
   useEffect(() => {
+    if (propCourse) {
+      setCourse(propCourse)
+      setCourseLoading(false)
+      return
+    }
+
+    if (!paramCourseId) {
+      setCourseLoading(false)
+      return
+    }
+
+    let mounted = true
+    const loadCourseData = async () => {
+      setCourseLoading(true)
+      if (paramCourseId === personalBrandingCourse.id || paramCourseId === 'a1000000-0000-0000-0000-000000000001') {
+        if (mounted) {
+          setCourse(personalBrandingCourse)
+          setCourseLoading(false)
+        }
+        return
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from('short_courses')
+          .select(`id, title, subtitle, description, thumbnail_url, level,
+                   category, language, is_free, fee, learning_objectives, tags, promo_video_url, requirements,
+                   profiles:created_by(full_name)`)
+          .eq('id', paramCourseId)
+          .maybeSingle()
+
+        if (data && mounted) {
+          setCourse(data)
+        } else if (mounted) {
+          setCourse(personalBrandingCourse)
+        }
+      } catch (err) {
+        console.error('Failed to load course details:', err)
+        if (mounted) setCourse(personalBrandingCourse)
+      } finally {
+        if (mounted) setCourseLoading(false)
+      }
+    }
+
+    loadCourseData()
+    return () => { mounted = false }
+  }, [propCourse, paramCourseId])
+
+  // Check enrollment + load curriculum when course is loaded
+  useEffect(() => {
+    if (!course?.id) return
+
     const init = async () => {
       setLoading(true)
       setCheckingEnrollment(true)
@@ -625,15 +679,50 @@ export function StudentCourseView({ course, onBack }) {
           }))
           setSections(enriched)
 
-          if (enriched[0]) {
+          // Find target lecture based on paramLectureId or default to first
+          let targetLecture = null
+          let targetSectionId = enriched[0]?.id
+          if (paramLectureId) {
+            for (const s of enriched) {
+              const found = s.lectures.find(l => l.id === paramLectureId)
+              if (found) {
+                targetLecture = found
+                targetSectionId = s.id
+                break
+              }
+            }
+          }
+
+          if (targetLecture) {
+            setActiveLecture(targetLecture)
+            setOpenSections({ [targetSectionId]: true })
+          } else if (enriched[0]) {
             setOpenSections({ [enriched[0].id]: true })
             if (enriched[0].lectures[0]) setActiveLecture(enriched[0].lectures[0])
           }
         } else if (course.id === personalBrandingCourse.id || course.title?.includes('Personal Branding')) {
           setSections(personalBrandingCourse.sections)
-          setOpenSections({ [personalBrandingCourse.sections[0].id]: true })
-          if (personalBrandingCourse.sections[0]?.lectures[0]) {
-            setActiveLecture(personalBrandingCourse.sections[0].lectures[0])
+          let targetLecture = null
+          let targetSectionId = personalBrandingCourse.sections[0]?.id
+          if (paramLectureId) {
+            for (const s of personalBrandingCourse.sections) {
+              const found = s.lectures.find(l => l.id === paramLectureId)
+              if (found) {
+                targetLecture = found
+                targetSectionId = s.id
+                break
+              }
+            }
+          }
+
+          if (targetLecture) {
+            setActiveLecture(targetLecture)
+            setOpenSections({ [targetSectionId]: true })
+          } else {
+            setOpenSections({ [personalBrandingCourse.sections[0].id]: true })
+            if (personalBrandingCourse.sections[0]?.lectures[0]) {
+              setActiveLecture(personalBrandingCourse.sections[0].lectures[0])
+            }
           }
         }
       } catch (err) {
@@ -649,10 +738,27 @@ export function StudentCourseView({ course, onBack }) {
       finally { setLoading(false) }
     }
     init()
-  }, [course.id, userId])
+  }, [course?.id, userId])
+
+  // Sync active lecture when URL paramLectureId changes (e.g. browser back/forward)
+  useEffect(() => {
+    if (!paramLectureId || sections.length === 0) return
+    for (const section of sections) {
+      const found = section.lectures?.find(l => l.id === paramLectureId)
+      if (found && found.id !== activeLecture?.id) {
+        setActiveLecture(found)
+        setOpenSections(prev => ({ ...prev, [section.id]: true }))
+        break
+      }
+    }
+  }, [paramLectureId, sections])
 
   const handleEnroll = () => {
     if (enrolling || pendingEnrollment || enrolled) return
+    if (!userId) {
+      setEnrollError('Please log in before enrolling.')
+      return
+    }
     if (!course.is_free && course.fee) {
       setShowPaywall(true)
     } else {
@@ -662,15 +768,40 @@ export function StudentCourseView({ course, onBack }) {
 
   const enrollFree = async () => {
     setEnrolling(true); setEnrollError(null)
+    if (!userId) {
+      setEnrollError('Please log in before enrolling.')
+      setEnrolling(false)
+      return
+    }
     try {
-      const { data: studentRow, error: sErr } = await supabase
+      let { data: studentRow } = await supabase
         .from('students')
         .select('id')
         .eq('profile_id', userId)
-        .single()
+        .maybeSingle()
 
-      if (sErr || !studentRow) {
-        throw new Error('No student record found for your account. Please contact an administrator.')
+      if (!studentRow) {
+        // Automatically create a student record for authenticated user if not existing
+        const enrollmentNum = 'STD-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 90000 + 10000)
+        const { data: newStudent } = await supabase
+          .from('students')
+          .insert({
+            profile_id: userId,
+            enrollment_number: enrollmentNum,
+            status: 'active',
+            enrollment_date: new Date().toISOString().split('T')[0],
+          })
+          .select('id')
+          .maybeSingle()
+
+        if (newStudent) {
+          studentRow = newStudent
+          setStudentId(newStudent.id)
+        }
+      }
+
+      if (!studentRow) {
+        throw new Error('Please log in before enrolling.')
       }
 
       const { data: existing } = await supabase
@@ -714,9 +845,33 @@ export function StudentCourseView({ course, onBack }) {
 
   const handlePaymentSubmit = async ({ transactionId, paymentMethod }) => {
     setPaymentSubmitting(true); setPaymentError(null)
+    if (!userId) {
+      setPaymentError('Please log in before enrolling.')
+      setPaymentSubmitting(false)
+      return
+    }
     try {
-      const sid = studentId || (await supabase.from('students').select('id').eq('profile_id', userId).single()).data?.id
-      if (!sid) throw new Error('No student record found.')
+      let sid = studentId
+      if (!sid) {
+        const { data: sRow } = await supabase.from('students').select('id').eq('profile_id', userId).maybeSingle()
+        if (sRow) {
+          sid = sRow.id
+        } else {
+          const enrollmentNum = 'STD-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 90000 + 10000)
+          const { data: newS } = await supabase
+            .from('students')
+            .insert({
+              profile_id: userId,
+              enrollment_number: enrollmentNum,
+              status: 'active',
+              enrollment_date: new Date().toISOString().split('T')[0],
+            })
+            .select('id')
+            .maybeSingle()
+          if (newS) sid = newS.id
+        }
+      }
+      if (!sid) throw new Error('Please log in before enrolling.')
 
       let enrollmentId
       const { data: existing } = await supabase
@@ -839,8 +994,29 @@ export function StudentCourseView({ course, onBack }) {
 
   const handleLectureClick = (lecture) => {
     setActiveLecture(lecture)
+    if (course?.id) {
+      navigate(`/short-courses/${course.id}/${lecture.id}`)
+    }
   }
 
+  const handleBack = () => {
+    if (onBack) {
+      onBack()
+    } else {
+      navigate('/short-courses')
+    }
+  }
+
+  if (courseLoading || !course) {
+    return (
+      <div className="min-h-screen bg-gray-50 flex items-center justify-center p-8">
+        <div className="text-center space-y-3">
+          <Spinner size="lg" />
+          <p className="text-sm text-neutral-500">Loading course curriculum…</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -864,16 +1040,24 @@ export function StudentCourseView({ course, onBack }) {
 
       {/* Back bar */}
       <div className="bg-white border-b border-neutral-200 px-4 sm:px-6 py-2 sm:py-3 flex items-center gap-2 sm:gap-3 overflow-x-auto">
-        <Button variant="ghost" size="sm" onClick={onBack}>← Back to Courses</Button>
+        <Button variant="ghost" size="sm" onClick={handleBack}>← Back to Courses</Button>
         <span className="text-gray-300">|</span>
         <span className="text-xs sm:text-sm text-gray-600 font-medium truncate max-w-[150px] sm:max-w-none">{course.title}</span>
+        {isAdmin && (
+          <Link
+            to={`/short-courses/manage/${course.id}`}
+            className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-colors ml-2 whitespace-nowrap"
+          >
+            ⚙️ Manage
+          </Link>
+        )}
         {(enrolled || isAdmin) && (
-          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">
+          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 whitespace-nowrap">
             {isAdmin && !enrolled ? '🛡️ Admin Access' : '✓ Enrolled'}
           </span>
         )}
         {pendingEnrollment && !enrolled && !isAdmin && (
-          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700">⏳ Pending Approval</span>
+          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 whitespace-nowrap">⏳ Pending Approval</span>
         )}
       </div>
 
@@ -920,7 +1104,24 @@ export function StudentCourseView({ course, onBack }) {
             </div>
           )}
 
-          {enrollError && <div className="bg-error-light text-error-dark rounded-lg p-4 text-sm">{enrollError}</div>}
+          {enrollError && (
+            <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-xl p-4 text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <span className="text-lg">🔒</span>
+                <span>{enrollError}</span>
+              </div>
+              {!userId && (
+                <Button
+                  variant="primary"
+                  size="sm"
+                  onClick={() => navigate('/login?redirect=' + encodeURIComponent(window.location.pathname))}
+                  className="shrink-0 font-semibold"
+                >
+                  Log In to Enroll
+                </Button>
+              )}
+            </div>
+          )}
           {enrollSuccess && (
             <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-sm text-green-700">
               {invoice
@@ -943,7 +1144,7 @@ export function StudentCourseView({ course, onBack }) {
                   courseId={course.id}
                   lectureId={activeLecture.id}
                   studentId={studentId}
-                  onComplete={() => {/* progress updated automatically */}}
+                  onComplete={() => {/* progress updated automatically */ }}
                 />
               ) : (
                 <div className="aspect-video bg-neutral-900 rounded-2xl flex items-center justify-center relative overflow-hidden border border-neutral-800">
@@ -1064,8 +1265,8 @@ export function StudentCourseView({ course, onBack }) {
         <div className="lg:col-span-1">
           {/* Enroll CTA card */}
           {!checkingEnrollment && !enrolled && !pendingEnrollment && !isAdmin && (
-            <div className="bg-white rounded-xl border border-neutral-200 shadow-sm p-4 sm:p-5 mb-4 lg:sticky lg:top-6 z-10">
-              <div className="text-center mb-3">
+            <div className="bg-white rounded-xl border border-neutral-200 shadow-sm p-4 sm:p-5 mb-4 lg:sticky lg:top-6 z-10 space-y-3">
+              <div className="text-center mb-1">
                 <span className="font-serif text-2xl font-bold text-primary">
                   {course.is_free ? 'Free' : `Rs. ${course.fee}`}
                 </span>
@@ -1073,14 +1274,22 @@ export function StudentCourseView({ course, onBack }) {
               <Button variant="primary" className="w-full py-3 font-bold" onClick={handleEnroll} disabled={enrolling || pendingEnrollment}>
                 {enrolling ? 'Enrolling…' : 'Enroll Now'}
               </Button>
-              <div className="mt-3">
-                <WhatsAppButton
-                  message={`Hi, I'm interested in enrolling in ${course.title}`}
-                  label="Enroll via WhatsApp"
-                  className="w-full justify-center text-sm py-2.5 px-4 font-bold shadow-none"
-                />
-              </div>
-              <p className="text-[10px] text-gray-400 text-center mt-2">Full access to all lectures and materials</p>
+              {enrollError && (
+                <div className="p-3 bg-amber-50 border border-amber-200 text-amber-900 rounded-lg text-xs space-y-2">
+                  <p>{enrollError}</p>
+                  {!userId && (
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      className="w-full text-xs py-1.5 font-semibold"
+                      onClick={() => navigate('/login?redirect=' + encodeURIComponent(window.location.pathname))}
+                    >
+                      Log In to Enroll
+                    </Button>
+                  )}
+                </div>
+              )}
+              <p className="text-[10px] text-gray-400 text-center">Full access to all lectures and materials</p>
             </div>
           )}
 
@@ -1127,23 +1336,20 @@ export function StudentCourseView({ course, onBack }) {
                               <button
                                 key={lecture.id}
                                 onClick={() => handleLectureClick(lecture)}
-                                className={`w-full flex items-start gap-3 px-5 py-3 text-left transition-colors ${
-                                  isActive
-                                    ? 'bg-neutral-100 border-l-4 border-secondary'
-                                    : 'hover:bg-gray-50 border-l-4 border-transparent'
-                                }`}
+                                className={`w-full flex items-start gap-3 px-5 py-3 text-left transition-colors ${isActive
+                                  ? 'bg-neutral-100 border-l-4 border-secondary'
+                                  : 'hover:bg-gray-50 border-l-4 border-transparent'
+                                  }`}
                               >
-                                <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs ${
-                                  locked ? 'bg-gray-100 text-gray-400'
-                                    : isActive ? 'bg-secondary text-white'
+                                <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs ${locked ? 'bg-gray-100 text-gray-400'
+                                  : isActive ? 'bg-secondary text-white'
                                     : 'bg-gray-200 text-gray-500'
-                                }`}>
+                                  }`}>
                                   {locked ? '🔒' : isActive ? '▶' : li + 1}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                  <p className={`text-xs font-medium leading-snug ${
-                                    locked ? 'text-gray-400' : isActive ? 'text-primary' : 'text-gray-700'
-                                  }`}>
+                                  <p className={`text-xs font-medium leading-snug ${locked ? 'text-gray-400' : isActive ? 'text-primary' : 'text-gray-700'
+                                    }`}>
                                     {lecture.title}
                                   </p>
                                   <div className="flex items-center gap-2 mt-0.5">
@@ -1197,11 +1403,10 @@ function CourseInfoTabs({ courseId, userId }) {
           <button
             key={key}
             onClick={() => setTab(key)}
-            className={`flex items-center gap-1.5 px-5 py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${
-              tab === key
-                ? 'text-primary-600 border-primary-500'
-                : 'text-gray-500 hover:text-gray-700 border-transparent'
-            }`}
+            className={`flex items-center gap-1.5 px-5 py-3 text-sm font-medium transition-colors border-b-2 -mb-px ${tab === key
+              ? 'text-primary-600 border-primary-500'
+              : 'text-gray-500 hover:text-gray-700 border-transparent'
+              }`}
           >
             <Icon className="w-4 h-4" />
             {label}
@@ -1310,7 +1515,8 @@ function StudentQuizSection({ courseId, studentId }) {
   const loadQuizzes = async () => {
     setLoading(true)
     try {
-      let published = data.filter(q => q.is_published)
+      const data = await getCourseQuizzes(courseId)
+      let published = (data || []).filter(q => q.is_published)
       if (published.length === 0 && (courseId === personalBrandingCourse.id || courseId === 'a1000000-0000-0000-0000-000000000001')) {
         published = (personalBrandingCourse.quizzes || []).map(q => ({
           ...q,

@@ -324,17 +324,8 @@ function PublicView({ showSubmitBtn = false, onSubmitClick }) {
 
 // ─── Scholar / Student: browse + submit question ─────────────
 function ScholarStudentView() {
-  const [showForm, setShowForm] = useState(false)
-
-  if (showForm) {
-    return (
-      <div className="bg-background min-h-screen">
-        <QuestionSubmitForm onComplete={() => setShowForm(false)} />
-      </div>
-    )
-  }
-
-  return <PublicView showSubmitBtn onSubmitClick={() => setShowForm(true)} />
+  const navigate = useNavigate()
+  return <PublicView showSubmitBtn onSubmitClick={() => navigate('/darul-ifta/ask')} />
 }
 
 // ─── Guest: browse only, prompt to login to submit ───────────
@@ -343,10 +334,30 @@ function GuestView() {
   return <PublicView showSubmitBtn onSubmitClick={() => navigate('/login')} />
 }
 
-// ─── Root: branch by role ─────────────────────────────────────
-export default function DarulIftaModule() {
+function DarulIftaHome() {
   const { role } = useRole()
   if (role === 'admin' || role === 'mufti') return <AdminMuftiView />
   if (role === 'scholar' || role === 'student') return <ScholarStudentView />
   return <GuestView />
+}
+
+// ─── Root: branch by role and sub-routes ──────────────────────
+export default function DarulIftaModule() {
+  const navigate = useNavigate()
+
+  return (
+    <Routes>
+      <Route
+        path="ask"
+        element={
+          <div className="bg-background min-h-screen py-8">
+            <div className="max-w-4xl mx-auto px-4">
+              <QuestionSubmitForm onComplete={() => navigate('/darul-ifta')} />
+            </div>
+          </div>
+        }
+      />
+      <Route path="*" element={<DarulIftaHome />} />
+    </Routes>
+  )
 }

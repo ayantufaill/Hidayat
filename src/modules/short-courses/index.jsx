@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+import { Routes, Route, useNavigate, useParams, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { GraduationCap, Clock, PlusCircle, BarChart3, LayoutDashboard, Compass } from 'lucide-react'
+import { GraduationCap, Clock, PlusCircle, BarChart3, LayoutDashboard, Compass, ArrowLeft } from 'lucide-react'
 import { useRole } from '../../app/RoleProvider'
 import { supabase } from '../../lib/supabase'
 import { CourseList } from './CourseList'
@@ -12,17 +13,17 @@ import { StudentCourseList } from './StudentCourseList'
 import { StudentCourseView } from './StudentCourseView'
 import { StudentDashboard } from './StudentDashboard'
 import { AdminCourseManager } from './components/AdminCourseManager'
-import { cn } from '../../shared/ui'
+import { Button, Spinner, cn } from '../../shared/ui'
 
-// ─── Student view ─────────────────────────────────────────────
-function StudentShortCourses() {
+// ─── Student Home (Dashboard & Browse) ───────────────────────
+function StudentShortCourses({ defaultTab }) {
   const { role } = useRole()
-  const [selectedCourse, setSelectedCourse] = useState(null)
-  const [tab, setTab] = useState(role ? 'dashboard' : 'browse')
+  const navigate = useNavigate()
+  const [tab, setTab] = useState(defaultTab || (role ? 'dashboard' : 'browse'))
 
-  if (selectedCourse) {
-    return <StudentCourseView course={selectedCourse} onBack={() => setSelectedCourse(null)} />
-  }
+  useEffect(() => {
+    if (defaultTab) setTab(defaultTab)
+  }, [defaultTab])
 
   const tabs = role ? [
     { key: 'dashboard', label: 'My Dashboard', icon: LayoutDashboard },
@@ -30,6 +31,11 @@ function StudentShortCourses() {
   ] : [
     { key: 'browse', label: 'Browse Courses', icon: Compass },
   ]
+
+  const handleTabChange = (key) => {
+    setTab(key)
+    navigate(`/short-courses/${key}`)
+  }
 
   return (
     <div className="space-y-6">
@@ -54,7 +60,7 @@ function StudentShortCourses() {
               {tabs.map(({ key, label, icon: Icon }) => (
                 <button
                   key={key}
-                  onClick={() => setTab(key)}
+                  onClick={() => handleTabChange(key)}
                   className={cn(
                     'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
                     tab === key
@@ -73,52 +79,28 @@ function StudentShortCourses() {
 
       {tab === 'dashboard' ? (
         <StudentDashboard
-          onSelectCourse={setSelectedCourse}
-          onBrowseCourses={() => setTab('browse')}
+          onSelectCourse={(course) => navigate(`/short-courses/${course.id}`)}
+          onBrowseCourses={() => handleTabChange('browse')}
         />
       ) : (
-        <StudentCourseList onSelectCourse={setSelectedCourse} />
+        <StudentCourseList
+          onSelectCourse={(course) => navigate(`/short-courses/${course.id}`)}
+        />
       )}
     </div>
   )
 }
 
-// ─── Admin view — includes approval queue ─────────────────────
+// ─── Admin Home ──────────────────────────────────────────────
 function AdminShortCourses() {
-  const { userId } = useRole()
-  const [view, setView] = useState('courses')
-  const [selectedCourse, setSelectedCourse] = useState(null)
-  const [editingCourse, setEditingCourse] = useState(null)
+  const navigate = useNavigate()
 
   const tabs = [
-    { key: 'courses', label: 'All Courses', icon: GraduationCap },
-    { key: 'pending', label: 'Pending Approval', icon: Clock },
-    { key: 'create', label: 'Create Course', icon: PlusCircle },
-    { key: 'revenue', label: 'Revenue & Analytics', icon: BarChart3 },
+    { key: 'courses', label: 'All Courses', icon: GraduationCap, path: '/short-courses' },
+    { key: 'pending', label: 'Pending Approval', icon: Clock, path: '/short-courses/pending' },
+    { key: 'create', label: 'Create Course', icon: PlusCircle, path: '/short-courses/create' },
+    { key: 'revenue', label: 'Revenue & Analytics', icon: BarChart3, path: '/short-courses/revenue' },
   ]
-
-  const handleEdit = async (course) => {
-    const { data } = await supabase
-      .from('short_courses')
-      .select('*')
-      .eq('id', course.id)
-      .single()
-    if (data) {
-      setEditingCourse(data)
-      setView('edit')
-    }
-  }
-
-  const handleManageCourse = (course) => {
-    setSelectedCourse(course)
-    setView('manage')
-  }
-
-  const isActive = (key) =>
-    view === key ||
-    (view === 'enrollment' && key === 'courses') ||
-    (view === 'edit' && key === 'courses') ||
-    (view === 'manage' && key === 'courses')
 
   return (
     <div className="space-y-6">
@@ -139,17 +121,13 @@ function AdminShortCourses() {
 
           {/* Navigation Tabs */}
           <div className="flex items-center gap-1 p-1 bg-neutral-100/80 dark:bg-[#14221b] rounded-xl border border-neutral-200/60 dark:border-[#1a2e23] overflow-x-auto custom-scrollbar">
-            {tabs.map(({ key, label, icon: Icon }) => (
+            {tabs.map(({ key, label, icon: Icon, path }) => (
               <button
                 key={key}
-                onClick={() => {
-                  setView(key)
-                  setSelectedCourse(null)
-                  setEditingCourse(null)
-                }}
+                onClick={() => navigate(path)}
                 className={cn(
                   'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 whitespace-nowrap cursor-pointer',
-                  isActive(key)
+                  key === 'courses'
                     ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                 )}
@@ -162,53 +140,22 @@ function AdminShortCourses() {
         </div>
       </div>
 
-      {view === 'courses' && !selectedCourse && (
-        <CourseList
-          onSelectCourse={handleManageCourse}
-          onEditCourse={handleEdit}
-        />
-      )}
-      {view === 'pending' && <AdminCourseReview />}
-      {view === 'create' && <CourseForm onComplete={() => setView('courses')} />}
-      {view === 'edit' && editingCourse && (
-        <CourseForm editCourse={editingCourse} onComplete={() => { setEditingCourse(null); setView('courses') }} />
-      )}
-      {view === 'enrollment' && selectedCourse && (
-        <EnrollmentView course={selectedCourse} onBack={() => { setSelectedCourse(null); setView('courses') }} />
-      )}
-      {view === 'manage' && selectedCourse && (
-        <AdminCourseManager
-          course={selectedCourse}
-          userId={userId}
-          onBack={() => { setSelectedCourse(null); setView('courses') }}
-          onEditCourse={handleEdit}
-        />
-      )}
-      {view === 'revenue' && <RevenueView />}
+      <CourseList
+        onSelectCourse={(course) => navigate(`/short-courses/manage/${course.id}`)}
+        onEditCourse={(course) => navigate(`/short-courses/edit/${course.id}`)}
+      />
     </div>
   )
 }
 
-// ─── Scholar view — can create courses but no approval tab ────
+// ─── Scholar Home ────────────────────────────────────────────
 function ScholarShortCourses() {
-  const [view, setView] = useState('courses')
-  const [selectedCourse, setSelectedCourse] = useState(null)
-  const [editingCourse, setEditingCourse] = useState(null)
+  const navigate = useNavigate()
 
   const tabs = [
-    { key: 'courses', label: 'My Courses', icon: GraduationCap },
-    { key: 'create', label: 'Create Course', icon: PlusCircle },
+    { key: 'courses', label: 'My Courses', icon: GraduationCap, path: '/short-courses' },
+    { key: 'create', label: 'Create Course', icon: PlusCircle, path: '/short-courses/create' },
   ]
-
-  const handleEdit = async (course) => {
-    const { data } = await supabase.from('short_courses').select('*').eq('id', course.id).single()
-    if (data) { setEditingCourse(data); setView('edit') }
-  }
-
-  const isActive = (key) =>
-    view === key ||
-    (view === 'enrollment' && key === 'courses') ||
-    (view === 'edit' && key === 'courses')
 
   return (
     <div className="space-y-6">
@@ -228,13 +175,13 @@ function ScholarShortCourses() {
           </div>
 
           <div className="flex items-center gap-1.5 p-1 bg-neutral-100/80 dark:bg-[#14221b] rounded-xl border border-neutral-200/60 dark:border-[#1a2e23] self-start sm:self-auto">
-            {tabs.map(({ key, label, icon: Icon }) => (
+            {tabs.map(({ key, label, icon: Icon, path }) => (
               <button
                 key={key}
-                onClick={() => { setView(key); setSelectedCourse(null); setEditingCourse(null) }}
+                onClick={() => navigate(path)}
                 className={cn(
                   'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
-                  isActive(key)
+                  key === 'courses'
                     ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
                 )}
@@ -247,28 +194,243 @@ function ScholarShortCourses() {
         </div>
       </div>
 
-      {view === 'courses' && !selectedCourse && (
-        <CourseList
-          onSelectCourse={c => { setSelectedCourse(c); setView('enrollment') }}
-          onEditCourse={handleEdit}
-        />
-      )}
-      {view === 'create' && <CourseForm onComplete={() => setView('courses')} />}
-      {view === 'edit' && editingCourse && (
-        <CourseForm editCourse={editingCourse} onComplete={() => { setEditingCourse(null); setView('courses') }} />
-      )}
-      {view === 'enrollment' && selectedCourse && (
-        <EnrollmentView course={selectedCourse} onBack={() => { setSelectedCourse(null); setView('courses') }} />
-      )}
+      <CourseList
+        onSelectCourse={(course) => navigate(`/short-courses/enrollment/${course.id}`)}
+        onEditCourse={(course) => navigate(`/short-courses/edit/${course.id}`)}
+      />
     </div>
   )
 }
 
-// ─── Root: branch by role ─────────────────────────────────────
-export default function ShortCoursesModule() {
-  const { role } = useRole()
+// ─── Sub-route Component Wrappers ─────────────────────────────
+function CourseManageRoute() {
+  const { courseId } = useParams()
+  const navigate = useNavigate()
+  const { userId } = useRole()
+  const [course, setCourse] = useState(null)
+  const [loading, setLoading] = useState(true)
 
+  useEffect(() => {
+    let mounted = true
+    const load = async () => {
+      setLoading(true)
+      const { data } = await supabase.from('short_courses').select('*').eq('id', courseId).maybeSingle()
+      if (mounted) {
+        setCourse(data)
+        setLoading(false)
+      }
+    }
+    load()
+    return () => { mounted = false }
+  }, [courseId])
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-24">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  if (!course) {
+    return (
+      <div className="bg-red-50 text-red-700 p-8 rounded-2xl text-center space-y-4 max-w-lg mx-auto">
+        <p className="font-semibold text-base">Course not found</p>
+        <Button variant="outline" size="sm" onClick={() => navigate('/short-courses')}>
+          ← Back to Courses
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      <AdminCourseManager
+        course={course}
+        userId={userId}
+        onBack={() => navigate('/short-courses')}
+        onEditCourse={(c) => navigate(`/short-courses/edit/${c.id}`)}
+      />
+    </div>
+  )
+}
+
+function CourseEditRoute() {
+  const { courseId } = useParams()
+  const navigate = useNavigate()
+  const [course, setCourse] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    const load = async () => {
+      setLoading(true)
+      const { data } = await supabase.from('short_courses').select('*').eq('id', courseId).maybeSingle()
+      if (mounted) {
+        setCourse(data)
+        setLoading(false)
+      }
+    }
+    load()
+    return () => { mounted = false }
+  }, [courseId])
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-24">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  if (!course) {
+    return (
+      <div className="bg-red-50 text-red-700 p-8 rounded-2xl text-center space-y-4 max-w-lg mx-auto">
+        <p className="font-semibold text-base">Course not found</p>
+        <Button variant="outline" size="sm" onClick={() => navigate('/short-courses')}>
+          ← Back to Courses
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2 mb-2">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/short-courses')}>
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
+          Back to Courses
+        </Button>
+      </div>
+      <CourseForm
+        editCourse={course}
+        onComplete={() => navigate('/short-courses')}
+      />
+    </div>
+  )
+}
+
+function CourseEnrollmentRoute() {
+  const { courseId } = useParams()
+  const navigate = useNavigate()
+  const [course, setCourse] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let mounted = true
+    const load = async () => {
+      setLoading(true)
+      const { data } = await supabase.from('short_courses').select('*').eq('id', courseId).maybeSingle()
+      if (mounted) {
+        setCourse(data)
+        setLoading(false)
+      }
+    }
+    load()
+    return () => { mounted = false }
+  }, [courseId])
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center py-24">
+        <Spinner size="lg" />
+      </div>
+    )
+  }
+
+  if (!course) {
+    return (
+      <div className="bg-red-50 text-red-700 p-8 rounded-2xl text-center space-y-4 max-w-lg mx-auto">
+        <p className="font-semibold text-base">Course not found</p>
+        <Button variant="outline" size="sm" onClick={() => navigate('/short-courses')}>
+          ← Back to Courses
+        </Button>
+      </div>
+    )
+  }
+
+  return (
+    <div className="space-y-4">
+      <EnrollmentView
+        course={course}
+        onBack={() => navigate('/short-courses')}
+      />
+    </div>
+  )
+}
+
+function CourseCreateRoute() {
+  const navigate = useNavigate()
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2 mb-2">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/short-courses')}>
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
+          Back to Courses
+        </Button>
+      </div>
+      <CourseForm onComplete={() => navigate('/short-courses')} />
+    </div>
+  )
+}
+
+function AdminPendingRoute() {
+  const navigate = useNavigate()
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2 mb-2">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/short-courses')}>
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
+          Back to Courses
+        </Button>
+      </div>
+      <AdminCourseReview />
+    </div>
+  )
+}
+
+function AdminRevenueRoute() {
+  const navigate = useNavigate()
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center gap-2 mb-2">
+        <Button variant="ghost" size="sm" onClick={() => navigate('/short-courses')}>
+          <ArrowLeft className="w-4 h-4 mr-1.5" />
+          Back to Courses
+        </Button>
+      </div>
+      <RevenueView />
+    </div>
+  )
+}
+
+function ShortCoursesHome({ defaultTab }) {
+  const { role } = useRole()
   if (role === 'admin') return <AdminShortCourses />
   if (role === 'scholar' || role === 'teacher' || role === 'mufti') return <ScholarShortCourses />
-  return <StudentShortCourses />
+  return <StudentShortCourses defaultTab={defaultTab} />
+}
+
+// ─── Root Short Courses Router ────────────────────────────────
+export default function ShortCoursesModule() {
+  return (
+    <Routes>
+      {/* Management / Action sub-routes */}
+      <Route path="manage/:courseId" element={<CourseManageRoute />} />
+      <Route path="edit/:courseId" element={<CourseEditRoute />} />
+      <Route path="enrollment/:courseId" element={<CourseEnrollmentRoute />} />
+      <Route path="create" element={<CourseCreateRoute />} />
+      <Route path="pending" element={<AdminPendingRoute />} />
+      <Route path="revenue" element={<AdminRevenueRoute />} />
+
+      {/* Course Viewing Sub-Routes (URL: /short-courses/:courseId and /short-courses/:courseId/:lectureId) */}
+      <Route path=":courseId/:lectureId" element={<StudentCourseView />} />
+      <Route path=":courseId" element={<StudentCourseView />} />
+
+      {/* Catalog & Dashboard routes */}
+      <Route path="browse" element={<ShortCoursesHome defaultTab="browse" />} />
+      <Route path="dashboard" element={<ShortCoursesHome defaultTab="dashboard" />} />
+      <Route index element={<ShortCoursesHome />} />
+    </Routes>
+  )
 }

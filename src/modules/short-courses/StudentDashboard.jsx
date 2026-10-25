@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { BookOpen, Award, Clock, PlayCircle, GraduationCap, Download, Play, Sparkles } from 'lucide-react'
 import { useRole } from '../../app/RoleProvider'
@@ -12,6 +12,7 @@ import { Button, Spinner, EmptyState, Badge, DashboardSkeleton } from '../../sha
  * StudentDashboard — Dedicated LMS dashboard for students.
  */
 export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
+  const navigate = useNavigate()
   const { userId } = useRole()
   const [studentId, setStudentId] = useState(null)
   const [dashData, setDashData] = useState({ active: [], completed: [] })
@@ -103,7 +104,10 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {/* Continue Where You Left Off Banner */}
       {continueData && (
         <div
-          onClick={() => onSelectCourse(continueData.course)}
+          onClick={() => {
+            if (onSelectCourse) onSelectCourse(continueData.course)
+            navigate(`/short-courses/${continueData.courseId}`)
+          }}
           className="bg-gradient-to-r from-primary-500/10 via-emerald-500/5 to-transparent dark:from-primary-950/40 dark:via-[#11241a] dark:to-[#0f1a14] rounded-2xl border border-primary-300/60 dark:border-[#1a2e23] p-5 sm:p-6 cursor-pointer hover:shadow-lg transition-all group"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -149,7 +153,10 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
               >
                 <CourseCard
                   enrollment={enrollment}
-                  onClick={() => onSelectCourse(enrollment.course)}
+                  onClick={() => {
+                    if (onSelectCourse) onSelectCourse(enrollment.course)
+                    navigate(`/short-courses/${enrollment.course.id}`)
+                  }}
                 />
               </motion.div>
             ))}
@@ -174,7 +181,10 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
               >
                 <CourseCard
                   enrollment={enrollment}
-                  onClick={() => onSelectCourse(enrollment.course)}
+                  onClick={() => {
+                    if (onSelectCourse) onSelectCourse(enrollment.course)
+                    navigate(`/short-courses/${enrollment.course.id}`)
+                  }}
                   isCompleted
                 />
               </motion.div>

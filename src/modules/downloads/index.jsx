@@ -1,20 +1,21 @@
 import { useState, useEffect } from 'react'
+import { Routes, Route, useNavigate, Navigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useRole } from '../../app/RoleProvider'
 import { Search, Plus, Download, FileText, Trash2, ArrowLeft } from 'lucide-react'
 import { Button, Input, Textarea, Label, EmptyState, Spinner, ListSkeleton, ConfirmDialog } from '../../shared/ui'
 import SEOHead from '../fatwa-platform/components/SEOHead'
 
-export default function DownloadsPage() {
+function DownloadsList() {
   const { role } = useRole()
   const isAdmin = role === 'admin'
+  const navigate = useNavigate()
 
   const [downloads, setDownloads] = useState([])
   const [loading, setLoading] = useState(true)
   const [search, setSearch] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('')
   const [categories, setCategories] = useState([])
-  const [showForm, setShowForm] = useState(false)
   const [deleteTargetId, setDeleteTargetId] = useState(null)
   const [deleting, setDeleting] = useState(false)
 
@@ -53,10 +54,6 @@ export default function DownloadsPage() {
     window.open(item.file_url, '_blank')
   }
 
-  if (showForm && isAdmin) {
-    return <DownloadForm onComplete={() => { setShowForm(false); loadDownloads() }} onCancel={() => setShowForm(false)} />
-  }
-
   return (
     <div className="bg-neutral-50 min-h-screen">
       <SEOHead
@@ -76,7 +73,7 @@ export default function DownloadsPage() {
             </p>
           </div>
           {isAdmin && (
-            <Button onClick={() => setShowForm(true)} className="shrink-0">
+            <Button onClick={() => navigate('/downloads/new')} className="shrink-0">
               <Plus className="w-5 h-5 mr-2" />
               Add Download
             </Button>
@@ -318,5 +315,28 @@ function DownloadForm({ onComplete, onCancel }) {
         </div>
       </div>
     </div>
+  )
+}
+
+function DownloadFormRoute() {
+  const navigate = useNavigate()
+  const { role } = useRole()
+  if (role !== 'admin') {
+    return <Navigate to="/downloads" replace />
+  }
+  return (
+    <DownloadForm
+      onComplete={() => navigate('/downloads')}
+      onCancel={() => navigate('/downloads')}
+    />
+  )
+}
+
+export default function DownloadsPage() {
+  return (
+    <Routes>
+      <Route path="new" element={<DownloadFormRoute />} />
+      <Route index element={<DownloadsList />} />
+    </Routes>
   )
 }
