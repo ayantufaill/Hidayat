@@ -6,9 +6,6 @@ import { supabase } from '../lib/supabase'
 import { FUNCTIONS_BASE_URL, SUPABASE_ANON_KEY } from '../lib/env'
 import { Button, Input, Label, cn } from '../shared/ui'
 
-// Unplug login for testing: set to false to re-enable normal login page
-const UNPLUG_LOGIN_FOR_TESTING = true
-
 export default function LoginPage() {
   const [isSignUp, setIsSignUp] = useState(false)
   const [showResendVerification, setShowResendVerification] = useState(false)
@@ -32,26 +29,6 @@ export default function LoginPage() {
 
   // Where to redirect after login (from session guard or deep link)
   const returnTo = searchParams.get('returnTo') || '/dashboard'
-
-  // When login is unplugged for testing, bypass directly to the app
-  useEffect(() => {
-    if (UNPLUG_LOGIN_FOR_TESTING) {
-      navigate(returnTo, { replace: true })
-    }
-  }, [navigate, returnTo])
-
-  if (UNPLUG_LOGIN_FOR_TESTING) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-neutral-900 p-4">
-        <div className="text-center space-y-3">
-          <p className="text-gray-600 dark:text-gray-300 font-medium">Login is unplugged for testing.</p>
-          <Button variant="primary" onClick={() => navigate(returnTo, { replace: true })}>
-            Continue to App
-          </Button>
-        </div>
-      </div>
-    )
-  }
 
   async function handleSignIn(e) {
     e.preventDefault()

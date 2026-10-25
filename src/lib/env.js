@@ -24,8 +24,8 @@ function cleanUrl(value) {
   return typeof trimmed === 'string' ? trimmed.replace(/\/+$/, '') : trimmed
 }
 
-export const SUPABASE_URL = cleanUrl(import.meta.env.VITE_SUPABASE_URL)
-export const SUPABASE_ANON_KEY = cleanEnv(import.meta.env.VITE_SUPABASE_ANON_KEY)
+export const SUPABASE_URL = cleanUrl(import.meta.env.VITE_SUPABASE_URL || import.meta.env.NEXT_PUBLIC_SUPABASE_URL)
+export const SUPABASE_ANON_KEY = cleanEnv(import.meta.env.VITE_SUPABASE_ANON_KEY || import.meta.env.NEXT_PUBLIC_SUPABASE_ANON_KEY)
 export const GA_ID = cleanEnv(import.meta.env.VITE_GA_ID)
 export const CLARITY_ID = cleanEnv(import.meta.env.VITE_CLARITY_ID)
 

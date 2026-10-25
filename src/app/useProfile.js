@@ -27,15 +27,7 @@ export function useProfile() {
       if (prof) {
         setProfile(prof)
       } else {
-        const isStudent = role === 'student'
-        setProfile({
-          id: userId,
-          role: role || 'admin',
-          full_name: isStudent ? 'Talib-e-Ilm (Student)' : 'Administrator',
-          first_name: isStudent ? 'Talib' : 'Admin',
-          last_name: isStudent ? 'Ilm' : 'User',
-          avatar_url: null,
-        })
+        setProfile(null)
       }
 
       // Resolve avatar URL from storage if not already a full URL
@@ -60,15 +52,8 @@ export function useProfile() {
         setScholarData(scholar)
       }
     } catch (err) {
-      const isStudent = role === 'student'
-      setProfile({
-        id: userId,
-        role: role || 'admin',
-        full_name: isStudent ? 'Talib-e-Ilm (Student)' : 'Administrator',
-        first_name: isStudent ? 'Talib' : 'Admin',
-        last_name: isStudent ? 'Ilm' : 'User',
-        avatar_url: null,
-      })
+      console.error('useProfile fetch error:', err)
+      setProfile(null)
     } finally {
       setLoading(false)
     }

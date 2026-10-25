@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Menu, X, ChevronDown, User, LogOut, ShieldCheck, GraduationCap } from 'lucide-react'
+import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react'
 import { useRole } from './RoleProvider'
 import { useProfile } from './useProfile'
 import Logo from './Logo'
@@ -57,7 +57,7 @@ function NavItem({ to, onClick, children, isActive }) {
 export default function PublicTopNav() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { role, signOut, switchRole, isTestingMode } = useRole()
+  const { role, signOut } = useRole()
   const { profile, avatarUrl } = useProfile()
 
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -273,78 +273,8 @@ export default function PublicTopNav() {
                           )}>
                             {role} Account
                           </span>
-                          <span className="text-[10px] text-neutral-400 font-medium">Testing Mode</span>
                         </div>
                       </div>
-
-                      {/* Role Switcher Box (Testing Mode) */}
-                      {isTestingMode && (
-                        <div className="p-2.5 mx-1 mb-2 bg-neutral-50 dark:bg-[#14221b] border border-neutral-200/70 dark:border-[#1a2e23] rounded-xl">
-                          <div className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 mb-2 flex items-center justify-between">
-                            <span>Switch Role</span>
-                            <span className="text-[10px] text-neutral-400 font-normal">Test views</span>
-                          </div>
-                          <div className="grid grid-cols-2 gap-1.5 bg-neutral-200/60 dark:bg-[#0c1410] p-1 rounded-lg">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                switchRole('admin')
-                                setUserMenuOpen(false)
-                              }}
-                              className={cn(
-                                'flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                                role === 'admin'
-                                  ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs'
-                                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                              )}
-                            >
-                              <ShieldCheck className="w-3.5 h-3.5 text-primary-600 dark:text-emerald-400" />
-                              <span>Admin</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                switchRole('student')
-                                setUserMenuOpen(false)
-                              }}
-                              className={cn(
-                                'flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                                role === 'student'
-                                  ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs'
-                                  : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                              )}
-                            >
-                              <GraduationCap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                              <span>Student</span>
-                            </button>
-                          </div>
-                          {role === 'admin' ? (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                switchRole('student')
-                                setUserMenuOpen(false)
-                                navigate('/short-courses')
-                              }}
-                              className="mt-2 w-full text-[11px] font-medium text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 hover:underline flex items-center justify-center gap-1 cursor-pointer"
-                            >
-                              <span>👉 View Student Course Catalog</span>
-                            </button>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => {
-                                switchRole('admin')
-                                setUserMenuOpen(false)
-                                navigate('/dashboard')
-                              }}
-                              className="mt-2 w-full text-[11px] font-medium text-primary-600 dark:text-primary-400 hover:text-primary-700 hover:underline flex items-center justify-center gap-1 cursor-pointer"
-                            >
-                              <span>👉 Return to Admin Dashboard</span>
-                            </button>
-                          )}
-                        </div>
-                      )}
 
                       <button
                         onClick={() => { setUserMenuOpen(false); navigate('/dashboard') }}
@@ -398,48 +328,6 @@ export default function PublicTopNav() {
           )}
         >
           <div className="px-4 py-3 space-y-1 max-w-[1280px] mx-auto">
-            {isTestingMode && (
-              <div className="p-3 mb-2 bg-neutral-50 dark:bg-[#14221b] border border-neutral-200/70 dark:border-[#1a2e23] rounded-xl">
-                <div className="text-[11px] font-semibold text-neutral-600 dark:text-neutral-300 mb-2 flex items-center justify-between">
-                  <span>Switch Role (Testing)</span>
-                  <span className="text-[10px] font-bold text-primary-600 dark:text-emerald-400 uppercase tracking-wider">{role} Mode</span>
-                </div>
-                <div className="grid grid-cols-2 gap-1.5 bg-neutral-200/60 dark:bg-[#0c1410] p-1 rounded-lg">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      switchRole('admin')
-                      setMobileOpen(false)
-                    }}
-                    className={cn(
-                      'flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                      role === 'admin'
-                        ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs'
-                        : 'text-neutral-600 dark:text-neutral-400'
-                    )}
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5 text-primary-600 dark:text-emerald-400" />
-                    <span>Admin</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      switchRole('student')
-                      setMobileOpen(false)
-                    }}
-                    className={cn(
-                      'flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-md text-xs font-semibold transition-all cursor-pointer',
-                      role === 'student'
-                        ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs'
-                        : 'text-neutral-600 dark:text-neutral-400'
-                    )}
-                  >
-                    <GraduationCap className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                    <span>Student</span>
-                  </button>
-                </div>
-              </div>
-            )}
             {navLinks.map((link) => (
               <button
                 key={link.label}

@@ -17,14 +17,12 @@ vi.mock('../lib/supabase', () => ({
 
 // Test component that uses the role context
 function TestComponent() {
-  const { role, userId, loading, switchRole } = useRole()
+  const { role, userId, loading } = useRole()
   return (
     <div>
       <div data-testid="loading">{loading ? 'loading' : 'loaded'}</div>
       <div data-testid="role">{role || 'no-role'}</div>
       <div data-testid="userId">{userId || 'no-userId'}</div>
-      <button data-testid="switch-student" onClick={() => switchRole('student')}>Switch to Student</button>
-      <button data-testid="switch-admin" onClick={() => switchRole('admin')}>Switch to Admin</button>
     </div>
   )
 }
@@ -62,6 +60,7 @@ describe('RoleProvider', () => {
       eq: vi.fn().mockReturnValue({
         single: vi.fn().mockResolvedValue({
           data: { role: mockRole },
+          error: null,
         }),
       }),
     })
@@ -85,7 +84,7 @@ describe('RoleProvider', () => {
     expect(screen.getByTestId('loading')).toHaveTextContent('loaded')
   })
 
-  it('should support switching role between admin and student in testing mode', async () => {
+  it('should remain unauthenticated with no role when session is null', async () => {
     // Mock getSession to return no session
     vi.mocked(supabase.auth.getSession).mockResolvedValue({
       data: {
@@ -113,22 +112,53 @@ describe('RoleProvider', () => {
       expect(screen.getByTestId('loading')).toHaveTextContent('loaded')
     })
 
-    // Default test role is admin
-    expect(screen.getByTestId('role')).toHaveTextContent('admin')
+    expect(screen.getByTestId('role')).toHaveTextContent('no-role')
+    expect(screen.getByTestId('userId')).toHaveTextContent('no-userId')
+  })
 
-    // Switch to student
-    screen.getByTestId('switch-student').click()
-    await waitFor(() => {
-      expect(screen.getByTestId('role')).toHaveTextContent('student')
-    })
-    expect(localStorage.getItem('hidayat_test_role')).toBe('student')
+  it('should fail-safe to no role if profile fetch encounters an error', async () => {
+    const mockUserId = 'test-user-id'
 
-    // Switch back to admin
-    screen.getByTestId('switch-admin').click()
-    await waitFor(() => {
-      expect(screen.getByTestId('role')).toHaveTextContent('admin')
+    vi.mocked(supabase.auth.getSession).mockResolvedValue({
+      data: {
+        session: {
+          user: { id: mockUserId },
+        },
+      },
     })
-    expect(localStorage.getItem('hidayat_test_role')).toBe('admin')
+
+    vi.mocked(supabase.auth.onAuthStateChange).mockReturnValue({
+      data: {
+        subscription: {
+          unsubscribe: vi.fn(),
+        },
+      },
+    })
+
+    const mockSelect = vi.fn().mockReturnValue({
+      eq: vi.fn().mockReturnValue({
+        single: vi.fn().mockResolvedValue({
+          data: null,
+          error: new Error('Database connection failed'),
+        }),
+      }),
+    })
+
+    vi.mocked(supabase.from).mockReturnValue({
+      select: mockSelect,
+    })
+
+    render(
+      <RoleProvider>
+        <TestComponent />
+      </RoleProvider>
+    )
+
+    await waitFor(() => {
+      expect(screen.getByTestId('loading')).toHaveTextContent('loaded')
+    })
+
+    expect(screen.getByTestId('role')).toHaveTextContent('no-role')
   })
 
   it('should handle role changes on auth state change', async () => {
@@ -160,6 +190,7 @@ describe('RoleProvider', () => {
       eq: vi.fn().mockReturnValue({
         single: vi.fn().mockResolvedValue({
           data: { role: mockRole },
+          error: null,
         }),
       }),
     })
@@ -173,6 +204,11 @@ describe('RoleProvider', () => {
         <TestComponent />
       </RoleProvider>
     )
+
+    // Initially unauthenticated
+    await waitFor(() => {
+      expect(screen.getByTestId('role')).toHaveTextContent('no-role')
+    })
 
     // Simulate auth state change
     authStateChangeCallback('SIGNED_IN', {
