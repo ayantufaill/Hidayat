@@ -16,15 +16,18 @@ import { cn } from '../../shared/ui'
 
 // ─── Student view ─────────────────────────────────────────────
 function StudentShortCourses() {
+  const { role } = useRole()
   const [selectedCourse, setSelectedCourse] = useState(null)
-  const [tab, setTab] = useState('dashboard')
+  const [tab, setTab] = useState(role ? 'dashboard' : 'browse')
 
   if (selectedCourse) {
     return <StudentCourseView course={selectedCourse} onBack={() => setSelectedCourse(null)} />
   }
 
-  const tabs = [
+  const tabs = role ? [
     { key: 'dashboard', label: 'My Dashboard', icon: LayoutDashboard },
+    { key: 'browse', label: 'Browse Courses', icon: Compass },
+  ] : [
     { key: 'browse', label: 'Browse Courses', icon: Compass },
   ]
 
@@ -46,23 +49,25 @@ function StudentShortCourses() {
           </div>
 
           {/* Tab Switcher */}
-          <div className="flex items-center gap-1.5 p-1 bg-neutral-100/80 dark:bg-[#14221b] rounded-xl border border-neutral-200/60 dark:border-[#1a2e23] self-start sm:self-auto">
-            {tabs.map(({ key, label, icon: Icon }) => (
-              <button
-                key={key}
-                onClick={() => setTab(key)}
-                className={cn(
-                  'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
-                  tab === key
-                    ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
-                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
-                )}
-              >
-                <Icon className="w-4 h-4" />
-                <span>{label}</span>
-              </button>
-            ))}
-          </div>
+          {tabs.length > 1 && (
+            <div className="flex items-center gap-1.5 p-1 bg-neutral-100/80 dark:bg-[#14221b] rounded-xl border border-neutral-200/60 dark:border-[#1a2e23] self-start sm:self-auto">
+              {tabs.map(({ key, label, icon: Icon }) => (
+                <button
+                  key={key}
+                  onClick={() => setTab(key)}
+                  className={cn(
+                    'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
+                    tab === key
+                      ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
+                      : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
+                  )}
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{label}</span>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -263,7 +268,7 @@ function ScholarShortCourses() {
 export default function ShortCoursesModule() {
   const { role } = useRole()
 
-  if (role === 'student') return <StudentShortCourses />
   if (role === 'admin') return <AdminShortCourses />
-  return <ScholarShortCourses />
+  if (role === 'scholar' || role === 'teacher' || role === 'mufti') return <ScholarShortCourses />
+  return <StudentShortCourses />
 }

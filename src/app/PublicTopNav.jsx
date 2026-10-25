@@ -86,16 +86,11 @@ export default function PublicTopNav() {
   }
 
   // Primary links shown directly in navbar
-  const authPrimaryLinks = role ? [
-    { label: 'Dashboard',     href: '/dashboard',     protected: true },
-  ] : []
-
   const basePrimaryLinks = [
     { label: 'Home',          href: '/',              protected: false },
-    ...authPrimaryLinks,
     { label: 'Darse Nizami',  href: '/dars-e-nizami', protected: false },
     { label: 'Hifz & Nazrah', href: '/hifz',          protected: false },
-    { label: 'Short Courses', href: '/short-courses', protected: true },
+    { label: 'Short Courses', href: '/short-courses', protected: false },
     { label: 'Darul Ifta',    href: '/darul-ifta',    protected: false },
   ]
 
@@ -328,6 +323,15 @@ export default function PublicTopNav() {
           )}
         >
           <div className="px-4 py-3 space-y-1 max-w-[1280px] mx-auto">
+            {role && (
+              <button
+                onClick={() => { setMobileOpen(false); navigate('/dashboard') }}
+                className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-primary-700 dark:text-emerald-300 bg-primary-50 dark:bg-primary-950/60 border border-primary-200/60 dark:border-primary-800/40 mb-2 flex items-center justify-between"
+              >
+                <span>📊 Dashboard Portal</span>
+                <span className="text-xs font-bold">→</span>
+              </button>
+            )}
             {navLinks.map((link) => (
               <button
                 key={link.label}

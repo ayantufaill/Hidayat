@@ -63,16 +63,9 @@ function PublicShell({ children }) {
 }
 
 /**
- * AdaptiveShell — uses AuthenticatedLayout with SideNav when user is logged in,
- * or PublicShell with top navbar when user is a guest.
+ * AdaptiveShell / ContentShell — renders with the top navbar (PublicShell) for courses, academics, and knowledge pages.
  */
 function AdaptiveShell({ children }) {
-  const { role } = useRole()
-
-  if (role) {
-    return <AuthenticatedLayout>{children}</AuthenticatedLayout>
-  }
-
   return <PublicShell>{children}</PublicShell>
 }
 
@@ -170,13 +163,13 @@ export default function AppRouter() {
       <Route
         path="/short-courses/*"
         element={
-          <ProtectedRoute>
-            <AuthenticatedLayout>
+          <PublicShell>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
               <FeatureFlagGuard flagKey="short_courses">
                 <ShortCoursesModule />
               </FeatureFlagGuard>
-            </AuthenticatedLayout>
-          </ProtectedRoute>
+            </div>
+          </PublicShell>
         }
       />
       <Route
