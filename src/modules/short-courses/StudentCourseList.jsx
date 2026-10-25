@@ -9,7 +9,8 @@ import { generateCourseSchema } from '../fatwa-platform/utils/structuredData'
 import { personalBrandingCourse } from './data/personalBrandingCourse'
 
 export function StudentCourseList({ onSelectCourse }) {
-  const { userId } = useRole()
+  const { userId, role } = useRole()
+  const isAdmin = role === 'admin'
   const [courses, setCourses] = useState([])
   const [enrolledCourseIds, setEnrolledCourseIds] = useState(new Set())
   const [pendingCourseIds, setPendingCourseIds] = useState(new Set())
@@ -45,7 +46,7 @@ export function StudentCourseList({ onSelectCourse }) {
       setCategories([...new Set(list.map(c => c.category).filter(Boolean))])
 
       if (userId) {
-        const { data: studentRow } = await supabase.from('students').select('id').eq('profile_id', userId).single()
+        const { data: studentRow } = await supabase.from('students').select('id').eq('profile_id', userId).maybeSingle()
         if (studentRow) {
           const { data: enrollments } = await supabase
             .from('short_course_enrollments')
@@ -71,7 +72,8 @@ export function StudentCourseList({ onSelectCourse }) {
   }
 
   const filtered = courses.filter(c => {
-    if (tab === 'enrolled' && !enrolledCourseIds.has(c.id)) return false
+    const isEnrolled = isAdmin || enrolledCourseIds.has(c.id)
+    if (tab === 'enrolled' && !isEnrolled) return false
     if (search && !c.title.toLowerCase().includes(search.toLowerCase()) && !c.description?.toLowerCase().includes(search.toLowerCase())) return false
     if (levelFilter && c.level !== levelFilter) return false
     if (categoryFilter && c.category !== categoryFilter) return false
@@ -192,8 +194,8 @@ export function StudentCourseList({ onSelectCourse }) {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filtered.map(course => {
-            const isEnrolled = enrolledCourseIds.has(course.id)
-            const isPending = pendingCourseIds.has(course.id)
+            const isEnrolled = isAdmin || enrolledCourseIds.has(course.id)
+            const isPending = !isAdmin && pendingCourseIds.has(course.id)
 
             return (
               <div
@@ -224,7 +226,7 @@ export function StudentCourseList({ onSelectCourse }) {
                     ) : <span />}
 
                     {isEnrolled ? (
-                      <Badge variant="success" dot>Enrolled</Badge>
+                      <Badge variant="success" dot>{isAdmin && !enrolledCourseIds.has(course.id) ? 'Admin Access' : 'Enrolled'}</Badge>
                     ) : isPending ? (
                       <Badge variant="warning" dot>Pending</Badge>
                     ) : course.is_free ? (

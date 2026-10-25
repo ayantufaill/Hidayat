@@ -18,13 +18,33 @@ import { personalBrandingCourse } from './data/personalBrandingCourse'
 import { FileText, CheckCircle, XCircle, PlayCircle, Download, Megaphone, FolderOpen, MessageSquare, BookOpen, Quote, Sparkles, Video } from 'lucide-react'
 
 function getYouTubeId(url) {
-  if (!url) return null
+  if (!url || typeof url !== 'string') return null
+  const trimmed = url.trim()
+
+  // Direct 11-character video ID
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) {
+    return trimmed
+  }
+
   for (const p of [
-    /youtu\.be\/([^?&\s]+)/,
-    /youtube\.com\/watch\?.*v=([^&\s]+)/,
-    /youtube\.com\/embed\/([^?&\s]+)/,
-    /youtube\.com\/v\/([^?&\s]+)/,
-  ]) { const m = url.match(p); if (m) return m[1] }
+    /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/,
+    /youtube\.com\/v\/([a-zA-Z0-9_-]{11})/,
+  ]) {
+    const m = trimmed.match(p)
+    if (m && m[1]) return m[1]
+  }
+
+  // Fallback for searchParams in URLs with query parameters
+  try {
+    const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`)
+    const v = parsed.searchParams.get('v')
+    if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v
+  } catch {}
+
   return null
 }
 
@@ -54,7 +74,8 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
     }
   }, [lectureId, studentId])
 
-  if (!isEnrolled || !id) {
+  // 1. Enrollment check: Only show enrollment lock if user is NOT enrolled
+  if (!isEnrolled) {
     return (
       <div className="aspect-video bg-gray-900 rounded-xl flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-900/80 to-gray-900/90" />
@@ -62,6 +83,44 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
           <div className="text-5xl mb-4">🔒</div>
           <p className="text-white font-semibold text-lg mb-2">Enroll to Watch</p>
           <p className="text-white/60 text-sm max-w-sm">This lecture is only available to enrolled students.</p>
+        </div>
+      </div>
+    )
+  }
+
+  // 2. Format / Availability check for enrolled users
+  if (!id) {
+    const isDirectVideo = url && (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url.trim()) || url.includes('/storage/'))
+
+    if (isDirectVideo) {
+      return (
+        <div className="aspect-video bg-black rounded-xl overflow-hidden shadow-lg relative">
+          <video
+            controls
+            src={url.trim()}
+            className="w-full h-full"
+            controlsList="nodownload"
+            onEnded={() => {
+              if (courseId && lectureId && studentId) {
+                import('./services/progressService.js').then(({ markLectureComplete }) => {
+                  markLectureComplete(courseId, lectureId, studentId)
+                  onComplete?.()
+                })
+              }
+            }}
+          />
+        </div>
+      )
+    }
+
+    return (
+      <div className="aspect-video bg-neutral-900 rounded-xl flex items-center justify-center relative overflow-hidden border border-neutral-800">
+        <div className="text-center px-6 space-y-2">
+          <div className="text-4xl mb-2">🎬</div>
+          <p className="text-white font-semibold text-base">Video Lecture in Production</p>
+          <p className="text-neutral-400 text-xs sm:text-sm max-w-md">
+            The video for this lecture is currently being prepared. You have full access to study the complete masterclass notes and script below.
+          </p>
         </div>
       </div>
     )
@@ -616,7 +675,8 @@ function LectureScriptReader({ lecture, courseId, studentId, enrolled, hasVideo 
 
 // ─── Main Component ──────────────────────────────────────────
 export function StudentCourseView({ course, onBack }) {
-  const { userId } = useRole()
+  const { userId, role } = useRole()
+  const isAdmin = role === 'admin'
   const [sections, setSections] = useState([])
   const [activeLecture, setActiveLecture] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -648,7 +708,7 @@ export function StudentCourseView({ course, onBack }) {
             .from('students')
             .select('id')
             .eq('profile_id', userId)
-            .single()
+            .maybeSingle()
 
           if (studentRow) {
             setStudentId(studentRow.id)
@@ -912,8 +972,9 @@ export function StudentCourseView({ course, onBack }) {
   }, [course])
 
   const canAccessLecture = (lecture) => {
+    if (isAdmin) return true
     if (enrolled) return true
-    if (lecture.is_free_preview) return true
+    if (lecture?.is_free_preview) return true
     return false
   }
 
@@ -947,10 +1008,12 @@ export function StudentCourseView({ course, onBack }) {
         <Button variant="ghost" size="sm" onClick={onBack}>← Back to Courses</Button>
         <span className="text-gray-300">|</span>
         <span className="text-xs sm:text-sm text-gray-600 font-medium truncate max-w-[150px] sm:max-w-none">{course.title}</span>
-        {enrolled && (
-          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">✓ Enrolled</span>
+        {(enrolled || isAdmin) && (
+          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700">
+            {isAdmin && !enrolled ? '🛡️ Admin Access' : '✓ Enrolled'}
+          </span>
         )}
-        {pendingEnrollment && !enrolled && (
+        {pendingEnrollment && !enrolled && !isAdmin && (
           <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700">⏳ Pending Approval</span>
         )}
       </div>
@@ -961,7 +1024,7 @@ export function StudentCourseView({ course, onBack }) {
         <div className="lg:col-span-2 space-y-6">
 
           {/* Enrollment banner — not enrolled and not pending */}
-          {!checkingEnrollment && !enrolled && !pendingEnrollment && (
+          {!checkingEnrollment && !enrolled && !pendingEnrollment && !isAdmin && (
             <div className="bg-primary rounded-xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="text-white font-semibold text-lg mb-1">Enroll in this Course</h3>
@@ -1008,7 +1071,7 @@ export function StudentCourseView({ course, onBack }) {
           )}
 
           {/* Certificate banner — shown when course is completed */}
-          {enrolled && <CertificateBanner courseId={course.id} studentId={studentId} />}
+          {(enrolled || isAdmin) && <CertificateBanner courseId={course.id} studentId={studentId} />}
 
           {/* Lecture Viewer: Video Player + Script Reader */}
           {activeLecture && canAccessLecture(activeLecture) && activeLecture.video_url ? (
@@ -1016,7 +1079,7 @@ export function StudentCourseView({ course, onBack }) {
               <ProtectedVideoPlayer
                 url={activeLecture.video_url}
                 title={activeLecture.title}
-                isEnrolled={enrolled || activeLecture.is_free_preview}
+                isEnrolled={isAdmin || enrolled || activeLecture.is_free_preview}
                 courseId={course.id}
                 lectureId={activeLecture.id}
                 studentId={studentId}
@@ -1026,7 +1089,7 @@ export function StudentCourseView({ course, onBack }) {
                 lecture={activeLecture}
                 courseId={course.id}
                 studentId={studentId}
-                enrolled={enrolled}
+                enrolled={enrolled || isAdmin}
                 hasVideo={true}
               />
             </div>
@@ -1035,7 +1098,7 @@ export function StudentCourseView({ course, onBack }) {
               lecture={activeLecture}
               courseId={course.id}
               studentId={studentId}
-              enrolled={enrolled}
+              enrolled={enrolled || isAdmin}
               hasVideo={false}
             />
           ) : activeLecture && !canAccessLecture(activeLecture) ? (
@@ -1046,7 +1109,7 @@ export function StudentCourseView({ course, onBack }) {
                 <p className="text-neutral-400 text-xs sm:text-sm max-w-md">
                   This 30-day personal branding video script and action assignment is accessible to enrolled students.
                 </p>
-                {!enrolled && !pendingEnrollment && (
+                {!enrolled && !pendingEnrollment && !isAdmin && (
                   <Button variant="primary" size="sm" onClick={handleEnroll}>
                     {course.is_free ? 'Enroll for Free' : `Enroll for Rs. ${course.fee}`}
                   </Button>
@@ -1125,20 +1188,20 @@ export function StudentCourseView({ course, onBack }) {
             </div>
           )}
 
-          {/* ── Announcements & Resources (enrolled students) ── */}
-          {enrolled && (
+          {/* ── Announcements & Resources (enrolled students & admins) ── */}
+          {(enrolled || isAdmin) && (
             <CourseInfoTabs courseId={course.id} userId={userId} />
           )}
 
-          {/* ── Course Quizzes (enrolled students only) ── */}
-          {enrolled && <StudentQuizSection courseId={course.id} studentId={studentId} />}
+          {/* ── Course Quizzes (enrolled students & admins) ── */}
+          {(enrolled || isAdmin) && <StudentQuizSection courseId={course.id} studentId={studentId} />}
         </div>
 
 
         {/* ── Right: curriculum sidebar ── */}
         <div className="lg:col-span-1">
           {/* Enroll CTA card */}
-          {!checkingEnrollment && !enrolled && !pendingEnrollment && (
+          {!checkingEnrollment && !enrolled && !pendingEnrollment && !isAdmin && (
             <div className="bg-white rounded-xl border border-neutral-200 shadow-sm p-4 sm:p-5 mb-4 lg:sticky lg:top-6 z-10">
               <div className="text-center mb-3">
                 <span className="font-serif text-2xl font-bold text-primary">
