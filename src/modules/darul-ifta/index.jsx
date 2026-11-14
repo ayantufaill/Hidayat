@@ -5,7 +5,7 @@ import { FatwaList } from './FatwaList'
 import { FatwaEditor } from './FatwaEditor'
 import { QuestionSubmitForm } from './QuestionSubmitForm'
 import { WhatsAppButton } from '../../shared/WhatsAppButton'
-import { Star, PenLine, BookOpen, BadgeCheck, Search, BarChart3, Shield, FileText } from 'lucide-react'
+import { PenLine, BookOpen, BadgeCheck, Search, BarChart3, Shield, FileText } from 'lucide-react'
 import { Card, CardContent, Tabs, cn, Modal } from '../../shared/ui'
 import FatwaPlatformModule from '../fatwa-platform'
 
@@ -22,14 +22,14 @@ function DarulIftaHero({ showSubmitBtn = false, onSubmitClick }) {
   }
 
   return (
-    <header className="relative py-24 overflow-hidden bg-primary text-white">
+    <header className="relative py-24 overflow-hidden bg-primary-800 text-white">
       <div className="absolute inset-0 pattern-overlay opacity-20" />
       <div className="max-w-screen-xl mx-auto px-8 relative z-10 flex flex-col md:flex-row items-center gap-12">
         <div className="flex-1 text-center md:text-left">
-          <div className="inline-block px-4 py-1 rounded-full bg-white/10 text-primary-100 font-semibold text-sm mb-6 border border-white/15">
+          <div className="text-sm text-primary-100 mb-4">
             Department of Islamic Jurisprudence
           </div>
-          <h1 className="font-serif text-5xl md:text-6xl font-semibold text-white mb-6 leading-tight">Darul Ifta</h1>
+          <h1 className="font-display text-5xl md:text-6xl font-medium text-white mb-6 leading-tight">Darul Ifta</h1>
           <p className="text-lg text-white/80 max-w-2xl mb-8">
             Guided by classical scholarship and contemporary precision. Our Muftis provide scholarly vetting for every inquiry, ensuring spiritual clarity for the modern era.
           </p>
@@ -42,8 +42,8 @@ function DarulIftaHero({ showSubmitBtn = false, onSubmitClick }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 70,000+ fatwas..."
-                className="w-full h-14 pl-12 pr-28 rounded-xl border-0 bg-white text-gray-900 placeholder-gray-400 text-base shadow-lg focus:outline-none focus:ring-2 focus:ring-white/60"
+                placeholder="Search 70,000+ fatwas"
+                className="w-full h-14 pl-12 pr-28 rounded-xl border-0 bg-white text-gray-900 placeholder-gray-400 text-base focus:outline-none focus:ring-2 focus:ring-white/60"
                 aria-label="Search fatwas"
               />
               <button
@@ -58,24 +58,21 @@ function DarulIftaHero({ showSubmitBtn = false, onSubmitClick }) {
           <div className="flex flex-wrap justify-center md:justify-start gap-4">
             {showSubmitBtn && onSubmitClick && (
               <button onClick={onSubmitClick}
-                className="bg-primary-500 text-primary-900 px-8 py-3 rounded-lg font-semibold hover:shadow-lg  transition-ui">
-                Submit a Request
+                className="bg-white text-primary-800 px-6 py-3 rounded-lg font-medium hover:bg-primary-50 transition-colors">
+                Submit a request
               </button>
             )}
-            <a href="#library" className="border border-white/40 text-primary-100 px-8 py-3 rounded-lg font-semibold hover:bg-white/10 transition-ui">
-              Browse Library
+            <a href="#library" className="border border-white/40 text-white px-6 py-3 rounded-lg font-medium hover:bg-white/10 transition-colors">
+              Browse library
             </a>
           </div>
         </div>
         <div className="flex-1 flex justify-center">
-          <div className="w-80 h-80 rounded-3xl bg-primary-700 border border-white/15 flex items-center justify-center p-8 backdrop-blur-sm shadow-2xl relative">
-            <div className="absolute -top-4 -right-4 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center text-primary-900">
-              <Star className="w-5 h-5" />
-            </div>
+          <div className="w-80 h-80 rounded-2xl bg-primary-900/60 border border-white/10 flex items-center justify-center p-8 relative">
             <div className="text-center">
               <div className="text-6xl mb-4 text-primary-100 font-serif">دار الإفتاء</div>
-              <div className="h-1 w-12 bg-primary-500 mx-auto mb-6" />
-              <p className="font-serif italic text-white/90 text-lg">"Seeking knowledge is an obligation upon every Muslim"</p>
+              <div className="h-px w-12 bg-white/30 mx-auto mb-6" />
+              <p className="font-serif text-white/90 text-lg">"Seeking knowledge is an obligation upon every Muslim"</p>
             </div>
           </div>
         </div>

@@ -111,11 +111,12 @@ export default function KnowledgeTestPage() {
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
-          <span className="text-xs sm:text-xs text-primary-600 font-semibold bg-primary-50 px-3 py-1 rounded-full border border-primary-100">
-            Interactive Learning
-          </span>
+          <p className="font-urdu text-2xl leading-none text-primary-600" dir="rtl" lang="ur" title="Test your knowledge">
+            اپنا علم پرکھیں
+            <span className="sr-only"> Test your knowledge</span>
+          </p>
           <h1 className="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-900 leading-tight">
-            Test Your Islamic Knowledge
+            Test your Islamic knowledge
           </h1>
           <p className="text-sm sm:text-base text-neutral-600">
             Browse and interact with our collection of 40+ flashcards covering essential Islamic ethical conduct, classical teachings, and traditional values.

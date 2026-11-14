@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { BookOpen, Building2, Search, Heart, Sparkles, Compass } from 'lucide-react'
+import { BookOpen, Building2, Search, Heart, Compass } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import PlatformStats from '../components/PlatformStats'
 import { useFatwaStore } from '../stores/fatwaStore'
@@ -79,10 +79,7 @@ export default function PlatformHomePage() {
         aria-labelledby="hero-heading"
       >
         <div className="max-w-3xl mx-auto text-center space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 dark:bg-emerald-500/10 border border-white/20 dark:border-emerald-500/20 text-xs font-semibold text-emerald-100 dark:text-emerald-300">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
-            <span>Authenticated Islamic Knowledge Base</span>
-          </div>
+          <p className="text-sm text-emerald-100/80">Authenticated Islamic knowledge base</p>
 
           <h1 id="hero-heading" className="text-2xl sm:text-4xl lg:text-5xl font-display font-medium text-white tracking-tight leading-tight">
             Islamic Fatwa Platform
@@ -98,7 +95,7 @@ export default function PlatformHomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 70,000+ fatwas by topic, question, or keyword..."
+              placeholder="Search 70,000+ fatwas by topic, question or keyword"
               className="w-full h-13 sm:h-14 rounded-2xl border border-white/20 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] shadow-xl pl-12 pr-28 text-neutral-900 dark:text-white placeholder:text-neutral-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-400"
               aria-label="Search fatwas"
             />

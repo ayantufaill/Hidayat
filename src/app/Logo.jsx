@@ -23,7 +23,7 @@ export default function Logo({ size = 'md', showText = true, className = '' }) {
           <span className={`font-serif font-semibold text-primary ${s.text}`}>
             HIDAYAT
           </span>
-          <span className="text-xs sm:text-xs font-sans text-slate-500 tracking-wide">
+          <span className="text-xs font-sans text-slate-500 tracking-wide">
             Learning Today, Leading Tomorrow
           </span>
         </span>

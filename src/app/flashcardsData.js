@@ -41,15 +41,7 @@ export const flashcards = [
   { q: "In the context of the decline of Muslims, what does 'low status' (pasti) refer to?", a: "A loss of dignity, influence, and spiritual strength on the global stage." },
 ]
 
+// One quiet style for every card: neutral front, green answer side
 export const cardColors = [
-  { front: 'bg-pink-50 border-pink-200', back: 'bg-pink-500', label: 'text-pink-600', hint: 'text-pink-400' },
-  { front: 'bg-emerald-50 border-emerald-200', back: 'bg-emerald-500', label: 'text-emerald-600', hint: 'text-emerald-400' },
-  { front: 'bg-amber-50 border-amber-200', back: 'bg-amber-500', label: 'text-amber-600', hint: 'text-amber-400' },
-  { front: 'bg-blue-50 border-blue-200', back: 'bg-blue-500', label: 'text-blue-600', hint: 'text-blue-400' },
-  { front: 'bg-purple-50 border-purple-200', back: 'bg-purple-500', label: 'text-purple-600', hint: 'text-purple-400' },
-  { front: 'bg-rose-50 border-rose-200', back: 'bg-rose-500', label: 'text-rose-600', hint: 'text-rose-400' },
-  { front: 'bg-teal-50 border-teal-200', back: 'bg-teal-500', label: 'text-teal-600', hint: 'text-teal-400' },
-  { front: 'bg-orange-50 border-orange-200', back: 'bg-orange-500', label: 'text-orange-600', hint: 'text-orange-400' },
-  { front: 'bg-indigo-50 border-indigo-200', back: 'bg-indigo-500', label: 'text-indigo-600', hint: 'text-indigo-400' },
-  { front: 'bg-cyan-50 border-cyan-200', back: 'bg-cyan-500', label: 'text-cyan-600', hint: 'text-cyan-400' },
+  { front: 'bg-white border-neutral-200', back: 'bg-primary-700', label: 'text-neutral-500', hint: 'text-neutral-500' },
 ]

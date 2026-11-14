@@ -57,7 +57,7 @@ function PageLoader() {
  */
 export default function FatwaPlatformModule() {
   return (
-    <div className="fatwa-platform">
+    <div className="fatwa-platform max-w-7xl mx-auto px-4 sm:px-8 py-6 sm:py-8">
       <Suspense fallback={<PageLoader />}>
         <Routes>
           <Route index element={<PlatformHomePage />} />
