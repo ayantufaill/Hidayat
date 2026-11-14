@@ -102,10 +102,10 @@ function FloatingSavedButton() {
   return (
     <Link
       to={`${basePath}/saved`}
-      className="fixed bottom-6 left-6 z-50 flex items-center gap-2 bg-white border border-red-200 text-red-600 px-4 py-2.5 rounded-full shadow-lg hover:shadow-xl hover:bg-red-50 transition-all group"
+      className="fixed bottom-6 left-6 z-50 flex items-center gap-2 bg-white border border-red-200 text-red-600 px-4 py-2.5 rounded-full shadow-lg hover:shadow-xl hover:bg-red-50 transition-ui group"
       title="View saved fatwas"
     >
-      <Heart size={18} fill="currentColor" className="group-hover:scale-110 transition-transform" />
+      <Heart size={18} fill="currentColor" className="transition-transform" />
       <span className="text-sm font-semibold">{count}</span>
       <span className="text-xs text-gray-500 hidden sm:inline">Saved</span>
     </Link>

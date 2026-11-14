@@ -104,9 +104,9 @@ export function RevenueView() {
             <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-100 dark:border-emerald-900/30 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
               <DollarSign className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Total Revenue</h3>
+            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Total Revenue</h3>
           </div>
-          <p className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-white">${totalRevenue.toFixed(2)}</p>
+          <p className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-white">${totalRevenue.toFixed(2)}</p>
         </div>
 
         <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl shadow-xs p-5 transition-colors">
@@ -114,9 +114,9 @@ export function RevenueView() {
             <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Total Enrollments</h3>
+            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Total Enrollments</h3>
           </div>
-          <p className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-white">{totalEnrollments}</p>
+          <p className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-white">{totalEnrollments}</p>
         </div>
 
         <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl shadow-xs p-5 transition-colors">
@@ -124,16 +124,16 @@ export function RevenueView() {
             <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
               <BookOpen className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Active Courses</h3>
+            <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Active Courses</h3>
           </div>
-          <p className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-white">{activeCourses.length}</p>
+          <p className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-white">{activeCourses.length}</p>
         </div>
       </div>
 
       {/* Course Analytics Table */}
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl shadow-xs overflow-hidden">
         <div className="px-6 py-4 border-b border-neutral-100 dark:border-[#1a2e23] flex items-center justify-between">
-          <h3 className="font-display font-bold text-neutral-900 dark:text-neutral-100 text-base">Course Analytics Breakdown</h3>
+          <h3 className="font-display font-medium text-neutral-900 dark:text-neutral-100 text-base">Course Analytics Breakdown</h3>
           <span className="text-xs text-neutral-400">{courses.length} courses total</span>
         </div>
         {courses.length === 0 ? (

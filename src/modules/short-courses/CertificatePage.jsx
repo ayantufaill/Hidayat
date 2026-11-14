@@ -96,7 +96,7 @@ export default function CertificatePage() {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center px-4">
         <div className="max-w-md text-center bg-white rounded-2xl shadow-sm border border-gray-200 p-8">
-          <h1 className="text-xl font-bold text-gray-800 mb-2">Certificate Not Found</h1>
+          <h1 className="text-xl font-semibold text-gray-800 mb-2">Certificate Not Found</h1>
           <p className="text-gray-500 text-sm mb-6">
             This certificate does not exist or is no longer available.
           </p>
@@ -137,7 +137,7 @@ export default function CertificatePage() {
             <button
               onClick={handleDownload}
               disabled={downloading}
-              className="inline-flex items-center gap-2 bg-primary text-white text-sm font-bold px-5 py-2.5 rounded-lg shadow-sm hover:bg-primary-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-2 bg-primary text-white text-sm font-semibold px-5 py-2.5 rounded-lg shadow-sm hover:bg-primary-600 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {downloading ? (
                 <>

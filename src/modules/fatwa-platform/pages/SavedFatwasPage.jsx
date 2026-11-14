@@ -77,7 +77,7 @@ export default function SavedFatwasPage() {
                   {fatwa.dar_ul_ifta && (
                     <span className="text-xs text-neutral-400">• {fatwa.dar_ul_ifta}</span>
                   )}
-                  <span className="text-[10px] text-neutral-400 ml-auto font-mono">
+                  <span className="text-xs text-neutral-400 ml-auto font-mono">
                     {new Date(fatwa.saved_at).toLocaleDateString()}
                   </span>
                 </div>

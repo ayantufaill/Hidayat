@@ -82,7 +82,7 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-2xl font-semibold text-gray-900 flex items-center gap-3">
             <BarChart3 className="w-7 h-7 text-primary" />
             Operations Dashboard
           </h1>
@@ -273,7 +273,7 @@ export default function AdminDashboard() {
                   <span className="text-xs text-gray-500">
                     {mod.active_users} users
                   </span>
-                  <Badge className={`text-[10px] ${mod.is_enabled ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                  <Badge className={`text-xs ${mod.is_enabled ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                     {mod.is_enabled ? 'ON' : 'OFF'}
                   </Badge>
                 </div>
@@ -309,7 +309,7 @@ export default function AdminDashboard() {
                     <ActivityIcon type={item.activity_type} />
                     <div className="flex-1 min-w-0">
                       <p className="text-xs text-gray-700 truncate">{item.description}</p>
-                      <p className="text-[10px] text-gray-400">
+                      <p className="text-xs text-gray-400">
                         {item.actor_name} · {formatRelative(item.occurred_at)}
                       </p>
                     </div>
@@ -365,9 +365,9 @@ function KpiCard({ icon: Icon, label, value, sub, color, alert = false }) {
           <Icon className="w-4 h-4" />
         </div>
       </div>
-      <p className="text-xl font-bold text-gray-900">{value}</p>
-      <p className="text-[10px] text-gray-500 mt-0.5">{label}</p>
-      {sub && <p className="text-[10px] text-gray-400 mt-0.5">{sub}</p>}
+      <p className="text-xl font-semibold text-gray-900">{value}</p>
+      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
+      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
     </motion.div>
   )
 }
@@ -384,8 +384,8 @@ function PipelineStat({ label, value, color }) {
 
   return (
     <div className={`rounded-lg border px-3 py-2 ${colors[color]}`}>
-      <p className="text-lg font-bold">{value}</p>
-      <p className="text-[10px] opacity-70">{label}</p>
+      <p className="text-lg font-semibold">{value}</p>
+      <p className="text-xs opacity-70">{label}</p>
     </div>
   )
 }
@@ -406,11 +406,11 @@ function MiniChart({ title, subtitle, icon: Icon, data, dataKey, secondaryKey, x
 
         {labels && (
           <div className="flex items-center gap-4 mb-3">
-            <span className="flex items-center gap-1 text-[10px] text-gray-500">
+            <span className="flex items-center gap-1 text-xs text-gray-500">
               <span className="w-2 h-2 rounded-full bg-primary-400" /> {labels.primary}
             </span>
             {labels.secondary && (
-              <span className="flex items-center gap-1 text-[10px] text-gray-500">
+              <span className="flex items-center gap-1 text-xs text-gray-500">
                 <span className="w-2 h-2 rounded-full bg-green-400" /> {labels.secondary}
               </span>
             )}
@@ -429,16 +429,16 @@ function MiniChart({ title, subtitle, icon: Icon, data, dataKey, secondaryKey, x
               <div key={i} className="flex-1 flex flex-col items-center justify-end h-full gap-px group relative">
                 {secondaryKey && secPct > 0 && (
                   <div
-                    className="w-full bg-green-300 rounded-t-sm min-h-[1px] transition-all group-hover:bg-green-400"
+                    className="w-full bg-green-300 rounded-t-sm min-h-[1px] transition-ui group-hover:bg-green-400"
                     style={{ height: `${Math.max(secPct, 2)}%` }}
                   />
                 )}
                 <div
-                  className="w-full bg-primary-300 rounded-t-sm min-h-[1px] transition-all group-hover:bg-primary-500"
+                  className="w-full bg-primary-300 rounded-t-sm min-h-[1px] transition-ui group-hover:bg-primary-500"
                   style={{ height: `${Math.max(pct, 2)}%` }}
                 />
                 {/* Tooltip on hover */}
-                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[9px] px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
+                <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-xs px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap z-10">
                   {format === 'currency' ? `Rs. ${val.toLocaleString()}` : val}
                 </div>
               </div>
@@ -449,10 +449,10 @@ function MiniChart({ title, subtitle, icon: Icon, data, dataKey, secondaryKey, x
         {/* X-axis labels (first and last) */}
         {data.length > 0 && (
           <div className="flex justify-between mt-1">
-            <span className="text-[9px] text-gray-400">
+            <span className="text-xs text-gray-400">
               {formatDate(data[0]?.[xKey])}
             </span>
-            <span className="text-[9px] text-gray-400">
+            <span className="text-xs text-gray-400">
               {formatDate(data[data.length - 1]?.[xKey])}
             </span>
           </div>

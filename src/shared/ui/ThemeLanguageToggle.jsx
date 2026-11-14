@@ -38,7 +38,7 @@ export function ThemeLanguageToggle({ className, showLanguage = true, showTheme 
             title="Change language"
           >
             <Languages className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
-            <span className="uppercase text-[11px] font-bold tracking-wider hidden sm:inline">
+            <span className="text-xs font-medium hidden sm:inline">
               {language}
             </span>
           </button>
@@ -58,7 +58,7 @@ export function ThemeLanguageToggle({ className, showLanguage = true, showTheme 
                     className={cn(
                       'w-full text-left px-3 py-1.5 text-xs flex items-center justify-between hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors',
                       isSelected
-                        ? 'font-bold text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/30'
+                        ? 'font-medium text-primary-600 dark:text-primary-400 bg-primary-50/50 dark:bg-primary-950/30'
                         : 'text-neutral-700 dark:text-neutral-200'
                     )}
                   >

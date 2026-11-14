@@ -9,7 +9,7 @@ export default function ConsultancyPage() {
   return (
     <ContentPage title="Consultancy Services">
       <PageHero
-        eyebrow="Professional Advisory & Solutions"
+        eyebrow="Professional advisory & solutions"
         title="Consultancy Services"
         description={CONSULTANCY_INTRO}
       >

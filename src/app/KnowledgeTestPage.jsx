@@ -38,12 +38,12 @@ function Flashcard({ card, index, onReveal }) {
           >
             <div className={`flex items-center gap-2 mb-3 ${color.label}`}>
               <HelpCircle className="w-4.5 h-4.5" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Question {index + 1}</span>
+              <span className="text-xs font-semibold">Question {index + 1}</span>
             </div>
             <p className="font-display text-sm sm:text-base text-gray-800 leading-relaxed line-clamp-5 flex-1 font-medium">
               {card.q}
             </p>
-            <p className={`text-[10px] mt-2 text-center font-semibold ${color.hint}`}>Tap to reveal answer</p>
+            <p className={`text-xs mt-2 text-center font-semibold ${color.hint}`}>Tap to reveal answer</p>
           </motion.div>
         ) : (
           <motion.div
@@ -57,12 +57,12 @@ function Flashcard({ card, index, onReveal }) {
           >
             <div className="flex items-center gap-2 text-white/80 mb-3">
               <Lightbulb className="w-4.5 h-4.5" />
-              <span className="text-[10px] font-bold uppercase tracking-widest">Answer</span>
+              <span className="text-xs font-semibold">Answer</span>
             </div>
             <p className="font-display text-sm sm:text-base leading-relaxed line-clamp-5 flex-1">
               {card.a}
             </p>
-            <p className="text-[10px] text-white/60 mt-2 text-center font-medium">Tap to see question</p>
+            <p className="text-xs text-white/60 mt-2 text-center font-medium">Tap to see question</p>
           </motion.div>
         )}
       </AnimatePresence>
@@ -111,10 +111,10 @@ export default function KnowledgeTestPage() {
         
         {/* Header Section */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-4">
-          <span className="text-[10px] sm:text-xs text-primary-600 tracking-[0.3em] uppercase font-bold bg-primary-50 px-3 py-1 rounded-full border border-primary-100">
+          <span className="text-xs sm:text-xs text-primary-600 font-semibold bg-primary-50 px-3 py-1 rounded-full border border-primary-100">
             Interactive Learning
           </span>
-          <h1 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-neutral-900 leading-tight">
+          <h1 className="font-display font-medium text-3xl sm:text-4xl lg:text-5xl text-neutral-900 leading-tight">
             Test Your Islamic Knowledge
           </h1>
           <p className="text-sm sm:text-base text-neutral-600">
@@ -132,13 +132,13 @@ export default function KnowledgeTestPage() {
                 <Award className="w-5 h-5 text-primary-500" />
                 Your Progress: {revealedIds.size} / {flashcards.length} Cards Flipped
               </span>
-              <span className="text-xs font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">
+              <span className="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">
                 {progressPercentage}% Completed
               </span>
             </div>
             <div className="w-full h-3 bg-neutral-100 rounded-full overflow-hidden border border-neutral-200">
               <div
-                className="h-full bg-gradient-to-r from-primary-500 to-primary-600 transition-all duration-500 ease-out"
+                className="h-full bg-primary-600 transition-transform duration-500 ease-out"
                 style={{ width: `${progressPercentage}%` }}
               />
             </div>

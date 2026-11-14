@@ -209,7 +209,7 @@ export function EvaluationView({ selectedStudent, selectedLevel }) {
   return (
     <div className="space-y-6">
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl p-6 shadow-xs">
-        <h2 className="text-xl font-display font-bold text-neutral-900 dark:text-white">
+        <h2 className="text-xl font-display font-medium text-neutral-900 dark:text-white">
           Evaluations for {selectedStudent.profiles?.full_name} — {selectedLevel.name}
         </h2>
       </div>
@@ -223,7 +223,7 @@ export function EvaluationView({ selectedStudent, selectedLevel }) {
       {levelCompletion === 'complete' && (
         <div className="p-5 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 flex items-center justify-between flex-wrap gap-4 shadow-xs">
           <div>
-            <p className="font-bold text-emerald-900 dark:text-emerald-200">Level Complete!</p>
+            <p className="font-semibold text-emerald-900 dark:text-emerald-200">Level Complete!</p>
             <p className="text-sm text-emerald-700 dark:text-emerald-300">This student has passed all subjects and is eligible for promotion.</p>
           </div>
           <Button
@@ -244,7 +244,7 @@ export function EvaluationView({ selectedStudent, selectedLevel }) {
       </Button>
 
       <Modal open={showEvaluationForm} onClose={() => setShowEvaluationForm(false)} size="sm">
-        <h3 className="text-lg font-display font-bold text-neutral-900 dark:text-white mb-4">Record Evaluation</h3>
+        <h3 className="text-lg font-display font-medium text-neutral-900 dark:text-white mb-4">Record Evaluation</h3>
         <form onSubmit={handleRecordEvaluation} className="space-y-4">
           <div className="space-y-2">
             <label htmlFor="subject-select" className="text-sm font-semibold text-neutral-700 dark:text-neutral-300">Subject</label>

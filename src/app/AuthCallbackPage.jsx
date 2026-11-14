@@ -122,7 +122,7 @@ export default function AuthCallbackPage() {
         {status === 'processing' && (
           <div className="bg-white rounded-2xl border border-neutral-200 shadow-sm p-8 space-y-4">
             <Loader2 className="w-12 h-12 text-primary-500 animate-spin mx-auto" />
-            <h1 className="font-display font-bold text-xl text-neutral-900">
+            <h1 className="font-display font-medium text-xl text-neutral-900">
               Verifying your email…
             </h1>
             <p className="text-sm text-neutral-500">
@@ -136,7 +136,7 @@ export default function AuthCallbackPage() {
             <div className="w-16 h-16 rounded-full bg-success/10 flex items-center justify-center mx-auto">
               <CheckCircle className="w-9 h-9 text-success" />
             </div>
-            <h1 className="font-display font-bold text-xl text-neutral-900">
+            <h1 className="font-display font-medium text-xl text-neutral-900">
               Email verified!
             </h1>
             <p className="text-sm text-neutral-500">
@@ -153,7 +153,7 @@ export default function AuthCallbackPage() {
             <div className="w-16 h-16 rounded-full bg-error/10 flex items-center justify-center mx-auto">
               <XCircle className="w-9 h-9 text-error" />
             </div>
-            <h1 className="font-display font-bold text-xl text-neutral-900">
+            <h1 className="font-display font-medium text-xl text-neutral-900">
               Verification failed
             </h1>
             <p className="text-sm text-neutral-500">

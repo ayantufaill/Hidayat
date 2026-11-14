@@ -2,7 +2,7 @@ import { cva } from 'class-variance-authority'
 import { cn } from './utils'
 
 const badgeVariants = cva(
-  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-wide truncate max-w-[200px] border transition-colors',
+  'inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium truncate max-w-[200px] border transition-colors',
   {
     variants: {
       variant: {

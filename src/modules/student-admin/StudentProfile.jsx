@@ -131,7 +131,7 @@ export function StudentProfile({ student, onBack, onStatusChange }) {
         <h3 className="mb-4">Documents</h3>
         <label className="cursor-pointer inline-flex items-center gap-2 text-sm">
           <Button variant="outline" size="sm" asChild>
-            <span>{uploadingDoc ? 'Uploading…' : '📎 Upload Document'}</span>
+            <span>{uploadingDoc ? 'Uploading…' : 'Upload document'}</span>
           </Button>
           <input type="file" className="hidden" onChange={handleDocumentUpload} disabled={uploadingDoc} />
         </label>

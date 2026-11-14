@@ -79,7 +79,7 @@ export function ErrorState({
           </button>
 
           {showDetails && (
-            <pre className="mt-2 p-3 text-[11px] font-mono bg-neutral-100 dark:bg-neutral-800 text-red-600 dark:text-red-400 rounded-lg overflow-x-auto whitespace-pre-wrap">
+            <pre className="mt-2 p-3 text-xs font-mono bg-neutral-100 dark:bg-neutral-800 text-red-600 dark:text-red-400 rounded-lg overflow-x-auto whitespace-pre-wrap">
               {technicalMessage}
             </pre>
           )}

@@ -48,11 +48,12 @@ describe('FatwaCard', () => {
     expect(link).toHaveAttribute('href', '/fatwas/ruling-on-missed-prayers')
   })
 
-  it('applies hover animation classes for scale and shadow transition', () => {
+  it('uses a quiet border change on hover instead of scale or shadow', () => {
     renderCard()
     const link = screen.getByRole('link')
-    expect(link.className).toContain('hover:scale-[1.02]')
-    expect(link.className).toContain('hover:shadow-lg')
+    expect(link.className).toContain('hover:border-neutral-300')
+    expect(link.className).toContain('transition-colors')
+    expect(link.className).not.toContain('hover:scale')
     expect(link.className).toContain('duration-150')
   })
 

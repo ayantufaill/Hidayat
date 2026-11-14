@@ -22,7 +22,7 @@ function AvatarCircle({ avatarUrl, initials }) {
     )
   }
   return (
-    <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-primary-500/30 shadow-xs">
+    <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-xs font-semibold ring-2 ring-primary-500/30 shadow-xs">
       {initials}
     </div>
   )
@@ -110,7 +110,7 @@ export default function AuthenticatedLayout({ children }) {
       {/* Desktop SideNav (fixed to viewport so you never scroll past it) */}
       <div
         className={cn(
-          'hidden md:block flex-shrink-0 fixed top-0 left-0 h-screen z-30 transition-all duration-300 ease-in-out',
+          'hidden md:block flex-shrink-0 fixed top-0 left-0 h-screen z-30 transition-ui duration-300 ease-in-out',
           collapsed ? 'w-[72px]' : 'w-[270px]'
         )}
       >
@@ -124,7 +124,7 @@ export default function AuthenticatedLayout({ children }) {
       {/* Spacer to preserve document flow for fixed sidebar */}
       <div
         className={cn(
-          'hidden md:block flex-shrink-0 transition-all duration-300 ease-in-out',
+          'hidden md:block flex-shrink-0 transition-ui duration-300 ease-in-out',
           collapsed ? 'w-[72px]' : 'w-[270px]'
         )}
         aria-hidden="true"
@@ -192,7 +192,7 @@ export default function AuthenticatedLayout({ children }) {
             {/* Direct button to Public Home */}
             <Link
               to="/"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-primary-700 dark:hover:text-primary-400 bg-neutral-100/80 dark:bg-[#14221b] hover:bg-primary-50 dark:hover:bg-primary-950/40 border border-neutral-200/80 dark:border-[#1a2e23] rounded-lg transition-all"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-primary-700 dark:hover:text-primary-400 bg-neutral-100/80 dark:bg-[#14221b] hover:bg-primary-50 dark:hover:bg-primary-950/40 border border-neutral-200/80 dark:border-[#1a2e23] rounded-lg transition-ui"
             >
               <Home className="w-3.5 h-3.5 text-neutral-500 dark:text-neutral-400" />
               <span>Public Website</span>
@@ -203,7 +203,7 @@ export default function AuthenticatedLayout({ children }) {
             <div className="relative">
               <button
                 onClick={() => setUserDropdownOpen((o) => !o)}
-                className="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-primary-500/20 transition-all cursor-pointer"
+                className="flex items-center gap-2 p-1 rounded-full hover:ring-2 hover:ring-primary-500/20 transition-ui cursor-pointer"
                 aria-label="User profile menu"
               >
                 <AvatarCircle avatarUrl={avatarUrl} initials={initials} />
@@ -220,7 +220,7 @@ export default function AuthenticatedLayout({ children }) {
                       <p className="font-semibold text-neutral-800 dark:text-neutral-100 truncate">{displayName}</p>
                       <div className="flex items-center justify-between mt-1">
                         <span className={cn(
-                          "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block",
+                          "text-xs font-semibold px-2 py-0.5 rounded-full inline-block",
                           role === 'student'
                             ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                             : "bg-primary-100 dark:bg-primary-950/60 text-primary-800 dark:text-primary-300 border border-primary-200 dark:border-primary-800"

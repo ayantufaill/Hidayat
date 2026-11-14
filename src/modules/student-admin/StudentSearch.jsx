@@ -49,7 +49,7 @@ export function StudentSearch({ onSelectStudent }) {
   return (
     <div className="space-y-6">
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl shadow-xs p-6">
-        <h2 className="text-xl font-display font-bold text-neutral-900 dark:text-white mb-4">Search Students</h2>
+        <h2 className="text-xl font-display font-medium text-neutral-900 dark:text-white mb-4">Search Students</h2>
         <form onSubmit={handleSearch}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
             <div className="space-y-2">
@@ -64,21 +64,21 @@ export function StudentSearch({ onSelectStudent }) {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
             <div className="space-y-2">
               <Label>Program</Label>
-              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-all outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.program} onChange={e => set('program', e.target.value)}>
+              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-ui outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.program} onChange={e => set('program', e.target.value)}>
                 <option value="">All Programs</option>
                 {programs.map(p => <option key={p} value={p}>{p}</option>)}
               </select>
             </div>
             <div className="space-y-2">
               <Label>Academic Level</Label>
-              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-all outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.level} onChange={e => set('level', e.target.value)}>
+              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-ui outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.level} onChange={e => set('level', e.target.value)}>
                 <option value="">All Levels</option>
                 {levels.map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
               </select>
             </div>
             <div className="space-y-2">
               <Label>Status</Label>
-              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-all outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.status} onChange={e => set('status', e.target.value)}>
+              <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-ui outline-none focus:ring-2 focus:ring-primary-500" value={searchParams.status} onChange={e => set('status', e.target.value)}>
                 <option value="">All Statuses</option>
                 <option value="active">Active</option>
                 <option value="suspended">Suspended</option>
@@ -99,7 +99,7 @@ export function StudentSearch({ onSelectStudent }) {
 
       {results.length > 0 && (
         <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl shadow-xs p-6">
-          <h3 className="text-base font-display font-bold text-neutral-800 dark:text-neutral-200 mb-4">Results ({results.length})</h3>
+          <h3 className="text-base font-display font-medium text-neutral-800 dark:text-neutral-200 mb-4">Results ({results.length})</h3>
           <div className="overflow-x-auto custom-scrollbar">
             <table className="w-full text-sm">
               <thead className="border-b border-neutral-200/80 dark:border-[#1a2e23] bg-neutral-50/60 dark:bg-[#14221b]">

@@ -216,7 +216,7 @@ export function HifzProgressGrid({ student, onBack }) {
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl p-6 shadow-xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-xl font-display font-bold text-neutral-900 dark:text-white">
+            <h2 className="text-xl font-display font-medium text-neutral-900 dark:text-white">
               Hifz Progress - {student?.profiles?.full_name}
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1 font-mono">
@@ -237,7 +237,7 @@ export function HifzProgressGrid({ student, onBack }) {
 
       {hifzStatus === 'complete' && (
         <div className="p-5 rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/50">
-          <p className="font-bold text-emerald-900 dark:text-emerald-200">Hifz Complete!</p>
+          <p className="font-semibold text-emerald-900 dark:text-emerald-200">Hifz Complete!</p>
           <p className="text-sm text-emerald-700 dark:text-emerald-300">All 30 Juz have been memorized.</p>
         </div>
       )}
@@ -250,18 +250,18 @@ export function HifzProgressGrid({ student, onBack }) {
           return (
             <div
               key={juzNumber}
-              className={`rounded-2xl border p-3.5 transition-all shadow-xs ${getStatusColor(status)}`}
+              className={`rounded-2xl border p-3.5 transition-ui shadow-xs ${getStatusColor(status)}`}
             >
-              <div className="text-sm font-bold text-neutral-900 dark:text-white mb-1">Juz {juzNumber}</div>
-              <Badge variant={getStatusBadgeVariant(status)} className="text-[10px] mb-2.5">
+              <div className="text-sm font-semibold text-neutral-900 dark:text-white mb-1">Juz {juzNumber}</div>
+              <Badge variant={getStatusBadgeVariant(status)} className="text-xs mb-2.5">
                 {getStatusLabel(status)}
               </Badge>
 
               <div className="flex gap-1.5 flex-wrap">
                 <button
                   onClick={() => handleStatusChange(juzNumber, 'not_started')}
-                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-all cursor-pointer ${
-                    status === 'not_started' ? 'bg-neutral-300 dark:bg-neutral-600 border-neutral-400 dark:border-neutral-500 font-bold' : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400'
+                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-ui cursor-pointer ${
+                    status === 'not_started' ? 'bg-neutral-300 dark:bg-neutral-600 border-neutral-400 dark:border-neutral-500 font-semibold' : 'border-neutral-300 dark:border-neutral-700 hover:border-neutral-400'
                   }`}
                   title="Not Started"
                   aria-label={`Mark Juz ${juzNumber} as Not Started`}
@@ -270,8 +270,8 @@ export function HifzProgressGrid({ student, onBack }) {
                 </button>
                 <button
                   onClick={() => handleStatusChange(juzNumber, 'in_progress')}
-                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-all cursor-pointer ${
-                    status === 'in_progress' ? 'bg-amber-400 border-amber-500 font-bold text-amber-950' : 'border-neutral-300 dark:border-neutral-700 hover:border-amber-400'
+                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-ui cursor-pointer ${
+                    status === 'in_progress' ? 'bg-amber-400 border-amber-500 font-semibold text-amber-950' : 'border-neutral-300 dark:border-neutral-700 hover:border-amber-400'
                   }`}
                   title="In Progress"
                   aria-label={`Mark Juz ${juzNumber} as In Progress`}
@@ -280,8 +280,8 @@ export function HifzProgressGrid({ student, onBack }) {
                 </button>
                 <button
                   onClick={() => handleStatusChange(juzNumber, 'memorized')}
-                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-all cursor-pointer ${
-                    status === 'memorized' ? 'bg-emerald-500 border-emerald-600 font-bold text-white' : 'border-neutral-300 dark:border-neutral-700 hover:border-emerald-400'
+                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-ui cursor-pointer ${
+                    status === 'memorized' ? 'bg-emerald-500 border-emerald-600 font-semibold text-white' : 'border-neutral-300 dark:border-neutral-700 hover:border-emerald-400'
                   }`}
                   title="Memorized"
                   aria-label={`Mark Juz ${juzNumber} as Memorized`}
@@ -290,8 +290,8 @@ export function HifzProgressGrid({ student, onBack }) {
                 </button>
                 <button
                   onClick={() => handleStatusChange(juzNumber, 'revised')}
-                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-all cursor-pointer ${
-                    status === 'revised' ? 'bg-blue-500 border-blue-600 font-bold text-white' : 'border-neutral-300 dark:border-neutral-700 hover:border-blue-400'
+                  className={`w-6 h-6 rounded-full border text-xs flex items-center justify-center transition-ui cursor-pointer ${
+                    status === 'revised' ? 'bg-blue-500 border-blue-600 font-semibold text-white' : 'border-neutral-300 dark:border-neutral-700 hover:border-blue-400'
                   }`}
                   title="Revised"
                   aria-label={`Mark Juz ${juzNumber} as Revised`}
@@ -301,7 +301,7 @@ export function HifzProgressGrid({ student, onBack }) {
               </div>
 
               {juzData?.memorized_at && (
-                <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-2 font-mono">
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-2 font-mono">
                   {new Date(juzData.memorized_at).toLocaleDateString()}
                 </p>
               )}
@@ -322,7 +322,7 @@ export function HifzProgressGrid({ student, onBack }) {
 
         {showAuditLog && (
           <div className="space-y-3 bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl p-6 shadow-xs">
-            <h3 className="text-lg font-display font-bold text-neutral-900 dark:text-white">Change History</h3>
+            <h3 className="text-lg font-display font-medium text-neutral-900 dark:text-white">Change History</h3>
             {auditLog.length === 0 ? (
               <EmptyState
                 icon={History}

@@ -189,21 +189,21 @@ export function EnrollmentView({ course, onBack }) {
       <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 mb-6">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h1 className="font-serif text-xl text-primary font-bold mb-1">{course.title}</h1>
+            <h1 className="font-serif text-xl text-primary font-semibold mb-1">{course.title}</h1>
             <p className="text-sm text-gray-500">{course.subtitle || course.description?.slice(0, 100)}</p>
           </div>
           <div className="flex gap-3 text-center flex-shrink-0">
             <div className="bg-neutral-50 rounded-lg px-4 py-2">
-              <div className="text-lg font-bold text-primary">{enrollments.length}</div>
-              <div className="text-[10px] text-gray-400 uppercase tracking-wide">Total</div>
+              <div className="text-lg font-semibold text-primary">{enrollments.length}</div>
+              <div className="text-xs text-gray-400">Total</div>
             </div>
             <div className="bg-green-50 rounded-lg px-4 py-2">
-              <div className="text-lg font-bold text-green-700">{activeCount}</div>
-              <div className="text-[10px] text-gray-400 uppercase tracking-wide">Active</div>
+              <div className="text-lg font-semibold text-green-700">{activeCount}</div>
+              <div className="text-xs text-gray-400">Active</div>
             </div>
             <div className="bg-blue-50 rounded-lg px-4 py-2">
-              <div className="text-lg font-bold text-blue-700">{completedCount}</div>
-              <div className="text-[10px] text-gray-400 uppercase tracking-wide">Completed</div>
+              <div className="text-lg font-semibold text-blue-700">{completedCount}</div>
+              <div className="text-xs text-gray-400">Completed</div>
             </div>
           </div>
         </div>
@@ -219,7 +219,7 @@ export function EnrollmentView({ course, onBack }) {
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 mb-6">
           <h3 className="font-semibold text-neutral-700 mb-4">Enroll a Student</h3>
           <form onSubmit={handleEnroll} className="flex flex-col sm:flex-row gap-3">
-            <select className="h-10 flex-1 rounded-lg border border-neutral-200 px-3 text-sm shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] transition-all duration-150 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500" value={selectedStudent} onChange={e => setSelectedStudent(e.target.value)} required>
+            <select className="h-10 flex-1 rounded-lg border border-neutral-200 px-3 text-sm shadow-[inset_0_1px_2px_rgba(0,0,0,0.06)] transition-ui duration-150 outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500" value={selectedStudent} onChange={e => setSelectedStudent(e.target.value)} required>
               <option value="">Select student…</option>
               {availableStudents.map(s => (
                 <option key={s.id} value={s.id}>{s.profiles?.full_name} ({s.enrollment_number})</option>
@@ -272,20 +272,20 @@ export function EnrollmentView({ course, onBack }) {
                     <TableCell>
                       {inv ? (
                         <div className="space-y-1">
-                          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${PAYMENT_STATUS_STYLES[inv.status]}`}>
-                            {inv.status === 'pending' ? '⏳ Pending' : inv.status === 'verified' ? '✓ Verified' : '✗ Rejected'}
+                          <span className={`text-xs font-semibold px-2 py-0.5 rounded-full border ${PAYMENT_STATUS_STYLES[inv.status]}`}>
+                            {inv.status === 'pending' ? 'Pending' : inv.status === 'verified' ? '✓ Verified' : '✗ Rejected'}
                           </span>
-                          <div className="text-[10px] text-gray-500">
+                          <div className="text-xs text-gray-500">
                             <span className="capitalize">{inv.payment_method}</span> · TXN: <span className="font-mono">{inv.transaction_id}</span>
                           </div>
-                          <div className="text-[10px] text-gray-400">Rs. {inv.amount} · {inv.invoice_number}</div>
+                          <div className="text-xs text-gray-400">Rs. {inv.amount} · {inv.invoice_number}</div>
                         </div>
                       ) : (
                         <span className="text-xs text-gray-400">{e.payment_ref || '—'}</span>
                       )}
                     </TableCell>
                     <TableCell>
-                      <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${STATUS_STYLES[e.status] || 'bg-gray-100 text-gray-600'}`}>
+                      <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${STATUS_STYLES[e.status] || 'bg-gray-100 text-gray-600'}`}>
                         {e.status}
                       </span>
                     </TableCell>
@@ -303,10 +303,10 @@ export function EnrollmentView({ course, onBack }) {
                             >
                               {cert.certificate_number}
                             </a>
-                            <p className="text-[10px] text-gray-400">
+                            <p className="text-xs text-gray-400">
                               {cert.student_name} · {new Date(cert.issued_at).toLocaleDateString()}
                             </p>
-                            <span className={`text-[10px] font-medium ${cert.is_active ? 'text-green-600' : 'text-red-500'}`}>
+                            <span className={`text-xs font-medium ${cert.is_active ? 'text-green-600' : 'text-red-500'}`}>
                               {cert.is_active ? '✓ Active' : '✗ Revoked'}
                             </span>
                           </div>
@@ -387,7 +387,7 @@ export function EnrollmentView({ course, onBack }) {
         <div className="space-y-3">
           {rejectingInvoice && (
             <p className="text-xs text-neutral-500">
-              TXN: <span className="font-mono font-bold text-neutral-800 dark:text-neutral-200">{rejectingInvoice.transaction_id}</span>
+              TXN: <span className="font-mono font-semibold text-neutral-800 dark:text-neutral-200">{rejectingInvoice.transaction_id}</span>
             </p>
           )}
           <div className="space-y-1.5">

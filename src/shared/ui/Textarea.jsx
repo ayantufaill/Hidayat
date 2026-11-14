@@ -20,7 +20,7 @@ export const Textarea = forwardRef(({ className, error, onInput, ...props }, ref
     <textarea
       ref={ref}
       className={cn(
-        'w-full min-h-[88px] max-h-[320px] rounded-xl border px-3.5 py-2.5 text-sm transition-all duration-150 outline-none resize-none',
+        'w-full min-h-[88px] max-h-[320px] rounded-lg border px-3.5 py-2.5 text-sm transition-[color,background-color,border-color,box-shadow] duration-150 outline-none resize-none',
         'bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500',
         'border-neutral-200/90 dark:border-[#1a2e23] focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:focus:border-emerald-500/80',
         error && 'border-red-500 dark:border-red-500 focus:ring-red-500 focus:border-red-500',

@@ -51,7 +51,7 @@ export default function CertificateVerifyPage() {
           className="max-w-md w-full bg-white rounded-2xl shadow-lg border border-red-200 p-8 text-center"
         >
           <ShieldX className="w-16 h-16 text-red-400 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-red-700 mb-2">Certificate Not Found</h1>
+          <h1 className="text-2xl font-semibold text-red-700 mb-2">Certificate Not Found</h1>
           <p className="text-gray-600 mb-4">
             The verification code <code className="bg-gray-100 px-2 py-0.5 rounded text-sm">{code}</code> does not match any valid certificate.
           </p>
@@ -73,7 +73,7 @@ export default function CertificateVerifyPage() {
         {/* Verified Badge */}
         <div className="bg-green-50 border border-green-200 rounded-2xl p-8 text-center mb-6">
           <ShieldCheck className="w-20 h-20 text-green-500 mx-auto mb-4" />
-          <h1 className="text-2xl font-bold text-green-700 mb-1">Certificate Verified ✓</h1>
+          <h1 className="text-2xl font-semibold text-green-700 mb-1">Certificate Verified ✓</h1>
           <p className="text-green-600 text-sm">This is an authentic Hidayat Academy certificate.</p>
         </div>
 
@@ -82,8 +82,8 @@ export default function CertificateVerifyPage() {
           <div className="flex items-center gap-3 pb-4 border-b border-gray-100">
             <Award className="w-10 h-10 text-primary-500" />
             <div>
-              <p className="text-xs text-gray-400 uppercase tracking-wide">Certificate of Completion</p>
-              <p className="text-sm font-bold text-gray-800">{result.certificate_number}</p>
+              <p className="text-xs text-gray-400">Certificate of Completion</p>
+              <p className="text-sm font-semibold text-gray-800">{result.certificate_number}</p>
             </div>
           </div>
 
@@ -95,12 +95,12 @@ export default function CertificateVerifyPage() {
               year: 'numeric', month: 'long', day: 'numeric'
             })} />
             <Detail label="Status" value={result.is_active ? '✓ Active' : '✗ Revoked'}
-              valueClass={result.is_active ? 'text-green-600 font-bold' : 'text-red-600 font-bold'} />
+              valueClass={result.is_active ? 'text-green-600 font-semibold' : 'text-red-600 font-semibold'} />
             {result.signature_valid !== null && result.signature_valid !== undefined && (
               <Detail
                 label="Digital Signature"
-                value={result.signature_valid ? '✓ Cryptographically Verified' : '⚠ Signature Mismatch'}
-                valueClass={result.signature_valid ? 'text-green-600 font-bold' : 'text-orange-600 font-bold'}
+                value={result.signature_valid ? '✓ Cryptographically Verified' : 'Signature mismatch'}
+                valueClass={result.signature_valid ? 'text-green-600 font-semibold' : 'text-orange-600 font-semibold'}
               />
             )}
           </div>
@@ -118,7 +118,7 @@ export default function CertificateVerifyPage() {
 function Detail({ label, value, valueClass = '' }) {
   return (
     <div>
-      <p className="text-xs text-gray-400 uppercase tracking-wide mb-0.5">{label}</p>
+      <p className="text-xs text-gray-400 mb-0.5">{label}</p>
       <p className={`text-sm text-gray-800 font-medium ${valueClass}`}>{value || '—'}</p>
     </div>
   )

@@ -15,7 +15,7 @@ export const Card = forwardRef(({ interactive, variant, className, children, ...
     ref={ref}
     className={cn(
       'bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] text-neutral-900 dark:text-neutral-100 rounded-2xl shadow-xs transition-colors duration-200',
-      interactive && 'cursor-pointer transition-all duration-200 hover:shadow-md hover:-translate-y-0.5 hover:border-primary-400 dark:hover:border-primary-500/50 dark:hover:bg-[#14221b] focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
+      interactive && 'cursor-pointer hover:border-neutral-300 dark:hover:border-[#2a4436] dark:hover:bg-[#14221b] focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none',
       variant && `border-l-4 border-l-${variant}`,
       className
     )}

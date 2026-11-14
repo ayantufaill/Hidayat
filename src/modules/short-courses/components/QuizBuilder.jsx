@@ -161,7 +161,7 @@ export function QuizBuilder({ courseId, quizId = null, createdBy, onComplete }) 
   return (
     <div className="max-w-3xl mx-auto px-4 py-6">
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-xl font-bold text-gray-800">{quizId ? 'Edit Quiz' : 'Create Quiz'}</h2>
+        <h2 className="text-xl font-semibold text-gray-800">{quizId ? 'Edit Quiz' : 'Create Quiz'}</h2>
         <div className="flex gap-2">
           {savedQuizId && (
             <Button variant="destructive" size="sm" onClick={() => setShowDeleteConfirm(true)}>Delete Quiz</Button>
@@ -192,9 +192,9 @@ export function QuizBuilder({ courseId, quizId = null, createdBy, onComplete }) 
               onChange={e => setSectionId(e.target.value)}
               className="h-10 w-full rounded-lg border border-neutral-200 px-3 text-sm focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
             >
-              <option value="">📚 Entire Course (Final Quiz)</option>
+              <option value="">Entire course (final quiz)</option>
               {sections.map(s => (
-                <option key={s.id} value={s.id}>📖 Section: {s.title}</option>
+                <option key={s.id} value={s.id}>Section: {s.title}</option>
               ))}
             </select>
             <p className="text-xs text-gray-400">
@@ -217,7 +217,7 @@ export function QuizBuilder({ courseId, quizId = null, createdBy, onComplete }) 
             >
               <div className="flex items-start justify-between gap-3 mb-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">
+                  <span className="text-xs font-semibold text-primary-600 bg-primary-50 px-2 py-0.5 rounded">
                     Q{qi + 1}
                   </span>
                   <span className="text-xs text-gray-400">{q.points} pt{q.points !== 1 ? 's' : ''}</span>

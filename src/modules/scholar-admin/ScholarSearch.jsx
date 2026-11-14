@@ -1,3 +1,4 @@
+import { Users } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Button, Input, Label, Spinner } from '../../shared/ui'
@@ -97,7 +98,7 @@ export function ScholarSearch({ onSelectScholar }) {
     <div className="space-y-6">
       {/* Search form */}
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl shadow-xs p-6">
-        <h2 className="text-xl font-display font-bold text-neutral-900 dark:text-white mb-4">Search Scholars</h2>
+        <h2 className="text-xl font-display font-medium text-neutral-900 dark:text-white mb-4">Search Scholars</h2>
         <form onSubmit={handleSearch}>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
             <div className="space-y-2">
@@ -133,7 +134,7 @@ export function ScholarSearch({ onSelectScholar }) {
       {searched && (
         results.length === 0 ? (
           <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl shadow-xs p-12 text-center text-neutral-400">
-            <div className="text-4xl mb-3">👨‍🏫</div>
+            <Users className="w-10 h-10 mx-auto mb-3 text-neutral-400" strokeWidth={1.5} />
             <p className="text-sm">No scholars found matching your criteria.</p>
           </div>
         ) : (
@@ -146,7 +147,7 @@ export function ScholarSearch({ onSelectScholar }) {
                 <button
                   key={scholar.id}
                   onClick={() => onSelectScholar(scholar)}
-                  className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs p-5 text-left hover:shadow-lg hover:-translate-y-0.5 hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-200 group cursor-pointer"
+                  className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs p-5 text-left hover:shadow-lg hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-ui duration-200 group cursor-pointer"
                 >
                   {/* Header */}
                   <div className="flex items-start gap-3 mb-3">
@@ -155,7 +156,7 @@ export function ScholarSearch({ onSelectScholar }) {
                       <img src={scholar.profiles.avatar_url} alt={fullName}
                         className="w-11 h-11 rounded-xl object-cover flex-shrink-0 ring-2 ring-primary-500/20" />
                     ) : (
-                      <div className="w-11 h-11 rounded-xl bg-primary-600 flex items-center justify-center text-white text-sm font-bold flex-shrink-0 ring-2 ring-primary-500/20">
+                      <div className="w-11 h-11 rounded-xl bg-primary-600 flex items-center justify-center text-white text-sm font-semibold flex-shrink-0 ring-2 ring-primary-500/20">
                         {initials(fullName)}
                       </div>
                     )}
@@ -164,10 +165,10 @@ export function ScholarSearch({ onSelectScholar }) {
                         {scholar.title && (
                           <span className="text-xs text-primary-600 dark:text-emerald-400 font-semibold">{scholar.title}</span>
                         )}
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40' : 'bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400'}`}>
+                        <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/40' : 'bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400'}`}>
                           {isActive ? 'Active' : 'Inactive'}
                         </span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-300 capitalize border border-neutral-200/50 dark:border-[#1a2e23]">
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-300 capitalize border border-neutral-200/50 dark:border-[#1a2e23]">
                           {scholar.profiles?.role || 'scholar'}
                         </span>
                       </div>
@@ -181,12 +182,12 @@ export function ScholarSearch({ onSelectScholar }) {
                   {scholar.specializations?.length > 0 && (
                     <div className="flex flex-wrap gap-1.5 mb-2">
                       {scholar.specializations.slice(0, 3).map(sp => (
-                        <span key={sp} className="text-[10px] bg-neutral-50 dark:bg-[#14221b] text-neutral-700 dark:text-neutral-300 px-2 py-0.5 rounded-lg border border-neutral-200/60 dark:border-[#1a2e23]">
+                        <span key={sp} className="text-xs bg-neutral-50 dark:bg-[#14221b] text-neutral-700 dark:text-neutral-300 px-2 py-0.5 rounded-lg border border-neutral-200/60 dark:border-[#1a2e23]">
                           {sp}
                         </span>
                       ))}
                       {scholar.specializations.length > 3 && (
-                        <span className="text-[10px] text-neutral-400">+{scholar.specializations.length - 3} more</span>
+                        <span className="text-xs text-neutral-400">+{scholar.specializations.length - 3} more</span>
                       )}
                     </div>
                   )}

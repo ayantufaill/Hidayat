@@ -118,7 +118,7 @@ function StatCard({ icon: Icon, label, value, color }) {
       <div className={`w-9 h-9 rounded-lg flex items-center justify-center mb-3 ${colors[color]}`}>
         <Icon className="w-4.5 h-4.5" />
       </div>
-      <p className="text-xl font-bold text-gray-800">{value}</p>
+      <p className="text-xl font-semibold text-gray-800">{value}</p>
       <p className="text-xs text-gray-500 mt-0.5">{label}</p>
     </motion.div>
   )

@@ -1,3 +1,4 @@
+import { Scale } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { useFatwaStore } from '../stores/fatwaStore'
@@ -236,7 +237,7 @@ export default function CategoryPage() {
         {/* Category heading */}
         <header className="mb-8 bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl p-6 shadow-xs">
           <h1
-            className={`text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-white mb-2 ${detectDirection(currentCategoryName) === 'rtl' ? 'font-urdu text-right' : ''}`}
+            className={`text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-white mb-2 ${detectDirection(currentCategoryName) === 'rtl' ? 'font-urdu text-right' : ''}`}
             dir={detectDirection(currentCategoryName) === 'rtl' ? 'rtl' : undefined}
           >
             {currentCategoryName || 'Category'}
@@ -261,10 +262,10 @@ export default function CategoryPage() {
                 <Link
                   key={child.slug}
                   to={child.url}
-                  className="group block bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs p-5 hover:shadow-xl hover:border-emerald-500/40 dark:hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                  className="group block bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs p-5 hover:shadow-xl hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-ui duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                 >
                   <h3
-                    className={`text-base font-display font-bold text-neutral-900 dark:text-neutral-100 mb-2 group-hover:text-primary-600 dark:group-hover:text-emerald-400 transition-colors ${isChildRtl ? 'font-urdu text-right' : ''}`}
+                    className={`text-base font-display font-medium text-neutral-900 dark:text-neutral-100 mb-2 group-hover:text-primary-600 dark:group-hover:text-emerald-400 transition-colors ${isChildRtl ? 'font-urdu text-right' : ''}`}
                     dir={isChildRtl ? 'rtl' : undefined}
                   >
                     {child.name}
@@ -274,7 +275,7 @@ export default function CategoryPage() {
                       {child.count.toLocaleString()} {child.count === 1 ? 'fatwa' : 'fatwas'}
                     </p>
                     {child.hasChildren && (
-                      <span className="text-[11px] font-medium text-primary-600 dark:text-emerald-400">View subcategories →</span>
+                      <span className="text-xs font-medium text-primary-600 dark:text-emerald-400">View subcategories →</span>
                     )}
                   </div>
                 </Link>
@@ -295,7 +296,7 @@ export default function CategoryPage() {
               </div>
             ) : fatwas.length === 0 ? (
               <div className="text-center py-16 text-gray-400">
-                <div className="text-4xl mb-3">⚖️</div>
+                <Scale className="w-10 h-10 mx-auto mb-3 text-neutral-400" strokeWidth={1.5} />
                 <p className="text-base mb-4">No fatwas found in this category.</p>
                 <Link
                   to={`${basePath}/categories`}

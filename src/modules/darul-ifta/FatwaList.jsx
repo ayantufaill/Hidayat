@@ -136,7 +136,7 @@ export function FatwaList({ onEdit, canManage }) {
               {/* Header */}
               <div className="flex items-start justify-between px-5 py-4 border-b border-neutral-100">
                 <div className="flex items-center gap-3 flex-wrap">
-                  <span className="font-mono text-xs font-bold text-neutral-500">{fatwa.reference_number}</span>
+                  <span className="font-mono text-xs font-semibold text-neutral-500">{fatwa.reference_number}</span>
                   <Badge variant={STATUS_VARIANT[fatwa.status] || 'default'}>
                     {fatwa.status.replace('_', ' ')}
                   </Badge>
@@ -173,13 +173,13 @@ export function FatwaList({ onEdit, canManage }) {
                     const answer = fatwa.fatwa_responses[0]
                     return (
                       <div className="bg-neutral-50 rounded-lg px-4 py-3 border-l-4 border-primary-500">
-                        <p className="text-[10px] text-neutral-400 mb-1">
+                        <p className="text-xs text-neutral-400 mb-1">
                           Answered {new Date(answer.submitted_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                         </p>
                         <p className="text-sm text-neutral-700 leading-relaxed">{answer.response_text}</p>
                         {answer.quotes && (
                           <div className="mt-2 pt-2 border-t border-neutral-200">
-                            <p className="text-xs font-semibold text-neutral-500 mb-0.5">📚 References</p>
+                            <p className="text-xs font-semibold text-neutral-500 mb-0.5">References</p>
                             <p className="text-xs text-neutral-600 leading-relaxed">{answer.quotes}</p>
                           </div>
                         )}

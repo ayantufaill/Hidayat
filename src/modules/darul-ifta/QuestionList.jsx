@@ -174,7 +174,7 @@ export function QuestionList({ onSelectQuestion }) {
               <div className="px-5 py-4">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="font-mono text-xs font-bold text-neutral-500">
+                    <span className="font-mono text-xs font-semibold text-neutral-500">
                       {question.reference_number}
                     </span>
                     <Badge variant={STATUS_VARIANT[question.status] || 'default'}>

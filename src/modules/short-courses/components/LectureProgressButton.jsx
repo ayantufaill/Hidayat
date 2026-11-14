@@ -39,7 +39,7 @@ export function LectureProgressButton({ courseId, lectureId, studentId, isComple
   return (
     <button
       onClick={handleToggle}
-      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all min-h-[36px]
+      className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-ui min-h-[36px]
         ${completed
           ? 'bg-green-50 text-green-700 hover:bg-green-100 border border-green-200'
           : 'bg-gray-50 text-gray-600 hover:bg-primary-50 hover:text-primary-700 border border-gray-200'

@@ -59,8 +59,8 @@ function ArticlesList() {
         <div className="absolute inset-0 pattern-overlay opacity-20" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-secondary text-xs font-bold tracking-widest uppercase mb-3 block sm:text-sm">Knowledge Hub</span>
-            <h1 className="font-serif text-2xl sm:text-4xl lg:text-4xl font-bold mb-4">Articles & Downloads</h1>
+            <span className="text-primary-600 text-xs font-semibold mb-3 block sm:text-sm">Knowledge Hub</span>
+            <h1 className="font-serif text-2xl sm:text-4xl lg:text-4xl font-semibold mb-4">Articles & Downloads</h1>
             <p className="text-sm sm:text-lg text-white/70">
               Explore our collection of Islamic articles, research papers, and downloadable resources.
             </p>
@@ -79,12 +79,12 @@ function ArticlesList() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             <button onClick={() => setCategoryFilter('')}
-              className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex-shrink-0 ${!categoryFilter ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
+              className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-semibold whitespace-nowrap transition-ui flex-shrink-0 ${!categoryFilter ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
               All
             </button>
             {categories.map(cat => (
               <button key={cat} onClick={() => setCategoryFilter(cat)}
-                className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex-shrink-0 ${categoryFilter === cat ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
+                className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-medium whitespace-nowrap transition-ui flex-shrink-0 ${categoryFilter === cat ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
                 {cat}
               </button>
             ))}
@@ -155,7 +155,7 @@ function ArticleDetailRoute() {
   if (!article) {
     return (
       <div className="min-h-screen bg-neutral-50 flex flex-col items-center justify-center p-8 text-center">
-        <h2 className="font-serif text-2xl font-bold text-gray-800 mb-2">Article Not Found</h2>
+        <h2 className="font-serif text-2xl font-semibold text-gray-800 mb-2">Article Not Found</h2>
         <p className="text-gray-500 mb-6 text-sm">The article you are looking for may have been moved or unpublished.</p>
         <Button variant="primary" onClick={() => navigate('/articles')}>
           <ArrowLeft className="w-4 h-4 mr-2" />
@@ -306,7 +306,7 @@ function ArticleForm({ onComplete, onCancel }) {
         </Button>
 
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6">
-          <h2 className="text-xl font-bold font-serif text-primary mb-1">Add New Article</h2>
+          <h2 className="text-xl font-semibold font-serif text-primary mb-1">Add New Article</h2>
           <p className="text-sm text-gray-500 mb-6">Create a new article or upload a downloadable resource</p>
 
           {error && <div className="bg-red-50 text-red-700 rounded-lg p-4 text-sm mb-4">{error}</div>}
@@ -457,30 +457,30 @@ function ArticleForm({ onComplete, onCancel }) {
 function ArticleCard({ article, onClick }) {
   return (
     <article onClick={onClick}
-      className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-neutral-200 cursor-pointer">
+      className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-ui duration-300 border border-neutral-200 cursor-pointer">
       <div className="h-40 sm:h-48 overflow-hidden relative">
         {article.cover_image_url ? (
           <img src={article.cover_image_url} alt={article.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            className="w-full h-full object-cover transition-transform duration-500" />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-primary to-primary-700 flex items-center justify-center">
+          <div className="w-full h-full bg-primary-700 flex items-center justify-center">
             <FileText className="w-14 h-14 text-white/20" />
           </div>
         )}
         {article.file_url && (
-          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-primary text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1">
+          <div className="absolute top-3 right-3 bg-white/90 backdrop-blur-sm text-primary text-xs font-semibold px-2 py-1 rounded-full flex items-center gap-1">
             <Download className="w-3.5 h-3.5" />
             PDF
           </div>
         )}
         {article.category && (
-          <div className="absolute bottom-3 left-3 bg-secondary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+          <div className="absolute bottom-3 left-3 bg-primary-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
             {article.category}
           </div>
         )}
       </div>
       <div className="p-5 sm:p-6 space-y-3">
-        <h3 className="font-serif text-lg text-primary group-hover:text-secondary transition-colors line-clamp-2 font-semibold">
+        <h3 className="font-serif text-lg text-primary group-hover:text-primary-600 transition-colors line-clamp-2 font-semibold">
           {article.title}
         </h3>
         {article.excerpt && (
@@ -516,11 +516,11 @@ function ArticleDetail({ article, onBack }) {
 
         <div className="space-y-4">
           {article.category && (
-            <span className="inline-block bg-secondary/10 text-secondary text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+            <span className="inline-block bg-primary-50 text-primary-600 text-xs font-semibold px-3 py-1 rounded-full">
               {article.category}
             </span>
           )}
-          <h1 className="font-serif text-2xl sm:text-4xl text-primary font-bold leading-tight">{article.title}</h1>
+          <h1 className="font-serif text-2xl sm:text-4xl text-primary font-semibold leading-tight">{article.title}</h1>
           <div className="flex items-center gap-4 text-sm text-slate-500">
             {article.author_name && (
               <span className="flex items-center gap-1">

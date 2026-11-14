@@ -15,7 +15,7 @@ export function RelatedFatwas({ fatwas = [] }) {
     <section aria-labelledby="related-fatwas-heading">
       <h2
         id="related-fatwas-heading"
-        className="text-xl font-bold text-gray-800 mb-4"
+        className="text-xl font-semibold text-gray-800 mb-4"
       >
         Related Fatwas
       </h2>

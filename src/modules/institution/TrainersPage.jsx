@@ -16,7 +16,7 @@ export default function TrainersPage() {
   return (
     <ContentPage title="Our Expert Trainers">
       <PageHero
-        eyebrow="Distinguished Faculty & Scholars"
+        eyebrow="Distinguished faculty & scholars"
         title="Our Expert Trainers"
         description="Hidayat's panel of scholars, researchers, trainers, and industry experts brings together academic excellence, practical experience, and deep Islamic understanding from renowned universities, corporate sectors, and research institutions."
       >
@@ -40,7 +40,7 @@ export default function TrainersPage() {
               >
                 <div
                   aria-hidden="true"
-                  className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-full bg-primary-50 text-primary-600 font-display font-bold flex items-center justify-center text-sm sm:text-base"
+                  className="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 rounded-full bg-primary-50 text-primary-600 font-display font-medium flex items-center justify-center text-sm sm:text-base"
                 >
                   {initialsOf(member.name)}
                 </div>

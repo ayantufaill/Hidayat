@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { Menu, X, ChevronDown, User, LogOut } from 'lucide-react'
+import { Menu, X, ChevronDown, User, LogOut, LayoutDashboard } from 'lucide-react'
 import { useRole } from './RoleProvider'
 import { useProfile } from './useProfile'
 import Logo from './Logo'
@@ -20,7 +20,7 @@ function AvatarCircle({ avatarUrl, initials }) {
     )
   }
   return (
-    <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-xs font-bold ring-2 ring-primary-500/30 shadow-xs">
+    <div className="w-8 h-8 rounded-full bg-primary-600 flex items-center justify-center text-white text-xs font-semibold ring-2 ring-primary-500/30 shadow-xs">
       {initials}
     </div>
   )
@@ -48,7 +48,7 @@ function NavItem({ to, onClick, children, isActive }) {
       )}
       {/* Hover underline animation: slides from left 0→100% */}
       {!isActive && (
-        <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 dark:bg-emerald-400 rounded-full transition-all duration-[250ms] ease-out group-hover:w-full" />
+        <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 dark:bg-emerald-400 rounded-full transition-ui duration-[250ms] ease-out group-hover:w-full" />
       )}
     </button>
   )
@@ -184,7 +184,7 @@ export default function PublicTopNav() {
                   )}
                 />
                 {!moreLinks.some((l) => isActive(l.href)) && (
-                  <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 dark:bg-emerald-400 rounded-full transition-all duration-[250ms] ease-out group-hover:w-full" />
+                  <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 dark:bg-emerald-400 rounded-full transition-ui duration-[250ms] ease-out group-hover:w-full" />
                 )}
                 {moreLinks.some((l) => isActive(l.href)) && (
                   <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500 dark:bg-emerald-400 rounded-full" />
@@ -245,7 +245,7 @@ export default function PublicTopNav() {
                       <div className="text-xs font-semibold text-neutral-800 dark:text-neutral-100 leading-tight max-w-[120px] truncate">
                         {displayName}
                       </div>
-                      <div className="text-[10px] text-neutral-400 dark:text-neutral-500 capitalize">{role}</div>
+                      <div className="text-xs text-neutral-400 dark:text-neutral-500 capitalize">{role}</div>
                     </div>
                     <ChevronDown
                       className={cn(
@@ -261,7 +261,7 @@ export default function PublicTopNav() {
                         <div className="font-semibold text-neutral-800 dark:text-neutral-100 truncate">{displayName}</div>
                         <div className="flex items-center justify-between mt-1">
                           <span className={cn(
-                            "text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full inline-block",
+                            "text-xs font-semibold px-2 py-0.5 rounded-full inline-block",
                             role === 'student'
                               ? "bg-emerald-100 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
                               : "bg-primary-100 dark:bg-primary-950/60 text-primary-800 dark:text-primary-300 border border-primary-200 dark:border-primary-800"
@@ -275,7 +275,7 @@ export default function PublicTopNav() {
                         onClick={() => { setUserMenuOpen(false); navigate('/dashboard') }}
                         className="w-full text-left px-3 py-2 text-neutral-700 dark:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-[#14221b] flex items-center gap-2.5 transition-colors rounded-lg"
                       >
-                        <span className="w-4 h-4 flex items-center justify-center font-bold text-xs text-primary-600 dark:text-emerald-400">📊</span>
+                        <LayoutDashboard className="w-4 h-4 text-neutral-500" />
                         Dashboard
                       </button>
                       <button
@@ -318,7 +318,7 @@ export default function PublicTopNav() {
         {/* Mobile drawer */}
         <div
           className={cn(
-            'md:hidden absolute top-16 left-0 right-0 border-b border-neutral-200 dark:border-[#1a2e23] bg-white/95 dark:bg-[#0c1410]/95 backdrop-blur-xl overflow-hidden transition-all duration-[250ms] ease-out shadow-xl',
+            'md:hidden absolute top-16 left-0 right-0 border-b border-neutral-200 dark:border-[#1a2e23] bg-white/95 dark:bg-[#0c1410]/95 backdrop-blur-xl overflow-hidden transition-ui duration-[250ms] ease-out shadow-xl',
             mobileOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
           )}
         >
@@ -328,8 +328,8 @@ export default function PublicTopNav() {
                 onClick={() => { setMobileOpen(false); navigate('/dashboard') }}
                 className="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-primary-700 dark:text-emerald-300 bg-primary-50 dark:bg-primary-950/60 border border-primary-200/60 dark:border-primary-800/40 mb-2 flex items-center justify-between"
               >
-                <span>📊 Dashboard Portal</span>
-                <span className="text-xs font-bold">→</span>
+                <span>Dashboard portal</span>
+                <span className="text-xs font-semibold">→</span>
               </button>
             )}
             {navLinks.map((link) => (

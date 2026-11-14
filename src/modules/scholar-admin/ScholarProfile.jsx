@@ -1,3 +1,4 @@
+import { Mail, Phone, MapPin } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Button, Label, Badge, Spinner } from '../../shared/ui'
@@ -113,21 +114,21 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
           <img src={scholar.profiles.avatar_url} alt={fullName}
             className="w-16 h-16 rounded-full object-cover flex-shrink-0" />
         ) : (
-          <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-xl font-bold flex-shrink-0">
+          <div className="w-16 h-16 rounded-full bg-primary flex items-center justify-center text-white text-xl font-semibold flex-shrink-0">
             {initials}
           </div>
         )}
         <div className="flex-1">
           <div className="flex items-center gap-2 flex-wrap mb-1">
-            {scholar.title && <span className="text-sm text-secondary font-medium">{scholar.title}</span>}
-            <span className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+            {scholar.title && <span className="text-sm text-primary-600 font-medium">{scholar.title}</span>}
+            <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
               {isActive ? 'Active' : 'Inactive'}
             </span>
-            <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-neutral-100 text-primary-700 capitalize">
+            <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-neutral-100 text-primary-700 capitalize">
               {scholar.profiles?.role || 'scholar'}
             </span>
           </div>
-          <h1 className="font-serif text-2xl text-primary font-bold">{fullName}</h1>
+          <h1 className="font-serif text-2xl text-primary font-semibold">{fullName}</h1>
           {scholar.contact_info?.email && (
             <p className="text-sm text-gray-400 mt-0.5">{scholar.contact_info.email}</p>
           )}
@@ -150,7 +151,7 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
             <ul className="space-y-1">
               {scholar.qualifications.map((q, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                  <span className="text-secondary mt-0.5">✓</span>{q}
+                  <span className="text-primary-600 mt-0.5">✓</span>{q}
                 </li>
               ))}
             </ul>
@@ -173,9 +174,9 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 mb-6">
           <h3 className="mb-3">Contact Information</h3>
           <div className="space-y-1 text-sm text-gray-600">
-            {scholar.contact_info.email && <p>📧 {scholar.contact_info.email}</p>}
-            {scholar.contact_info.phone && <p>📞 {scholar.contact_info.phone}</p>}
-            {scholar.contact_info.address && <p>📍 {scholar.contact_info.address}</p>}
+            {scholar.contact_info.email && <p className="flex items-center gap-2"><Mail className="w-4 h-4 text-neutral-400 shrink-0" />{scholar.contact_info.email}</p>}
+            {scholar.contact_info.phone && <p className="flex items-center gap-2"><Phone className="w-4 h-4 text-neutral-400 shrink-0" />{scholar.contact_info.phone}</p>}
+            {scholar.contact_info.address && <p className="flex items-center gap-2"><MapPin className="w-4 h-4 text-neutral-400 shrink-0" />{scholar.contact_info.address}</p>}
           </div>
         </div>
       )}
@@ -194,7 +195,7 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
                   )}
                   <span className="text-xs text-gray-400 ml-2">· {new Date(a.assigned_at).toLocaleDateString()}</span>
                 </div>
-                <button onClick={() => removeSubjectAssignment(a.id)} className="text-xs text-tertiary hover:underline">Remove</button>
+                <button onClick={() => removeSubjectAssignment(a.id)} className="text-xs text-red-600 hover:underline">Remove</button>
               </div>
             ))}
           </div>
@@ -224,7 +225,7 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
                   <span className="text-sm font-medium text-gray-700 capitalize">{a.program}</span>
                   <span className="text-xs text-gray-400 ml-2">· {new Date(a.assigned_at).toLocaleDateString()}</span>
                 </div>
-                <button onClick={() => removeProgramAssignment(a.id)} className="text-xs text-tertiary hover:underline">Remove</button>
+                <button onClick={() => removeProgramAssignment(a.id)} className="text-xs text-red-600 hover:underline">Remove</button>
               </div>
             ))}
           </div>
@@ -245,8 +246,8 @@ export function ScholarProfile({ scholar, onBack, onDeactivate }) {
 
       {/* ── Deactivation ── */}
       {isActive && (
-        <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 border-tertiary-200">
-          <h3 className="mb-2 text-tertiary">Deactivate Scholar</h3>
+        <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 border-red-200">
+          <h3 className="mb-2 text-red-600">Deactivate Scholar</h3>
           <p className="text-sm text-gray-500 mb-4">
             Sets employment status to inactive and flags all active student assignments for admin review.
           </p>

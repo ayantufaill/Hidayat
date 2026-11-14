@@ -183,7 +183,7 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
     <div className="max-w-3xl mx-auto px-4 py-6 md:px-6 md:py-8">
       <div className="flex items-center gap-3 mb-6">
         <Button variant="ghost" size="sm" onClick={onCancel}>← Back</Button>
-        <h1 className="text-xl font-bold text-neutral-800">{isEdit ? `Edit Fatwa — ${fatwa.reference_number}` : 'Create New Fatwa'}</h1>
+        <h1 className="text-xl font-semibold text-neutral-800">{isEdit ? `Edit Fatwa — ${fatwa.reference_number}` : 'Create New Fatwa'}</h1>
       </div>
 
       {error && <div className="bg-red-50 text-red-700 rounded-lg p-4 text-sm mb-4">{error}</div>}
@@ -235,7 +235,7 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
             </Button>
             {isEdit && ['under_review', 'approved'].includes(status) && (role === 'admin' || role === 'mufti') && (
               <Button type="button" variant="secondary" onClick={handlePublish} disabled={saving}>
-                🌐 Publish Fatwa
+                Publish fatwa
               </Button>
             )}
           </div>
@@ -294,7 +294,7 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
                       <p className="text-sm text-gray-700 leading-relaxed">{resp.response_text}</p>
                       {resp.quotes && (
                         <div className="mt-3 pt-3 border-t border-gray-200">
-                          <p className="text-xs font-semibold text-gray-500 mb-1">📚 References</p>
+                          <p className="text-xs font-semibold text-gray-500 mb-1">References</p>
                           <p className="text-xs text-gray-600 leading-relaxed">{resp.quotes}</p>
                         </div>
                       )}

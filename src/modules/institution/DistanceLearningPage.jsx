@@ -7,7 +7,7 @@ export default function DistanceLearningPage() {
   return (
     <ContentPage title="Distance Learning">
       <PageHero
-        eyebrow="Virtual & Online Education Platform"
+        eyebrow="Virtual & online education platform"
         title="Distance Learning"
         description={DISTANCE_LEARNING_INTRO}
       />
@@ -34,7 +34,7 @@ export default function DistanceLearningPage() {
         </div>
       </Section>
 
-      <Section eyebrow="Islamic Guidance" title="Online Dar-ul-Ifta" description={IFTA_INTRO} tone="muted">
+      <Section eyebrow="Islamic guidance" title="Online Dar-ul-Ifta" description={IFTA_INTRO} tone="muted">
         <CheckList items={IFTA_FEATURES} columns={2} />
         <div className="mt-10">
           <Link

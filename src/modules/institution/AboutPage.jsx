@@ -21,8 +21,8 @@ export default function AboutPage() {
         <div className="mt-8 grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 max-w-3xl">
           {ABOUT_STATS.map((stat) => (
             <div key={stat.label} className="rounded-xl bg-white/10 border border-white/15 px-4 py-4">
-              <div className="font-display font-bold text-xl sm:text-3xl">{stat.value}</div>
-              <div className="text-[11px] sm:text-sm text-white/70 mt-1">{stat.label}</div>
+              <div className="font-display font-medium text-xl sm:text-3xl">{stat.value}</div>
+              <div className="text-xs sm:text-sm text-white/70 mt-1">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -61,7 +61,7 @@ export default function AboutPage() {
         <dl className="rounded-xl border border-neutral-200 bg-white divide-y divide-neutral-200 overflow-hidden">
           {IDENTITY_FACTS.map((fact) => (
             <div key={fact.label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 px-5 sm:px-8 py-4">
-              <dt className="text-xs sm:text-sm font-semibold uppercase tracking-wider text-neutral-400">
+              <dt className="text-xs sm:text-sm font-semibold text-neutral-400">
                 {fact.label}
               </dt>
               <dd className="sm:col-span-2 text-sm sm:text-base text-neutral-800">

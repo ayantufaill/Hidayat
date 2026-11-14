@@ -20,10 +20,10 @@ export default function Logo({ size = 'md', showText = true, className = '' }) {
       <img src={logoSrc} alt="HIDAYAT" className={`${s.img} object-contain`} />
       {showText && (
         <span className="flex flex-col leading-tight">
-          <span className={`font-serif font-bold text-primary ${s.text}`}>
+          <span className={`font-serif font-semibold text-primary ${s.text}`}>
             HIDAYAT
           </span>
-          <span className="text-[9px] sm:text-[10px] font-sans text-slate-500 tracking-wide">
+          <span className="text-xs sm:text-xs font-sans text-slate-500 tracking-wide">
             Learning Today, Leading Tomorrow
           </span>
         </span>

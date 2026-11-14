@@ -293,7 +293,7 @@ function AuditLogEntry({ log, isExpanded, onToggle, index }) {
       </div>
 
       <div
-        className={`bg-white rounded-lg border transition-all cursor-pointer ${
+        className={`bg-white rounded-lg border transition-ui cursor-pointer ${
           isExpanded ? 'border-primary-200 shadow-sm' : 'border-gray-100 hover:border-gray-200'
         }`}
       >
@@ -310,7 +310,7 @@ function AuditLogEntry({ log, isExpanded, onToggle, index }) {
           {/* Content */}
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <Badge className={`text-[10px] px-1.5 py-0 ${colorCls}`}>
+              <Badge className={`text-xs px-1.5 py-0 ${colorCls}`}>
                 {log.entity_type.replace(/_/g, ' ')}
               </Badge>
               <span className="text-xs font-medium text-gray-800">
@@ -328,11 +328,11 @@ function AuditLogEntry({ log, isExpanded, onToggle, index }) {
               )}
             </div>
             <div className="flex items-center gap-2 mt-0.5">
-              <span className="text-[10px] text-gray-400 flex items-center gap-1">
+              <span className="text-xs text-gray-400 flex items-center gap-1">
                 <User className="w-2.5 h-2.5" /> {log.actor_name}
               </span>
-              <span className="text-[10px] text-gray-300">·</span>
-              <span className="text-[10px] text-gray-400">
+              <span className="text-xs text-gray-300">·</span>
+              <span className="text-xs text-gray-400">
                 {formatTimestamp(log.occurred_at)}
               </span>
             </div>
@@ -369,8 +369,8 @@ function AuditLogEntry({ log, isExpanded, onToggle, index }) {
                 {/* Raw JSON details */}
                 {log.details && Object.keys(log.details).length > 0 && (
                   <div className="mt-3 pt-3 border-t border-gray-50">
-                    <p className="text-[10px] font-medium text-gray-500 uppercase tracking-wide mb-1.5">Raw Details</p>
-                    <pre className="text-[10px] text-gray-600 bg-gray-50 rounded-lg p-3 overflow-x-auto max-h-32 font-mono">
+                    <p className="text-xs font-medium text-gray-500 mb-1.5">Raw Details</p>
+                    <pre className="text-xs text-gray-600 bg-gray-50 rounded-lg p-3 overflow-x-auto max-h-32 font-mono">
                       {JSON.stringify(log.details, null, 2)}
                     </pre>
                   </div>
@@ -388,8 +388,8 @@ function DetailField({ label, value, mono = false }) {
   if (!value) return null
   return (
     <div>
-      <p className="text-[10px] text-gray-400 uppercase tracking-wide">{label}</p>
-      <p className={`text-xs text-gray-700 mt-0.5 ${mono ? 'font-mono text-[10px] break-all' : ''}`}>
+      <p className="text-xs text-gray-400">{label}</p>
+      <p className={`text-xs text-gray-700 mt-0.5 ${mono ? 'font-mono text-xs break-all' : ''}`}>
         {value}
       </p>
     </div>

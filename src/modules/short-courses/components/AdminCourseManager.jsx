@@ -64,7 +64,7 @@ export function AdminCourseManager({ course, userId, onBack, onEditCourse }) {
             <ArrowLeft className="w-4 h-4 mr-1" /> Back
           </Button>
           <div className="flex-1 min-w-0">
-            <h1 className="text-lg font-bold text-gray-800 truncate">{course.title}</h1>
+            <h1 className="text-lg font-semibold text-gray-800 truncate">{course.title}</h1>
             <p className="text-xs text-gray-400">Course Management</p>
           </div>
           <Button variant="outline" size="sm" onClick={() => onEditCourse(course)}>Edit Course</Button>
@@ -131,11 +131,11 @@ export function AdminCourseManager({ course, userId, onBack, onEditCourse }) {
                           <p className="text-xs text-gray-400">
                             Passing: {quiz.passing_score}% ·{' '}
                             <span className={quiz.is_published ? 'text-green-600' : 'text-yellow-600'}>
-                              {quiz.is_published ? '✓ Published' : '⏳ Draft'}
+                              {quiz.is_published ? '✓ Published' : 'Draft'}
                             </span>
                             {' · '}
                             <span className="text-gray-500">
-                              {quiz.section_id ? `📖 ${quiz.course_sections?.title || 'Section'}` : '📚 Entire Course'}
+                              {quiz.section_id ? `${quiz.course_sections?.title || 'Section'}` : 'Entire course'}
                             </span>
                           </p>
                         </div>

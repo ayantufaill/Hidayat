@@ -14,35 +14,35 @@ const TOUR_STEPS = {
       icon: Sparkles,
       title: 'Welcome to Hidayat!',
       description: 'Your digital learning companion for Islamic education, professional development, and spiritual growth.',
-      color: 'from-primary-500 to-primary-700',
+      color: 'bg-primary-700',
     },
     {
       icon: GraduationCap,
       title: 'Short Courses',
       description: 'Browse and enroll in professional courses. Watch video lectures, take quizzes, and earn certificates upon completion.',
       path: '/short-courses',
-      color: 'from-blue-500 to-blue-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Scale,
       title: 'Darul Ifta',
       description: 'Submit questions to qualified Muftis and browse 60,000+ authenticated Islamic rulings from trusted institutions.',
       path: '/darul-ifta',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-primary-700',
     },
     {
       icon: FileText,
       title: 'Research Center',
       description: 'Access a searchable repository of academic publications and scholarly papers on Islamic sciences.',
       path: '/research-center',
-      color: 'from-purple-500 to-purple-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Award,
       title: 'Your Dashboard',
       description: 'Track your learning progress, view certificates, and continue where you left off — all from one place.',
       path: '/short-courses',
-      color: 'from-amber-500 to-amber-700',
+      color: 'bg-primary-700',
     },
   ],
   scholar: [
@@ -50,35 +50,35 @@ const TOUR_STEPS = {
       icon: Sparkles,
       title: 'Welcome, Scholar!',
       description: 'You have access to teaching tools, student management, and academic research features.',
-      color: 'from-primary-500 to-primary-700',
+      color: 'bg-primary-700',
     },
     {
       icon: GraduationCap,
       title: 'Create Courses',
       description: 'Design video courses with sections, lectures, quizzes, and announcements. Track enrolled students and revenue.',
       path: '/short-courses',
-      color: 'from-blue-500 to-blue-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Users,
       title: 'Student Progress',
       description: 'Record evaluations for Dars-e-Nizami, track Hifz memorization progress, and manage Nazra recitation lessons.',
       path: '/dars-e-nizami',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-primary-700',
     },
     {
       icon: FileText,
       title: 'Publish Research',
       description: 'Submit academic publications to the Research Center for peer review and public access.',
       path: '/research-center',
-      color: 'from-purple-500 to-purple-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Scale,
       title: 'Darul Ifta',
       description: 'As a Mufti, respond to questions, review fatwa submissions, and publish authenticated rulings.',
       path: '/darul-ifta',
-      color: 'from-amber-500 to-amber-700',
+      color: 'bg-primary-700',
     },
   ],
   admin: [
@@ -86,35 +86,35 @@ const TOUR_STEPS = {
       icon: Sparkles,
       title: 'Welcome, Admin!',
       description: 'You have full platform control — manage students, scholars, courses, fatwas, and system configuration.',
-      color: 'from-primary-500 to-primary-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Users,
       title: 'Student & Scholar Admin',
       description: 'Manage enrollments, bulk-update student statuses, assign scholars to programs, and monitor activity.',
       path: '/student-admin',
-      color: 'from-blue-500 to-blue-700',
+      color: 'bg-primary-700',
     },
     {
       icon: GraduationCap,
       title: 'Course Management',
       description: 'Approve pending courses, manage enrollments, verify payments, and view revenue analytics.',
       path: '/short-courses',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Scale,
       title: 'Moderation & Fatwas',
       description: 'Review submitted questions, moderate content, assign to Muftis, and publish approved fatwas.',
       path: '/fatwas/moderation',
-      color: 'from-purple-500 to-purple-700',
+      color: 'bg-primary-700',
     },
     {
       icon: BookOpen,
       title: 'Bulk Import & Analytics',
       description: 'Import fatwa content in bulk, monitor search analytics, and manage feature flags.',
       path: '/fatwas/import',
-      color: 'from-amber-500 to-amber-700',
+      color: 'bg-primary-700',
     },
   ],
   mufti: [
@@ -122,28 +122,28 @@ const TOUR_STEPS = {
       icon: Sparkles,
       title: 'Welcome, Mufti!',
       description: 'You have authority to respond to questions, review, and publish authenticated Islamic rulings.',
-      color: 'from-primary-500 to-primary-700',
+      color: 'bg-primary-700',
     },
     {
       icon: Scale,
       title: 'Fatwa Workflow',
       description: 'Questions are assigned to you by admins. Craft detailed responses with references, then submit for review and publication.',
       path: '/darul-ifta',
-      color: 'from-emerald-500 to-emerald-700',
+      color: 'bg-primary-700',
     },
     {
       icon: FileText,
       title: 'Moderate & Review',
       description: 'Review incoming questions for appropriateness, flag spam, and approve content for the Mufti queue.',
       path: '/fatwas/moderation',
-      color: 'from-purple-500 to-purple-700',
+      color: 'bg-primary-700',
     },
     {
       icon: GraduationCap,
       title: 'Teaching & Research',
       description: 'Create courses, submit publications, and contribute to the Islamic knowledge repository.',
       path: '/research-center',
-      color: 'from-amber-500 to-amber-700',
+      color: 'bg-primary-700',
     },
   ],
 }
@@ -215,11 +215,11 @@ export function OnboardingTour({ role, userId }) {
           className="bg-white rounded-2xl shadow-2xl max-w-md w-full overflow-hidden"
         >
           {/* Header gradient */}
-          <div className={`bg-gradient-to-br ${current.color} p-8 text-center`}>
+          <div className={`${current.color} p-8 text-center`}>
             <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm mx-auto flex items-center justify-center mb-4">
               <Icon className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-xl font-bold text-white mb-1">{current.title}</h2>
+            <h2 className="text-xl font-semibold text-white mb-1">{current.title}</h2>
           </div>
 
           {/* Body */}
@@ -233,7 +233,7 @@ export function OnboardingTour({ role, userId }) {
               {steps.map((_, i) => (
                 <div
                   key={i}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
+                  className={`h-1.5 rounded-full transition-ui duration-300 ${
                     i === step ? 'w-6 bg-primary-500' : 'w-1.5 bg-gray-200'
                   }`}
                 />
@@ -260,7 +260,7 @@ export function OnboardingTour({ role, userId }) {
                 )}
                 <button
                   onClick={handleNext}
-                  className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold text-white bg-primary rounded-xl hover:bg-primary-600 transition-colors shadow-sm"
+                  className="flex items-center gap-1 px-5 py-2.5 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-600 transition-colors shadow-sm"
                 >
                   {isLast ? 'Get Started' : 'Next'}
                   {!isLast && <ChevronRight size={14} />}

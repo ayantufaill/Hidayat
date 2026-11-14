@@ -166,7 +166,7 @@ export default function SessionGuard() {
             <Clock className="w-8 h-8 text-yellow-500" />
           </div>
 
-          <h2 className="text-xl font-bold text-gray-800 mb-2">
+          <h2 className="text-xl font-semibold text-gray-800 mb-2">
             Session Expired
           </h2>
           <p className="text-sm text-gray-500 mb-6 leading-relaxed">
@@ -184,7 +184,7 @@ export default function SessionGuard() {
             </button>
             <button
               onClick={handleLoginAgain}
-              className="flex items-center justify-center gap-2 w-full py-2.5 px-4 text-sm font-bold text-white bg-primary rounded-xl hover:bg-primary-600 transition-colors shadow-sm"
+              className="flex items-center justify-center gap-2 w-full py-2.5 px-4 text-sm font-semibold text-white bg-primary rounded-xl hover:bg-primary-600 transition-colors shadow-sm"
             >
               <LogIn className="w-4 h-4" />
               Log In Again

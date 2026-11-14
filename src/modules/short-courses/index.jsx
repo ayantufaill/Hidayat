@@ -43,7 +43,7 @@ function StudentShortCourses({ defaultTab }) {
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl p-4 sm:p-6 shadow-xs transition-colors">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400 flex items-center justify-center border border-primary-100 dark:border-emerald-900/30">
                 <GraduationCap className="w-4 h-4" />
               </span>
@@ -62,7 +62,7 @@ function StudentShortCourses({ defaultTab }) {
                   key={key}
                   onClick={() => handleTabChange(key)}
                   className={cn(
-                    'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
+                    'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-ui duration-150 cursor-pointer',
                     tab === key
                       ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
                       : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
@@ -108,7 +108,7 @@ function AdminShortCourses() {
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl p-4 sm:p-6 shadow-xs transition-colors">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400 flex items-center justify-center border border-primary-100 dark:border-emerald-900/30">
                 <GraduationCap className="w-4 h-4" />
               </span>
@@ -126,7 +126,7 @@ function AdminShortCourses() {
                 key={key}
                 onClick={() => navigate(path)}
                 className={cn(
-                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 whitespace-nowrap cursor-pointer',
+                  'flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-ui duration-150 whitespace-nowrap cursor-pointer',
                   key === 'courses'
                     ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
@@ -163,7 +163,7 @@ function ScholarShortCourses() {
       <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl p-4 sm:p-6 shadow-xs transition-colors">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h1 className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white tracking-tight flex items-center gap-2.5">
               <span className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400 flex items-center justify-center border border-primary-100 dark:border-emerald-900/30">
                 <GraduationCap className="w-4 h-4" />
               </span>
@@ -180,7 +180,7 @@ function ScholarShortCourses() {
                 key={key}
                 onClick={() => navigate(path)}
                 className={cn(
-                  'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer',
+                  'flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-ui duration-150 cursor-pointer',
                   key === 'courses'
                     ? 'bg-white dark:bg-primary-600 text-neutral-900 dark:text-white shadow-xs font-semibold'
                     : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'

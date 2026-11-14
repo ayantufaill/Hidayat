@@ -1,3 +1,4 @@
+import { Image as ImageIcon } from 'lucide-react'
 import { useRef, useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { useCourseFormStore } from './useCourseFormStore'
@@ -19,7 +20,7 @@ function StepIndicator({ current }) {
       {STEPS.map((step, i) => (
         <div key={step.id} className="flex items-center flex-1 last:flex-none">
           <div className="flex flex-col items-center">
-            <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold border transition-colors shadow-xs
+            <div className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-semibold border transition-colors shadow-xs
               ${current === step.id ? 'bg-primary-500 border-primary-500 text-white'
                 : current > step.id ? 'bg-emerald-600 border-emerald-600 text-white'
                 : 'bg-white dark:bg-[#14221b] border-neutral-300 dark:border-[#1a2e23] text-neutral-400'}`}>
@@ -89,7 +90,7 @@ function CurriculumBuilder({ sections, onChange }) {
       {sections.map((section, si) => (
         <div key={section.id} className="border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl overflow-hidden shadow-xs">
           <div className="bg-neutral-50/80 dark:bg-[#14221b] px-4 py-3 flex items-center gap-3 border-b border-neutral-200/80 dark:border-[#1a2e23]">
-            <span className="text-xs font-bold text-primary-600 dark:text-emerald-400 uppercase tracking-wide">Section {si + 1}</span>
+            <span className="text-xs font-semibold text-primary-600 dark:text-emerald-400">Section {si + 1}</span>
             <Input className="flex-1 py-1.5 text-sm" value={section.title}
               onChange={e => updateSection(si, e.target.value)} placeholder="Section title" />
             <button type="button" onClick={() => removeSection(si)} className="text-red-400 hover:text-red-600 text-sm px-2" aria-label="Remove section">✕</button>
@@ -347,7 +348,7 @@ export function CourseForm({ onComplete, editCourse = null }) {
       {/* Header row */}
       <div className="flex items-start justify-between mb-6">
         <div>
-          <h1 className="text-xl font-bold text-neutral-800">{isEditMode ? 'Edit Course' : 'Create New Course'}</h1>
+          <h1 className="text-xl font-semibold text-neutral-800">{isEditMode ? 'Edit Course' : 'Create New Course'}</h1>
           <p className="text-sm text-neutral-500 mt-1">{isEditMode ? 'Update course details, curriculum, and media.' : 'Your progress is saved automatically as you type.'}</p>
         </div>
         <div className="flex items-center gap-3 flex-shrink-0">
@@ -356,9 +357,9 @@ export function CourseForm({ onComplete, editCourse = null }) {
               Last saved {new Date(lastSaved).toLocaleTimeString()}
             </span>
           )}
-          {savedMsg && <span className="text-xs text-secondary font-medium">{savedMsg}</span>}
+          {savedMsg && <span className="text-xs text-primary-600 font-medium">{savedMsg}</span>}
           <Button type="button" variant="outline" size="sm" onClick={handleSaveDraft} disabled={saving}>
-            {saving ? 'Saving…' : '💾 Save Draft'}
+            {saving ? 'Saving…' : 'Save draft'}
           </Button>
           {draftId && (
             <Button type="button" variant="ghost" size="sm" onClick={reset}>
@@ -406,13 +407,13 @@ export function CourseForm({ onComplete, editCourse = null }) {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label>Language</Label>
-                <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-all duration-150 outline-none focus:ring-2 focus:ring-primary-500" value={language} onChange={e => setField('language', e.target.value)}>
+                <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-ui duration-150 outline-none focus:ring-2 focus:ring-primary-500" value={language} onChange={e => setField('language', e.target.value)}>
                   {['English', 'Arabic', 'Urdu', 'French', 'Turkish', 'Other'].map(l => <option key={l} value={l}>{l}</option>)}
                 </select>
               </div>
               <div className="space-y-2">
                 <Label>Level</Label>
-                <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-all duration-150 outline-none focus:ring-2 focus:ring-primary-500" value={level} onChange={e => setField('level', e.target.value)}>
+                <select className="h-10 w-full rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3 text-sm transition-ui duration-150 outline-none focus:ring-2 focus:ring-primary-500" value={level} onChange={e => setField('level', e.target.value)}>
                   {['Beginner', 'Intermediate', 'Advanced', 'All levels'].map(l => <option key={l} value={l}>{l}</option>)}
                 </select>
               </div>
@@ -458,7 +459,7 @@ export function CourseForm({ onComplete, editCourse = null }) {
                   <img src={thumbnailPreview} alt="Thumbnail preview" className="mx-auto max-h-48 rounded object-cover" />
                 ) : (
                   <div className="text-gray-400">
-                    <div className="text-3xl mb-2">🖼️</div>
+                    <ImageIcon className="w-8 h-8 mx-auto mb-2 text-neutral-400" strokeWidth={1.5} />
                     <p className="text-sm">Click to upload thumbnail</p>
                     <p className="text-xs mt-1">Recommended: 1280×720px, JPG or PNG</p>
                   </div>
@@ -485,7 +486,7 @@ export function CourseForm({ onComplete, editCourse = null }) {
                   <button key={String(free)} type="button" onClick={() => setField('isFree', free)}
                     className={`flex-1 py-3 rounded-lg border-2 text-sm font-medium transition-colors
                       ${isFree === free ? 'border-primary bg-neutral-50 text-primary' : 'border-gray-200 text-gray-500 hover:border-gray-300'}`}>
-                    {free ? '🆓 Free' : '💳 Paid'}
+                    {free ? 'Free' : 'Paid'}
                   </button>
                 ))}
               </div>
@@ -532,7 +533,7 @@ export function CourseForm({ onComplete, editCourse = null }) {
             </Button>
           ) : (
             <Button type="button" variant="primary" onClick={handlePublish} disabled={publishing} loading={publishing}>
-              {publishing ? 'Submitting…' : isAdmin ? '🚀 Publish Course' : '📤 Submit for Approval'}
+              {publishing ? 'Submitting…' : isAdmin ? 'Publish course' : 'Submit for approval'}
             </Button>
           )}
         </div>

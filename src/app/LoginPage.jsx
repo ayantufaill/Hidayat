@@ -186,7 +186,7 @@ export default function LoginPage() {
             alt="Hidayat"
             className="w-16 h-16 mx-auto mb-3 object-contain"
           />
-          <h1 className="font-display text-[28px] font-bold text-neutral-900 dark:text-white">
+          <h1 className="font-display text-[28px] font-medium text-neutral-900 dark:text-white">
             Hidayat
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 text-sm mt-1">Learning Today, Leading Tomorrow</p>
@@ -199,7 +199,7 @@ export default function LoginPage() {
           transition={{ duration: 0.3, ease: [0, 0, 0.2, 1] }}
           className="bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] rounded-2xl p-6 sm:p-8 shadow-xl transition-colors"
         >
-          <h2 className="text-xl font-display font-bold text-neutral-900 dark:text-white mb-6">
+          <h2 className="text-xl font-display font-medium text-neutral-900 dark:text-white mb-6">
             {showForgotPassword
               ? 'Reset Password'
               : isSignUp

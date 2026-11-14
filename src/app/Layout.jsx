@@ -37,7 +37,7 @@ function AvatarCircle({ avatarUrl, initials }) {
     )
   }
   return (
-    <div className="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-bold ring-2 ring-white/30">
+    <div className="w-8 h-8 rounded-full bg-primary-500 flex items-center justify-center text-white text-xs font-semibold ring-2 ring-white/30">
       {initials}
     </div>
   )
@@ -125,7 +125,7 @@ export default function Layout({ children }) {
                     )}
                     {/* Hover underline animation: slides from left 0→100% */}
                     {!isActive && (
-                      <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 rounded-full transition-all duration-[250ms] ease-out group-hover:w-full" />
+                      <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 rounded-full transition-ui duration-[250ms] ease-out group-hover:w-full" />
                     )}
                   </>
                 )}
@@ -148,7 +148,7 @@ export default function Layout({ children }) {
                   <ChevronDown className={cn('w-3.5 h-3.5 transition-transform duration-fast', moreMenuOpen && 'rotate-180')} />
                   {/* Hover underline for More button */}
                   {!overflowItems.some(item => location.pathname.startsWith(item.to)) && (
-                    <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 rounded-full transition-all duration-[250ms] ease-out group-hover:w-full" />
+                    <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-primary-500 rounded-full transition-ui duration-[250ms] ease-out group-hover:w-full" />
                   )}
                   {overflowItems.some(item => location.pathname.startsWith(item.to)) && (
                     <span className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500 rounded-full" />
@@ -191,7 +191,7 @@ export default function Layout({ children }) {
                 <AvatarCircle avatarUrl={avatarUrl} initials={initials} />
                 <div className="hidden sm:block text-left">
                   <div className="text-xs font-semibold text-neutral-800 leading-tight max-w-[120px] truncate">{displayName}</div>
-                  <div className="text-[10px] text-neutral-400 capitalize">{role}</div>
+                  <div className="text-xs text-neutral-400 capitalize">{role}</div>
                 </div>
                 <ChevronDown className={cn('w-3.5 h-3.5 text-neutral-400 transition-transform duration-fast', userMenuOpen && 'rotate-180')} />
               </button>
@@ -238,7 +238,7 @@ export default function Layout({ children }) {
         {/* Mobile nav drawer — slide-down animation */}
         <div
           className={cn(
-            'md:hidden absolute top-16 left-0 right-0 border-b border-gray-200 bg-white/95 backdrop-blur-xl overflow-hidden transition-all duration-[250ms] ease-out',
+            'md:hidden absolute top-16 left-0 right-0 border-b border-gray-200 bg-white/95 backdrop-blur-xl overflow-hidden transition-ui duration-[250ms] ease-out',
             mobileMenuOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
           )}
         >

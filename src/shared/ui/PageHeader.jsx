@@ -21,7 +21,7 @@ export function PageHeader({ title, subtitle, actions, className, ...props }) {
       {...props}
     >
       <div>
-        <h1 className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-neutral-50 tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-neutral-50">
           {title?.slice(0, 80)}
         </h1>
         {subtitle && (

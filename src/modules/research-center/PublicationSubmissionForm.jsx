@@ -91,7 +91,7 @@ export function PublicationSubmissionForm({ onComplete }) {
   return (
     <div className="max-w-2xl mx-auto">
       <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6">
-        <h2 className="text-xl font-bold font-serif text-primary mb-1">Submit Publication</h2>
+        <h2 className="text-xl font-semibold font-serif text-primary mb-1">Submit Publication</h2>
         <p className="text-sm text-gray-500 mb-6">Upload a research paper, book, or article for review</p>
 
         {error && <div className="bg-red-50 text-red-700 rounded-lg p-4 text-sm mb-4">{error}</div>}

@@ -17,7 +17,7 @@ export function CourseProgressBar({ percentage = 0, total = 0, completed = 0, si
           <span className="text-xs text-gray-500">
             {completed} / {total} lectures
           </span>
-          <span className={`text-xs font-bold ${pct >= 100 ? 'text-green-600' : 'text-primary-600'}`}>
+          <span className={`text-xs font-semibold ${pct >= 100 ? 'text-green-600' : 'text-primary-600'}`}>
             {pct.toFixed(0)}%
           </span>
         </div>

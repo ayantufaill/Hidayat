@@ -106,10 +106,10 @@ export function QuizAttemptHistory({ quizId, studentId, quizTitle, passingScore 
 
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <span className={`text-lg font-bold ${attempt.passed ? 'text-green-600' : 'text-red-500'}`}>
+                  <span className={`text-lg font-semibold ${attempt.passed ? 'text-green-600' : 'text-red-500'}`}>
                     {attempt.percentage}%
                   </span>
-                  <p className="text-[10px] text-gray-400">
+                  <p className="text-xs text-gray-400">
                     {attempt.passed ? 'PASSED' : 'FAILED'}
                   </p>
                 </div>

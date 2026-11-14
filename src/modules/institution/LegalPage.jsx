@@ -16,7 +16,7 @@ export default function LegalPage({ title, eyebrow, intro, sections }) {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
           {/* On this page */}
           <nav aria-label="On this page" className="lg:col-span-1">
-            <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-4">On this page</h2>
+            <h2 className="text-xs font-semibold text-neutral-400 mb-4">On this page</h2>
             <ol className="space-y-2 lg:sticky lg:top-24">
               {sections.map((section) => (
                 <li key={section.heading}>
@@ -34,7 +34,7 @@ export default function LegalPage({ title, eyebrow, intro, sections }) {
           <div className="lg:col-span-3 space-y-10">
             {sections.map((section) => (
               <article key={section.heading} id={slugify(section.heading)} className="scroll-mt-24">
-                <h2 className="font-display font-bold text-lg sm:text-2xl text-neutral-900 mb-4">
+                <h2 className="font-display font-medium text-lg sm:text-2xl text-neutral-900 mb-4">
                   {section.heading}
                 </h2>
                 {section.paragraphs?.map((p) => (

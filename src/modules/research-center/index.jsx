@@ -12,17 +12,17 @@ function ResearchCenterHero() {
       <div className="absolute inset-0 pattern-overlay opacity-20" />
       <div className="max-w-screen-xl mx-auto px-6 sm:px-8 relative z-10 flex flex-col md:flex-row items-center gap-10 md:gap-12">
         <div className="flex-1 text-center md:text-left">
-          <div className="inline-block px-4 py-1 rounded-full bg-secondary/20 text-secondary font-bold text-sm mb-6 border border-secondary/30">
+          <div className="inline-block px-4 py-1 rounded-full bg-white/10 text-primary-100 font-semibold text-sm mb-6 border border-white/15">
             Academic Research & Publications
           </div>
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-white mb-6 leading-tight">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-semibold text-white mb-6 leading-tight">
             Darul Aarifeen Research Center
           </h1>
           <p className="text-base sm:text-lg text-white/80 max-w-2xl mb-8">
             Advancing Islamic scholarship through rigorous academic research, peer-reviewed publications, and the preservation of classical knowledge for future generations.
           </p>
           <div className="flex flex-wrap justify-center md:justify-start gap-4">
-            <a href="#publications" className="bg-secondary text-white px-8 py-3 rounded-lg font-bold hover:shadow-lg hover:shadow-secondary/20 transition-all">
+            <a href="#publications" className="bg-primary-500 text-white px-8 py-3 rounded-lg font-semibold hover:shadow-lg  transition-ui">
               Browse Publications
             </a>
           </div>

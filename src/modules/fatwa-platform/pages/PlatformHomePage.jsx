@@ -72,7 +72,7 @@ export default function PlatformHomePage() {
 
       {/* Hero Section with Search */}
       <motion.section
-        className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-primary-700 via-primary-800 to-primary-950 dark:from-[#0d2217] dark:via-[#091710] dark:to-[#040c08] border border-primary-600/30 dark:border-[#1a2e23] text-white p-8 sm:p-12 shadow-lg"
+        className="relative overflow-hidden rounded-2xl bg-primary-800 dark:bg-[#0d2217] border border-primary-700 dark:border-[#1a2e23] text-white p-8 sm:p-12"
         variants={sectionVariants}
         initial="hidden"
         animate="visible"
@@ -84,7 +84,7 @@ export default function PlatformHomePage() {
             <span>Authenticated Islamic Knowledge Base</span>
           </div>
 
-          <h1 id="hero-heading" className="text-2xl sm:text-4xl lg:text-5xl font-display font-bold text-white tracking-tight leading-tight">
+          <h1 id="hero-heading" className="text-2xl sm:text-4xl lg:text-5xl font-display font-medium text-white tracking-tight leading-tight">
             Islamic Fatwa Platform
           </h1>
           <p className="text-sm sm:text-base text-emerald-100/80 max-w-2xl mx-auto">
@@ -104,7 +104,7 @@ export default function PlatformHomePage() {
             />
             <button
               type="submit"
-              className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold transition-all shadow-xs cursor-pointer"
+              className="absolute right-2 top-1/2 -translate-y-1/2 px-4 py-2 rounded-xl bg-primary-500 hover:bg-primary-600 text-white text-xs sm:text-sm font-semibold transition-ui shadow-xs cursor-pointer"
             >
               Search
             </button>
@@ -134,7 +134,7 @@ export default function PlatformHomePage() {
         aria-labelledby="categories-heading"
       >
         <div className="flex items-center justify-between">
-          <h2 id="categories-heading" className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white flex items-center gap-2.5">
+          <h2 id="categories-heading" className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white flex items-center gap-2.5">
             <span className="w-8 h-8 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400 flex items-center justify-center border border-primary-100 dark:border-emerald-900/30">
               <BookOpen className="w-4 h-4" />
             </span>
@@ -173,7 +173,7 @@ export default function PlatformHomePage() {
               return (
                 <div
                   key={category.name}
-                  className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden hover:shadow-xl hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-all duration-300 flex flex-col"
+                  className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden hover:shadow-xl hover:border-emerald-500/40 dark:hover:border-emerald-500/40 transition-ui duration-300 flex flex-col"
                 >
                   {/* Category Header */}
                   <Link
@@ -181,7 +181,7 @@ export default function PlatformHomePage() {
                     className="block px-5 py-4 border-b border-neutral-100 dark:border-[#1a2e23] hover:bg-neutral-50 dark:hover:bg-[#14221b] transition-colors"
                   >
                     <h3
-                      className={`text-base font-bold text-neutral-900 dark:text-white hover:text-primary-600 dark:hover:text-emerald-400 transition-colors ${isRtl ? 'font-urdu text-right' : ''}`}
+                      className={`text-base font-semibold text-neutral-900 dark:text-white hover:text-primary-600 dark:hover:text-emerald-400 transition-colors ${isRtl ? 'font-urdu text-right' : ''}`}
                       dir={isRtl ? 'rtl' : undefined}
                     >
                       {category.name}

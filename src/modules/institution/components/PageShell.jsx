@@ -22,17 +22,13 @@ export function usePageTitle(title) {
 export function PageHero({ eyebrow, title, description, children }) {
   return (
     <section className="relative overflow-hidden bg-primary-800 text-white">
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700"
-      />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20">
         {eyebrow && (
-          <span className="block text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-primary-200 mb-3">
+          <span className="block text-sm text-primary-200 mb-3">
             {eyebrow}
           </span>
         )}
-        <h1 className="font-display font-bold text-2xl sm:text-4xl leading-tight max-w-3xl">{title}</h1>
+        <h1 className="font-display font-medium text-2xl sm:text-4xl leading-tight max-w-3xl">{title}</h1>
         {description && (
           <p className="mt-4 text-sm sm:text-lg text-white/80 max-w-3xl leading-relaxed">{description}</p>
         )}
@@ -51,12 +47,12 @@ export function Section({ eyebrow, title, description, children, tone = 'white',
         {(eyebrow || title || description) && (
           <div className="mb-8 sm:mb-12 max-w-3xl">
             {eyebrow && (
-              <span className="block text-[10px] sm:text-xs font-bold tracking-[0.3em] uppercase text-primary-500 mb-2">
+              <span className="block text-sm font-medium text-primary-600 mb-2">
                 {eyebrow}
               </span>
             )}
             {title && (
-              <h2 className="font-display font-bold text-xl sm:text-3xl text-neutral-900">{title}</h2>
+              <h2 className="font-display font-medium text-xl sm:text-3xl text-neutral-900">{title}</h2>
             )}
             {description && (
               <p className="mt-3 text-sm sm:text-lg text-neutral-500 leading-relaxed">{description}</p>

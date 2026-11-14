@@ -247,7 +247,7 @@ export default function FatwaDetailPage() {
           canonicalUrl={`${BASE_URL}/fatwas/${slug}`}
         />
         <div className="text-center max-w-md">
-          <h1 className="text-6xl font-bold text-gray-300 mb-4">404</h1>
+          <h1 className="text-6xl font-semibold text-gray-300 mb-4">404</h1>
           <h2 className="text-xl font-semibold text-gray-700 mb-2">
             Fatwa Not Found
           </h2>
@@ -361,7 +361,7 @@ export default function FatwaDetailPage() {
                 <div className="flex items-start gap-3">
                   <h1
                     id="fatwa-title"
-                    className="text-xl sm:text-2xl lg:text-3xl font-display font-bold text-neutral-900 dark:text-white leading-tight mb-3 flex-1"
+                    className="text-xl sm:text-2xl lg:text-3xl font-display font-medium text-neutral-900 dark:text-white leading-tight mb-3 flex-1"
                   >
                     {fatwa.title}
                   </h1>
@@ -394,7 +394,7 @@ export default function FatwaDetailPage() {
               <section aria-labelledby="question-heading" className="mb-8">
                 <h2
                   id="question-heading"
-                  className="text-base sm:text-lg font-display font-bold text-neutral-800 dark:text-neutral-200 mb-3"
+                  className="text-base sm:text-lg font-display font-medium text-neutral-800 dark:text-neutral-200 mb-3"
                 >
                   Question
                 </h2>
@@ -416,7 +416,7 @@ export default function FatwaDetailPage() {
               <section aria-labelledby="answer-heading" className="mb-8">
                 <h2
                   id="answer-heading"
-                  className="text-base sm:text-lg font-display font-bold text-neutral-800 dark:text-neutral-200 mb-3"
+                  className="text-base sm:text-lg font-display font-medium text-neutral-800 dark:text-neutral-200 mb-3"
                 >
                   Answer
                 </h2>
@@ -449,7 +449,7 @@ export default function FatwaDetailPage() {
 
               {/* Share Buttons */}
               <section className="mb-8" aria-label="Share this fatwa">
-                <h2 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
+                <h2 className="text-sm font-semibold text-gray-600 mb-3">
                   Share
                 </h2>
                 <ShareButtons url={canonicalUrl} title={fatwa.title} />
@@ -457,7 +457,7 @@ export default function FatwaDetailPage() {
 
               {/* WhatsApp Inquiry Button */}
               <section className="mb-8" aria-label="Inquire via WhatsApp">
-                <h2 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
+                <h2 className="text-sm font-semibold text-gray-600 mb-3">
                   Spiritual Guidance
                 </h2>
                 <WhatsAppButton
@@ -490,7 +490,7 @@ export default function FatwaDetailPage() {
                 >
                   <h2
                     id="more-category-heading"
-                    className="text-xl font-bold text-gray-800 mb-4"
+                    className="text-xl font-semibold text-gray-800 mb-4"
                   >
                     More from {fatwa.category_1}
                   </h2>
@@ -512,7 +512,7 @@ export default function FatwaDetailPage() {
                 {/* Table of Contents */}
                 {headings.length > 0 && (
                   <nav aria-label="Table of contents">
-                    <h2 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
+                    <h2 className="text-sm font-semibold text-gray-600 mb-3">
                       Contents
                     </h2>
                     <ul className="space-y-1.5">
@@ -537,7 +537,7 @@ export default function FatwaDetailPage() {
 
                 {/* Sidebar Share */}
                 <div>
-                  <h2 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
+                  <h2 className="text-sm font-semibold text-gray-600 mb-3">
                     Share
                   </h2>
                   <ShareButtons url={canonicalUrl} title={fatwa.title} />
@@ -546,7 +546,7 @@ export default function FatwaDetailPage() {
                 {/* Category Links */}
                 {fatwa.category_1 && (
                   <nav aria-label="Category navigation">
-                    <h2 className="text-sm font-semibold text-gray-600 mb-3 uppercase tracking-wide">
+                    <h2 className="text-sm font-semibold text-gray-600 mb-3">
                       Category
                     </h2>
                     <ul className="space-y-1.5 text-sm">

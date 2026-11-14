@@ -177,7 +177,7 @@ export function NazraProgressView({ student, onBack }) {
           {/* Progress bar */}
           <div className="mt-4 h-2 bg-neutral-100 rounded-full overflow-hidden">
             <div
-              className="h-full bg-primary-500 rounded-full transition-all duration-300"
+              className="h-full bg-primary-500 rounded-full transition-ui duration-300"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>

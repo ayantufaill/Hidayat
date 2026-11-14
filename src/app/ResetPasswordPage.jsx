@@ -34,7 +34,7 @@ function StrengthBar({ password }) {
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className={`h-1.5 flex-1 rounded-full transition-all duration-300 ${
+            className={`h-1.5 flex-1 rounded-full transition-ui duration-300 ${
               score >= i ? STRENGTH_COLORS[score] : 'bg-neutral-200 dark:bg-neutral-800'
             }`}
           />
@@ -189,7 +189,7 @@ export default function ResetPasswordPage() {
                   <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-display font-bold text-neutral-900 dark:text-white">Password Updated!</h3>
+                  <h3 className="text-lg font-display font-medium text-neutral-900 dark:text-white">Password Updated!</h3>
                   <p className="text-sm text-neutral-500 dark:text-neutral-400 mt-1">
                     Your password has been changed successfully.
                   </p>
@@ -227,7 +227,7 @@ export default function ResetPasswordPage() {
                     <div className="w-full border-t border-neutral-100 dark:border-[#1a2e23]" />
                   </div>
                   <div className="relative flex justify-center">
-                    <span className="bg-white dark:bg-[#0f1a14] px-3 text-xs text-neutral-400 uppercase tracking-wider">
+                    <span className="bg-white dark:bg-[#0f1a14] px-3 text-xs text-neutral-400">
                       New Password
                     </span>
                   </div>

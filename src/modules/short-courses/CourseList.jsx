@@ -92,7 +92,7 @@ export function CourseList({ onSelectCourse, onEditCourse }) {
             return (
               <div
                 key={course.id}
-                className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-1"
+                className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 overflow-hidden flex flex-col transition-ui duration-300"
               >
                 {/* Thumbnail Header */}
                 <div className="relative h-44 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] flex items-center justify-center overflow-hidden border-b border-neutral-100 dark:border-[#1a2e23]">
@@ -100,17 +100,17 @@ export function CourseList({ onSelectCourse, onEditCourse }) {
                     <img
                       src={course.thumbnail_url}
                       alt={course.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-cover transition-transform duration-500"
                     />
                   ) : (
-                    <div className="w-16 h-16 rounded-2xl bg-white/80 dark:bg-white/5 backdrop-blur-sm border border-neutral-200/50 dark:border-white/10 flex items-center justify-center text-3xl shadow-sm">
-                      🎓
+                    <div className="w-16 h-16 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 flex items-center justify-center">
+                      <GraduationCap className="w-7 h-7 text-neutral-400" strokeWidth={1.5} />
                     </div>
                   )}
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                    <span className="backdrop-blur-md bg-white/90 dark:bg-[#0f1a14]/90 px-2.5 py-1 rounded-full text-[11px] font-bold text-neutral-800 dark:text-neutral-200 border border-neutral-200/60 dark:border-[#1a2e23] shadow-xs">
+                    <span className="backdrop-blur-md bg-white/90 dark:bg-[#0f1a14]/90 px-2.5 py-1 rounded-full text-xs font-semibold text-neutral-800 dark:text-neutral-200 border border-neutral-200/60 dark:border-[#1a2e23] shadow-xs">
                       {course.is_free ? 'Free' : `$${course.fee ?? '0'}`}
                     </span>
                     <Badge variant={STATUS_VARIANT[course.status] || 'default'} dot>
@@ -129,7 +129,7 @@ export function CourseList({ onSelectCourse, onEditCourse }) {
                       </Badge>
                     )}
                     {course.category && (
-                      <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-[#1a2e23]">
+                      <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-[#1a2e23]">
                         {course.category}
                       </span>
                     )}
@@ -140,7 +140,7 @@ export function CourseList({ onSelectCourse, onEditCourse }) {
                     )}
                   </div>
 
-                  <h3 className="font-display font-bold text-neutral-900 dark:text-neutral-50 text-base leading-snug mb-1.5 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-emerald-400 transition-colors">
+                  <h3 className="font-display font-medium text-neutral-900 dark:text-neutral-50 text-base leading-snug mb-1.5 line-clamp-2 group-hover:text-primary-600 dark:group-hover:text-emerald-400 transition-colors">
                     {course.title}
                   </h3>
 

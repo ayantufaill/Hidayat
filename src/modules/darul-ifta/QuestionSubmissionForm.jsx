@@ -71,7 +71,7 @@ export function QuestionSubmissionForm({ onComplete }) {
 
   return (
     <div className="max-w-xl mx-auto px-4 py-6 md:px-6 md:py-8">
-      <h2 className="text-xl font-bold text-neutral-800 mb-4">Submit a Religious Question</h2>
+      <h2 className="text-xl font-semibold text-neutral-800 mb-4">Submit a Religious Question</h2>
 
       {error && <div className="bg-red-50 text-red-700 rounded-lg p-4 text-sm mb-4">{error}</div>}
 

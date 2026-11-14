@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Button, Textarea, Label } from '../../shared/ui'
@@ -37,7 +38,7 @@ export function QuestionSubmitForm({ onComplete }) {
     return (
       <div className="max-w-xl mx-auto px-4 py-6 md:px-6 md:py-8">
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 text-center py-10">
-          <div className="text-4xl mb-4">✅</div>
+          <CheckCircle2 className="w-10 h-10 mx-auto mb-4 text-primary-600" strokeWidth={1.5} />
           <h2 className="font-serif text-xl text-primary-600 mb-2">Question Submitted</h2>
           <p className="text-sm text-gray-500 mb-4">Your question has been received and will be reviewed by our scholars.</p>
           <div className="text-left bg-neutral-50 border border-neutral-200 rounded-lg p-4 mb-4">

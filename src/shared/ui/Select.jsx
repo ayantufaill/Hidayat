@@ -22,7 +22,7 @@ export const SelectTrigger = forwardRef(({ className, children, ...props }, ref)
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      'flex h-10 w-full items-center justify-between rounded-xl border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3.5 text-sm transition-all duration-150 outline-none',
+      'flex h-10 w-full items-center justify-between rounded-lg border border-neutral-200/90 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 px-3.5 text-sm transition-[color,background-color,border-color,box-shadow] duration-150 outline-none',
       'focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:focus:border-emerald-500/80',
       'disabled:opacity-50 disabled:pointer-events-none',
       className

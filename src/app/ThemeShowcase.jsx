@@ -80,7 +80,7 @@ export default function ThemeShowcase() {
               <span className="p-1.5 rounded-lg bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400">
                 <Sparkles className="w-5 h-5" />
               </span>
-              <h1 className="text-2xl sm:text-3xl font-display font-bold text-neutral-900 dark:text-white">
+              <h1 className="text-2xl sm:text-3xl font-display font-medium text-neutral-900 dark:text-white">
                 Hidayat Theme System Workbench
               </h1>
             </div>
@@ -92,7 +92,7 @@ export default function ThemeShowcase() {
           <div className="flex items-center gap-2 bg-neutral-100 dark:bg-[#14221b] p-1.5 rounded-xl border border-neutral-200/80 dark:border-[#1a2e23] self-start sm:self-center">
             <button
               onClick={() => setMode('light')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-ui cursor-pointer ${
                 !isDark
                   ? 'bg-white text-neutral-900 shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
@@ -103,7 +103,7 @@ export default function ThemeShowcase() {
             </button>
             <button
               onClick={() => setMode('dark')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-ui cursor-pointer ${
                 isDark
                   ? 'bg-emerald-600 text-white shadow-xs'
                   : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white'
@@ -117,7 +117,7 @@ export default function ThemeShowcase() {
 
         {/* 1. Semantic Color Tokens */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white flex items-center gap-2">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white flex items-center gap-2">
             <Layers className="w-5 h-5 text-primary-500" />
             1. Semantic Surface & Color Palette
           </h2>
@@ -125,45 +125,45 @@ export default function ThemeShowcase() {
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-neutral-50 dark:bg-[#070d0a] border border-neutral-200/80 dark:border-[#1a2e23] mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Page Background</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#f8f9fb / #070d0a</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Page Background</p>
+              <p className="text-xs text-neutral-400 font-mono">#f8f9fb / #070d0a</p>
             </div>
 
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Surface Card</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#ffffff / #0f1a14</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Surface Card</p>
+              <p className="text-xs text-neutral-400 font-mono">#ffffff / #0f1a14</p>
             </div>
 
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-neutral-100 dark:bg-[#14221b] border border-neutral-200/80 dark:border-[#1a2e23] mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Elevated Surface</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#ffffff / #14221b</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Elevated Surface</p>
+              <p className="text-xs text-neutral-400 font-mono">#ffffff / #14221b</p>
             </div>
 
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-primary-500 dark:bg-emerald-500 mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Primary Brand</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#2d8659 / #38b273</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Primary Brand</p>
+              <p className="text-xs text-neutral-400 font-mono">#2d8659 / #38b273</p>
             </div>
 
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-neutral-200 dark:bg-[#1a2e23] mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Theme Border</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#e2e5eb / #1a2e23</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Theme Border</p>
+              <p className="text-xs text-neutral-400 font-mono">#e2e5eb / #1a2e23</p>
             </div>
 
             <div className="p-4 rounded-xl bg-white dark:bg-[#0f1a14] border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs">
               <div className="w-full h-8 rounded-lg bg-neutral-900 dark:bg-neutral-100 mb-2" />
-              <p className="text-xs font-bold text-neutral-800 dark:text-neutral-200">Primary Text</p>
-              <p className="text-[10px] text-neutral-400 font-mono">#111826 / #f8f9fb</p>
+              <p className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">Primary Text</p>
+              <p className="text-xs text-neutral-400 font-mono">#111826 / #f8f9fb</p>
             </div>
           </div>
         </section>
 
         {/* 2. Button Component Matrix */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white">
             2. Button Variants & States
           </h2>
           <div className="p-6 bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs space-y-4">
@@ -181,7 +181,7 @@ export default function ThemeShowcase() {
 
         {/* 3. Form Controls & Inputs */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white">
             3. Form Controls & Interactive Inputs
           </h2>
 
@@ -271,7 +271,7 @@ export default function ThemeShowcase() {
 
         {/* 4. Badges & Semantic Status Chips */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white">
             4. Badges & Status Indicators
           </h2>
           <div className="p-6 bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/90 dark:border-[#1a2e23] shadow-xs flex flex-wrap gap-3">
@@ -287,7 +287,7 @@ export default function ThemeShowcase() {
 
         {/* 5. Dropdowns, Tooltips, Modals & Toasts */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white">
             5. Overlays, Portals, Tooltips & Toasts
           </h2>
 
@@ -342,7 +342,7 @@ export default function ThemeShowcase() {
 
         {/* 6. Tabs, KPI Cards and Data Table */}
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-white">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-white">
             6. Tabs, KPI Cards & Structured Tables
           </h2>
 

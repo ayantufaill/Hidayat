@@ -6,7 +6,7 @@ export default function MissionValuesPage() {
   return (
     <ContentPage title="Mission & Core Values">
       <PageHero
-        eyebrow="Purpose, Vision & Guiding Principles"
+        eyebrow="Purpose, vision & guiding principles"
         title="Mission, Vision & Core Values"
         description="The principles that shape every program, service, and interaction at Hidayat."
       />
@@ -17,7 +17,7 @@ export default function MissionValuesPage() {
             <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center mb-5">
               <Target className="w-6 h-6 text-primary-500" aria-hidden="true" />
             </div>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-neutral-900 mb-4">Our Mission</h2>
+            <h2 className="font-display font-medium text-xl sm:text-2xl text-neutral-900 mb-4">Our Mission</h2>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">{MISSION}</p>
           </article>
 
@@ -25,14 +25,14 @@ export default function MissionValuesPage() {
             <div className="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center mb-5">
               <Eye className="w-6 h-6 text-primary-500" aria-hidden="true" />
             </div>
-            <h2 className="font-display font-bold text-xl sm:text-2xl text-neutral-900 mb-4">Our Vision</h2>
+            <h2 className="font-display font-medium text-xl sm:text-2xl text-neutral-900 mb-4">Our Vision</h2>
             <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">{VISION}</p>
           </article>
         </div>
       </Section>
 
       <Section
-        eyebrow="What We Stand For"
+        eyebrow="What we stand for"
         title="Core Values"
         description="Ten commitments that guide our teaching, research, consultancy, and community work."
         tone="muted"
@@ -43,7 +43,7 @@ export default function MissionValuesPage() {
               key={value.title}
               className="rounded-xl bg-white border border-neutral-200 p-6 hover:shadow-md transition-shadow duration-200"
             >
-              <span className="font-display text-sm font-bold text-primary-400">
+              <span className="font-display text-sm font-medium text-primary-400">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <h3 className="font-display font-semibold text-base sm:text-lg text-neutral-900 mt-2 mb-2">

@@ -103,19 +103,19 @@ export default function SearchAnalytics() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-2xl sm:text-3xl font-display font-bold text-primary-600 dark:text-emerald-400">{totalSearches.toLocaleString()}</p>
+                <p className="text-2xl sm:text-3xl font-display font-medium text-primary-600 dark:text-emerald-400">{totalSearches.toLocaleString()}</p>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Total Searches</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-2xl sm:text-3xl font-display font-bold text-primary-600 dark:text-emerald-400">{avgDaily.toLocaleString()}</p>
+                <p className="text-2xl sm:text-3xl font-display font-medium text-primary-600 dark:text-emerald-400">{avgDaily.toLocaleString()}</p>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Avg Daily Searches</p>
               </CardContent>
             </Card>
             <Card>
               <CardContent className="p-5 text-center">
-                <p className="text-2xl sm:text-3xl font-display font-bold text-primary-600 dark:text-emerald-400">{volume.length}</p>
+                <p className="text-2xl sm:text-3xl font-display font-medium text-primary-600 dark:text-emerald-400">{volume.length}</p>
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">Active Days</p>
               </CardContent>
             </Card>
@@ -123,7 +123,7 @@ export default function SearchAnalytics() {
 
           {/* Simple bar visualization */}
           <div className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] p-5 shadow-xs">
-            <h4 className="text-sm font-display font-bold text-neutral-800 dark:text-neutral-200 mb-4">Daily Search Volume</h4>
+            <h4 className="text-sm font-display font-medium text-neutral-800 dark:text-neutral-200 mb-4">Daily Search Volume</h4>
             <div className="space-y-2 max-h-80 overflow-y-auto custom-scrollbar">
               {volume.slice(0, 30).map((d) => {
                 const max = Math.max(...volume.map(v => v.total_searches || 1))
@@ -151,41 +151,41 @@ export default function SearchAnalytics() {
           <table className="w-full text-sm">
             <thead className="bg-neutral-50/80 dark:bg-[#14221b]/80 border-b border-neutral-200/80 dark:border-[#1a2e23]">
               <tr>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">#</th>
-                <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Query</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-500 dark:text-neutral-400">#</th>
+                <th className="px-4 py-3 text-left text-xs font-semibold text-neutral-500 dark:text-neutral-400">Query</th>
                 {tab === 'top' && (
                   <>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Searches</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Avg Results</th>
-                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Avg Latency</th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400">Searches</th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400">Avg Results</th>
+                    <th className="px-4 py-3 text-right text-xs font-semibold text-neutral-500 dark:text-neutral-400">Avg Latency</th>
                   </>
                 )}
                 {tab === 'history' && (
                   <>
-                    <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">Username</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Results Shown</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Latency</th>
-                    <th className="px-4 py-2.5 text-center text-xs font-medium text-gray-500 uppercase">Cache Hit</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Time</th>
+                    <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500">Username</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Results Shown</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Latency</th>
+                    <th className="px-4 py-2.5 text-center text-xs font-medium text-gray-500">Cache Hit</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Time</th>
                   </>
                 )}
                 {tab === 'zero' && (
                   <>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Count</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Last Searched</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Count</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Last Searched</th>
                   </>
                 )}
                 {tab === 'ctr' && (
                   <>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Searches</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Clicks</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">CTR</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Searches</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Clicks</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">CTR</th>
                   </>
                 )}
                 {tab === 'most' && (
                   <>
-                    <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500 uppercase">Institution</th>
-                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500 uppercase">Views</th>
+                    <th className="px-4 py-2.5 text-left text-xs font-medium text-gray-500">Institution</th>
+                    <th className="px-4 py-2.5 text-right text-xs font-medium text-gray-500">Views</th>
                   </>
                 )}
               </tr>

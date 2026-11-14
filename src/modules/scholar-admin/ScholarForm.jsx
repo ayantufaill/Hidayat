@@ -1,3 +1,4 @@
+import { CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Button, Input, Label, Textarea, Badge, Spinner } from '../../shared/ui'
@@ -31,7 +32,7 @@ function TagListEditor({ label, placeholder, items, onChange }) {
             <span key={i} className="inline-flex items-center gap-1.5 bg-neutral-100 text-primary-700 text-xs font-medium px-3 py-1 rounded-full">
               {item}
               <button type="button" onClick={() => onChange(items.filter((_, idx) => idx !== i))}
-                className="text-gray-400 hover:text-tertiary leading-none">✕</button>
+                className="text-gray-400 hover:text-red-600 leading-none">✕</button>
             </span>
           ))}
         </div>
@@ -168,7 +169,7 @@ export function ScholarForm({ onComplete }) {
     return (
       <div className="max-w-[1280px] mx-auto px-4 py-6 md:px-6 md:py-8 max-w-lg">
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 text-center py-10">
-          <div className="text-4xl mb-4">✅</div>
+          <CheckCircle2 className="w-10 h-10 mx-auto mb-4 text-primary-600" strokeWidth={1.5} />
           <h2 className="font-serif text-xl text-primary mb-2">Scholar Added</h2>
           <p className="text-sm text-gray-600 mb-1">
             <span className="font-semibold">{created.name}</span> has been added as a scholar.
@@ -202,12 +203,12 @@ export function ScholarForm({ onComplete }) {
           <h3 className="mb-4">Identity</h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2 sm:col-span-2">
-              <Label>Full Name <span className="text-tertiary">*</span></Label>
+              <Label>Full Name <span className="text-red-600">*</span></Label>
               <Input value={fullName} onChange={e => setFullName(e.target.value)}
                 placeholder="e.g. Sheikh Abdullah Al-Farouqi" required />
             </div>
             <div className="space-y-2 sm:col-span-2">
-              <Label>Email Address <span className="text-tertiary">*</span></Label>
+              <Label>Email Address <span className="text-red-600">*</span></Label>
               <Input type="email" value={email} onChange={e => setEmail(e.target.value)}
                 placeholder="scholar@institution.edu" required />
               <p className="text-xs text-gray-400 mt-1">Used for login. Scholar will receive a password-reset email.</p>

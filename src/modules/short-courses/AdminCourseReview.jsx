@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { supabase } from '../../lib/supabase'
 import { StudentCourseView } from './StudentCourseView'
 import { Button, Badge, Spinner, EmptyState, ConfirmDialog } from '../../shared/ui'
-import { CheckCircle, Clock, Eye, Check, X } from 'lucide-react'
+import { CheckCircle, Clock, Eye, Check, X, GraduationCap } from 'lucide-react'
 
 const LEVEL_VARIANT = {
   Beginner: 'success',
@@ -143,12 +143,12 @@ export function AdminCourseReview() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {courses.map(course => (
-            <div key={course.id} className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden flex flex-col hover:shadow-xl hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-all duration-300">
+            <div key={course.id} className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden flex flex-col hover:shadow-xl hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-ui duration-300">
               {/* Thumbnail */}
               <div className="h-40 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] flex items-center justify-center overflow-hidden border-b border-neutral-100 dark:border-[#1a2e23]">
                 {course.thumbnail_url
                   ? <img src={course.thumbnail_url} alt={course.title} className="w-full h-full object-cover" />
-                  : <span className="text-4xl">🎓</span>}
+                  : <GraduationCap className="w-10 h-10 text-neutral-400" strokeWidth={1.5} />}
               </div>
 
               <div className="p-5 flex flex-col flex-1">
@@ -157,13 +157,13 @@ export function AdminCourseReview() {
                   <Badge variant="warning" dot>Pending Review</Badge>
                   {course.level && <Badge variant={LEVEL_VARIANT[course.level] || 'default'}>{course.level}</Badge>}
                   {course.language && (
-                    <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-[#1a2e23]">
+                    <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-neutral-100 dark:bg-[#14221b] text-neutral-600 dark:text-neutral-400 border border-neutral-200/60 dark:border-[#1a2e23]">
                       {course.language}
                     </span>
                   )}
                 </div>
 
-                <h3 className="font-display font-bold text-neutral-900 dark:text-neutral-100 text-base mb-1">{course.title}</h3>
+                <h3 className="font-display font-medium text-neutral-900 dark:text-neutral-100 text-base mb-1">{course.title}</h3>
                 {course.subtitle && <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-1">{course.subtitle}</p>}
                 <p className="text-xs text-neutral-500 dark:text-neutral-400 line-clamp-2 flex-1 leading-relaxed">{course.description}</p>
 

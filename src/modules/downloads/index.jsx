@@ -66,8 +66,8 @@ function DownloadsList() {
         <div className="absolute inset-0 pattern-overlay opacity-20" />
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-20 relative z-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-secondary text-xs font-bold tracking-widest uppercase mb-3 block sm:text-sm">Resource Library</span>
-            <h1 className="font-serif text-2xl sm:text-4xl lg:text-4xl font-bold mb-4">Downloads</h1>
+            <span className="text-primary-600 text-xs font-semibold mb-3 block sm:text-sm">Resource Library</span>
+            <h1 className="font-serif text-2xl sm:text-4xl lg:text-4xl font-semibold mb-4">Downloads</h1>
             <p className="text-sm sm:text-lg text-white/70">
               Access our collection of Islamic PDFs, study materials, and downloadable resources.
             </p>
@@ -86,12 +86,12 @@ function DownloadsList() {
         <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 sm:py-4 flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
           <div className="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
             <button onClick={() => setCategoryFilter('')}
-              className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-bold whitespace-nowrap transition-all flex-shrink-0 ${!categoryFilter ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
+              className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-semibold whitespace-nowrap transition-ui flex-shrink-0 ${!categoryFilter ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
               All
             </button>
             {categories.map(cat => (
               <button key={cat} onClick={() => setCategoryFilter(cat)}
-                className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-medium whitespace-nowrap transition-all flex-shrink-0 ${categoryFilter === cat ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
+                className={`px-4 py-1.5 rounded-full font-serif text-xs sm:text-sm font-medium whitespace-nowrap transition-ui flex-shrink-0 ${categoryFilter === cat ? 'bg-primary text-white' : 'bg-white border border-neutral-200 text-slate-600 hover:border-primary hover:text-primary'}`}>
                 {cat}
               </button>
             ))}
@@ -149,17 +149,17 @@ function DownloadsList() {
 // ─── Download Card ───────────────────────────────────────────
 function DownloadCard({ item, onDownload, isAdmin, onDelete }) {
   return (
-    <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-all duration-300 border border-neutral-200">
+    <div className="group bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-ui duration-300 border border-neutral-200">
       {/* Cover / Icon */}
-      <div className="h-40 sm:h-48 overflow-hidden relative bg-gradient-to-br from-primary to-primary-700 flex items-center justify-center">
+      <div className="h-40 sm:h-48 overflow-hidden relative bg-primary-700 flex items-center justify-center">
         {item.cover_image_url ? (
           <img src={item.cover_image_url} alt={item.title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+            className="w-full h-full object-cover transition-transform duration-500" />
         ) : (
           <FileText className="w-16 h-16 text-white/20" />
         )}
         {item.category && (
-          <div className="absolute bottom-3 left-3 bg-secondary text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest">
+          <div className="absolute bottom-3 left-3 bg-primary-600 text-white text-xs font-semibold px-3 py-1 rounded-full">
             {item.category}
           </div>
         )}
@@ -167,7 +167,7 @@ function DownloadCard({ item, onDownload, isAdmin, onDelete }) {
 
       {/* Content */}
       <div className="p-5 sm:p-6 space-y-3">
-        <h3 className="font-serif text-lg text-primary group-hover:text-secondary transition-colors line-clamp-2 font-semibold">
+        <h3 className="font-serif text-lg text-primary group-hover:text-primary-600 transition-colors line-clamp-2 font-semibold">
           {item.title}
         </h3>
         {item.description && (
@@ -257,7 +257,7 @@ function DownloadForm({ onComplete, onCancel }) {
         </Button>
 
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 sm:p-8">
-          <h2 className="text-xl font-serif text-primary font-bold mb-1">Add New Download</h2>
+          <h2 className="text-xl font-serif text-primary font-semibold mb-1">Add New Download</h2>
           <p className="text-sm text-gray-500 mb-6">Add a PDF from Google Drive for users to download</p>
 
           {error && <div className="bg-red-50 text-red-700 rounded-lg p-4 text-sm mb-4">{error}</div>}

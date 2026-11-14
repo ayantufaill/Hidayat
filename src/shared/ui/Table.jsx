@@ -33,7 +33,7 @@ export const TableRow = forwardRef(({ className, ...props }, ref) => (
 TableRow.displayName = 'TableRow'
 
 export const TableHead = forwardRef(({ className, ...props }, ref) => (
-  <th ref={ref} scope="col" className={cn('px-4 py-3.5 text-left text-xs font-semibold text-neutral-600 dark:text-neutral-400 uppercase tracking-wider', className)} {...props} />
+  <th ref={ref} scope="col" className={cn('px-4 py-3.5 text-left text-xs font-medium text-neutral-500 dark:text-neutral-400', className)} {...props} />
 ))
 TableHead.displayName = 'TableHead'
 

@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Input, Spinner, SearchResultsSkeleton } from '../../shared/ui'
-import { ChevronDown, ChevronRight } from 'lucide-react'
+import { ChevronDown, ChevronRight, Scale } from 'lucide-react'
 import FatwaAnswerContent from '../fatwa-platform/components/FatwaAnswerContent'
 
 const fmt = (d) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -152,7 +152,7 @@ export function PublicFatwaList({ hideHeader = false }) {
 
       {totalFiltered === 0 ? (
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm text-center py-16 text-gray-400">
-          <div className="text-4xl mb-3">⚖️</div>
+          <Scale className="w-10 h-10 mx-auto mb-3 text-neutral-400" strokeWidth={1.5} />
           <p className="text-sm">{fatwas.length === 0 ? 'No published fatwas yet.' : 'No results match your search.'}</p>
         </div>
       ) : (
@@ -174,7 +174,7 @@ export function PublicFatwaList({ hideHeader = false }) {
                     }
                     <h3 className="font-semibold text-primary-700 text-base">{categoryName}</h3>
                   </div>
-                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-primary-100 text-primary-700">
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-100 text-primary-700">
                     {items.length}
                   </span>
                 </button>
@@ -195,15 +195,15 @@ export function PublicFatwaList({ hideHeader = false }) {
                           >
                             <div className="flex-1 min-w-0">
                               <div className="flex items-center gap-2 mb-1 flex-wrap">
-                                <span className="font-mono text-[10px] font-bold text-gray-400">{fatwa.reference_number}</span>
+                                <span className="font-mono text-xs font-semibold text-gray-400">{fatwa.reference_number}</span>
                                 {fatwa.category_2 && (
-                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-100 text-gray-500">{fatwa.category_2}</span>
+                                  <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-gray-500">{fatwa.category_2}</span>
                                 )}
                                 {fatwa.category_3 && (
-                                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-neutral-100 text-gray-500">{fatwa.category_3}</span>
+                                  <span className="text-xs px-2 py-0.5 rounded-full bg-neutral-100 text-gray-500">{fatwa.category_3}</span>
                                 )}
                                 {answer && (
-                                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-green-50 text-green-700">Answered</span>
+                                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-green-50 text-green-700">Answered</span>
                                 )}
                               </div>
                               <p className="text-sm font-medium text-gray-800 leading-snug">{fatwa.question_text}</p>
@@ -235,7 +235,7 @@ export function PublicFatwaList({ hideHeader = false }) {
                                     <div>
                                       <p className="text-xs font-semibold text-primary-600">Fatwa Answer</p>
                                       {answer.submitted_at && (
-                                        <p className="text-[10px] text-gray-400">Answered {fmt(answer.submitted_at)}</p>
+                                        <p className="text-xs text-gray-400">Answered {fmt(answer.submitted_at)}</p>
                                       )}
                                     </div>
                                   </div>
@@ -246,7 +246,7 @@ export function PublicFatwaList({ hideHeader = false }) {
                                     />
                                     {answer.quotes && (
                                       <div className="mt-3 pt-3 border-t border-gray-200">
-                                        <p className="text-xs font-semibold text-gray-500 mb-1">📚 References</p>
+                                        <p className="text-xs font-semibold text-gray-500 mb-1">References</p>
                                         <p className="text-xs text-gray-600 leading-relaxed">{answer.quotes}</p>
                                       </div>
                                     )}

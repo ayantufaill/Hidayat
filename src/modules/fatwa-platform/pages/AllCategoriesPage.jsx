@@ -52,7 +52,7 @@ export default function AllCategoriesPage() {
         {/* Header */}
         <div className="flex items-center gap-3 mb-8">
           <BookOpen className="text-green-600" size={28} />
-          <h1 className="text-2xl md:text-3xl font-bold text-gray-900">All Categories</h1>
+          <h1 className="text-2xl md:text-3xl font-semibold text-gray-900">All Categories</h1>
           <span className="ml-auto text-sm text-gray-500">{sortedCategories.length} categories</span>
         </div>
 
@@ -65,7 +65,7 @@ export default function AllCategoriesPage() {
                 <Link
                   key={category.name}
                   to={`${basePath}/category/${category.slug}`}
-                  className="group block bg-white rounded-xl border border-gray-200 shadow-sm p-5 hover:shadow-lg hover:border-green-300 hover:scale-[1.02] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
+                  className="group block bg-white rounded-xl border border-gray-200 shadow-sm p-5 hover:shadow-lg hover:border-green-300 transition-ui duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2"
                 >
                   <h3
                     className={`text-base font-semibold text-gray-800 mb-2 group-hover:text-green-700 transition-colors ${isRtl ? 'font-urdu text-right' : ''}`}

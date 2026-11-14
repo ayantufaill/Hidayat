@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react'
 import { useSearchParams, useNavigate } from 'react-router-dom'
-import { ChevronLeft, ChevronRight, Search } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Search, Scale } from 'lucide-react'
 import SEOHead from '../components/SEOHead'
 import EnterpriseSearchBar from '../components/EnterpriseSearchBar'
 import EnterpriseSearchResults from '../components/EnterpriseSearchResults'
@@ -184,8 +184,8 @@ export default function EnterpriseSearchPage() {
         ) : (
           /* Empty state — no query */
           <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-3xl p-8 sm:p-16 text-center shadow-xs">
-            <div className="text-5xl mb-4">⚖️</div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white mb-2">
+            <Scale className="w-10 h-10 mx-auto mb-3 text-neutral-400" strokeWidth={1.5} />
+            <h2 className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white mb-2">
               Search Islamic Fatwas & Rulings
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-8">

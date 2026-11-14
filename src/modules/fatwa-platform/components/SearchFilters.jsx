@@ -44,7 +44,7 @@ export default function SearchFilters({
       {/* Active filters summary */}
       {hasActiveFilters && (
         <div className="flex items-center justify-between">
-          <span className="text-xs font-medium text-gray-500 uppercase tracking-wide">
+          <span className="text-xs font-medium text-gray-500">
             Active Filters
           </span>
           <button

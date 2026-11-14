@@ -97,7 +97,7 @@ export function CourseReviews({ courseId, studentId, isEnrolled }) {
       {/* Summary */}
       <div className="flex items-center gap-4">
         <div className="text-center">
-          <p className="text-3xl font-bold text-gray-800">{avgRating || '—'}</p>
+          <p className="text-3xl font-semibold text-gray-800">{avgRating || '—'}</p>
           <StarRating value={avgRating} size="sm" />
           <p className="text-xs text-gray-400 mt-1">{totalReviews} review{totalReviews !== 1 ? 's' : ''}</p>
         </div>

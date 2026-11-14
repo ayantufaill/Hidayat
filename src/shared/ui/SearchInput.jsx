@@ -49,7 +49,7 @@ export const SearchInput = forwardRef(
           onChange={onChange}
           placeholder={placeholder}
           className={cn(
-            'w-full h-10 pl-10 pr-10 text-sm rounded-xl border transition-all duration-150 outline-none shadow-xs',
+            'w-full h-10 pl-10 pr-10 text-sm rounded-lg border transition-[color,background-color,border-color,box-shadow] duration-150 outline-none shadow-xs',
             'bg-white dark:bg-[#0f1a14] text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 dark:placeholder:text-neutral-500',
             'border-neutral-200/90 dark:border-[#1a2e23] focus:ring-2 focus:ring-primary-500 focus:border-primary-500 dark:focus:border-emerald-500/80',
             'disabled:opacity-50 disabled:pointer-events-none',
@@ -71,7 +71,7 @@ export const SearchInput = forwardRef(
               <X className="w-3.5 h-3.5" />
             </button>
           ) : shortcut ? (
-            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono font-medium text-neutral-400 dark:text-neutral-500 bg-neutral-100 dark:bg-[#14221b] rounded border border-neutral-200 dark:border-[#1a2e23]">
+            <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs font-mono font-medium text-neutral-400 dark:text-neutral-500 bg-neutral-100 dark:bg-[#14221b] rounded border border-neutral-200 dark:border-[#1a2e23]">
               {shortcut}
             </kbd>
           ) : null}

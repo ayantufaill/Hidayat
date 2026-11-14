@@ -25,7 +25,7 @@ export default class ErrorBoundary extends Component {
         <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-6">
           <div className="max-w-md text-center">
             <img src="/assets/LOGO_HIDAYAT.png" alt="Hidayat" className="w-16 h-16 mx-auto mb-6 opacity-60" />
-            <h1 className="text-2xl font-bold text-neutral-800 mb-3">Something went wrong</h1>
+            <h1 className="text-2xl font-semibold text-neutral-800 mb-3">Something went wrong</h1>
             <p className="text-neutral-500 text-sm mb-6">
               An unexpected error occurred. Please try refreshing the page.
             </p>

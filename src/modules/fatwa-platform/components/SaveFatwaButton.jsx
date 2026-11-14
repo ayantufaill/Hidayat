@@ -17,7 +17,7 @@ export default function SaveFatwaButton({ isSaved, onToggle, size = 'md', classN
     <button
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); onToggle() }}
       className={cn(
-        'rounded-lg transition-all duration-200',
+        'rounded-lg transition-ui duration-200',
         isSaved
           ? 'text-red-500 bg-red-50 hover:bg-red-100'
           : 'text-gray-400 hover:text-red-400 hover:bg-gray-100',

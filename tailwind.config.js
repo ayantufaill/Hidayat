@@ -62,6 +62,9 @@ export default {
         normal: '250ms',
         slow: '400ms',
       },
+      transitionProperty: {
+        ui: 'color, background-color, border-color, opacity, transform, box-shadow',
+      },
       transitionTimingFunction: {
         'ease-in': 'cubic-bezier(0.4, 0, 1, 1)',
         'ease-out': 'cubic-bezier(0, 0, 0.2, 1)',

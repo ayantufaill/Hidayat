@@ -51,7 +51,7 @@ export default function PlatformStats({ totalFatwas, totalCategories, totalInsti
           variants={itemVariants}
         >
           <Icon className="mx-auto mb-3 text-green-600" size={32} aria-hidden="true" />
-          <p className="text-3xl font-bold text-green-700">{value}</p>
+          <p className="text-3xl font-semibold text-green-700">{value}</p>
           <p className="text-sm text-gray-600 mt-1">{label}</p>
         </motion.div>
       ))}

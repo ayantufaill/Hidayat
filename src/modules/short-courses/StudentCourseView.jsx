@@ -14,7 +14,7 @@ import { CourseDiscussion } from './components/CourseDiscussion'
 import { LectureResources } from './components/LectureResources'
 import { LectureProgressButton } from './components/LectureProgressButton'
 import { personalBrandingCourse } from './data/personalBrandingCourse'
-import { FileText, CheckCircle, XCircle, PlayCircle, Download, Megaphone, FolderOpen, MessageSquare, BookOpen, Video } from 'lucide-react'
+import { FileText, CheckCircle, XCircle, PlayCircle, Download, Megaphone, FolderOpen, MessageSquare, BookOpen, Video, Lock, Smartphone, GraduationCap , Clock, Play } from 'lucide-react'
 
 function getYouTubeId(url) {
   if (!url || typeof url !== 'string') return null
@@ -79,7 +79,7 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
       <div className="aspect-video bg-gray-900 rounded-xl flex items-center justify-center relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary-900/80 to-gray-900/90" />
         <div className="relative z-10 text-center px-6">
-          <div className="text-5xl mb-4">🔒</div>
+          <Lock className="w-10 h-10 mx-auto mb-4 text-white/70" strokeWidth={1.5} />
           <p className="text-white font-semibold text-lg mb-2">Enroll to Watch</p>
           <p className="text-white/60 text-sm max-w-sm">This lecture is only available to enrolled students.</p>
         </div>
@@ -115,7 +115,7 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
     return (
       <div className="aspect-video bg-neutral-900 rounded-xl flex items-center justify-center relative overflow-hidden border border-neutral-800">
         <div className="text-center px-6 space-y-2">
-          <div className="text-4xl mb-2">🎬</div>
+          <Video className="w-8 h-8 mx-auto mb-2 text-neutral-400" strokeWidth={1.5} />
           <p className="text-white font-semibold text-base">Video Lecture in Production</p>
           <p className="text-neutral-400 text-xs sm:text-sm max-w-md">
             The video for this lecture is currently being prepared. You have full access to study the complete masterclass notes and script below.
@@ -227,19 +227,19 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
           {/* Watch progress indicator */}
           <div className="absolute bottom-0 left-0 right-0 h-1 bg-black/30 z-30">
             <div
-              className="h-full bg-green-500 transition-all duration-1000"
+              className="h-full bg-green-500 transition-ui duration-1000"
               style={{ width: `${watchPercent}%` }}
             />
           </div>
           {/* Watermark */}
           <div className="absolute top-3 left-3 z-20 pointer-events-none opacity-40">
-            <span className="text-white text-[10px] font-bold tracking-wider bg-black/30 px-2 py-0.5 rounded">
+            <span className="text-white text-xs font-semibold tracking-wider bg-black/30 px-2 py-0.5 rounded">
               HIDAYAT
             </span>
           </div>
           {/* Auto-complete badge */}
           {autoCompleted && (
-            <div className="absolute top-3 right-3 z-20 bg-green-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">
+            <div className="absolute top-3 right-3 z-20 bg-green-500/90 text-white text-xs font-semibold px-2 py-0.5 rounded-full">
               ✓ Completed
             </div>
           )}
@@ -258,7 +258,7 @@ function ProtectedVideoPlayer({ url, title, isEnrolled, courseId, lectureId, stu
             className="absolute inset-0 z-10 flex items-center justify-center cursor-pointer bg-black/20 hover:bg-black/30 transition-colors"
             onClick={() => setPlaying(true)}
           >
-            <div className="w-20 h-20 rounded-full bg-white/90 shadow-2xl flex items-center justify-center hover:scale-110 transition-transform">
+            <div className="w-20 h-20 rounded-full bg-white/90 shadow-2xl flex items-center justify-center transition-transform">
               <svg className="w-8 h-8 text-primary ml-1" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M8 5v14l11-7z" />
               </svg>
@@ -323,7 +323,7 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
           <p className="text-xs text-neutral-500 dark:text-neutral-400">Course</p>
           <p className="font-semibold text-neutral-800 dark:text-neutral-200 text-sm mt-0.5">{course.title}</p>
           <div className="mt-2.5 flex items-baseline gap-2">
-            <span className="text-2xl font-bold text-primary-600 dark:text-primary-400">Rs. {course.fee}</span>
+            <span className="text-2xl font-semibold text-primary-600 dark:text-primary-400">Rs. {course.fee}</span>
             <span className="text-xs text-neutral-400">one-time payment</span>
           </div>
         </div>
@@ -331,13 +331,13 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
         {/* Payment Details */}
         <div className="bg-emerald-50 dark:bg-emerald-950/40 rounded-xl p-4 border border-emerald-200 dark:border-emerald-800">
           <h3 className="font-semibold text-emerald-800 dark:text-emerald-300 text-sm mb-3 flex items-center gap-2">
-            <span>📱</span> Send Payment To
+            <Smartphone className="w-4 h-4" /> Send payment to
           </h3>
           <div className="space-y-3">
             <div className="flex items-center justify-between bg-white dark:bg-neutral-900 rounded-lg p-3 border border-emerald-100 dark:border-emerald-900/60">
               <div>
                 <p className="text-xs text-neutral-500">NayaPay / EasyPaisa</p>
-                <p className="font-mono font-bold text-neutral-800 dark:text-neutral-100 text-lg">0334 3121986</p>
+                <p className="font-mono font-semibold text-neutral-800 dark:text-neutral-100 text-lg">0334 3121986</p>
               </div>
               <button
                 type="button"
@@ -361,7 +361,7 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
               <button
                 type="button"
                 onClick={() => setPaymentMethod('easypaisa')}
-                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${paymentMethod === 'easypaisa'
+                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-ui ${paymentMethod === 'easypaisa'
                   ? 'border-emerald-500 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300'
                   : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
                   }`}
@@ -371,7 +371,7 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
               <button
                 type="button"
                 onClick={() => setPaymentMethod('nayapay')}
-                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-all ${paymentMethod === 'nayapay'
+                className={`py-2 px-4 rounded-lg text-sm font-medium border-2 transition-ui ${paymentMethod === 'nayapay'
                   ? 'border-purple-500 bg-purple-50 text-purple-700 dark:bg-purple-950/50 dark:text-purple-300'
                   : 'border-neutral-200 dark:border-neutral-700 text-neutral-600 dark:text-neutral-300 hover:border-neutral-300'
                   }`}
@@ -403,12 +403,12 @@ function PaymentPaywall({ course, onSubmit, submitting, error, onClose }) {
             variant="primary"
             disabled={submitting || !transactionId.trim()}
             loading={submitting}
-            className="w-full py-2.5 font-bold"
+            className="w-full py-2.5 font-semibold"
           >
             {submitting ? 'Submitting Payment…' : 'Submit Payment Proof'}
           </Button>
 
-          <p className="text-[11px] text-neutral-400 text-center">
+          <p className="text-xs text-neutral-400 text-center">
             Your enrollment will be activated once an admin verifies your payment.
           </p>
         </form>
@@ -428,7 +428,7 @@ function InvoiceCard({ invoice }) {
   }
 
   const statusLabels = {
-    pending: '⏳ Pending Verification',
+    pending: 'Pending verification',
     verified: '✓ Payment Verified',
     rejected: '✗ Payment Rejected',
   }
@@ -437,10 +437,10 @@ function InvoiceCard({ invoice }) {
     <div ref={invoiceRef} className="bg-white rounded-xl border border-neutral-200 overflow-hidden">
       <div className="bg-primary p-4 flex items-center justify-between">
         <div>
-          <h3 className="text-white font-bold text-sm">Payment Invoice</h3>
+          <h3 className="text-white font-semibold text-sm">Payment Invoice</h3>
           <p className="text-white/60 text-xs mt-0.5">{invoice.invoice_number}</p>
         </div>
-        <span className={`text-xs font-bold px-3 py-1 rounded-full border ${statusColors[invoice.status]}`}>
+        <span className={`text-xs font-semibold px-3 py-1 rounded-full border ${statusColors[invoice.status]}`}>
           {statusLabels[invoice.status]}
         </span>
       </div>
@@ -449,7 +449,7 @@ function InvoiceCard({ invoice }) {
         <div className="grid grid-cols-2 gap-3 text-sm">
           <div>
             <p className="text-gray-400 text-xs">Amount</p>
-            <p className="font-bold text-gray-800">Rs. {invoice.amount}</p>
+            <p className="font-semibold text-gray-800">Rs. {invoice.amount}</p>
           </div>
           <div>
             <p className="text-gray-400 text-xs">Payment Method</p>
@@ -496,12 +496,12 @@ function LectureDetails({ lecture, courseId, studentId, enrolled }) {
               </span>
             )}
             {lecture.is_free_preview && (
-              <span className="text-[11px] font-bold px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60">
+              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/60">
                 Free Preview
               </span>
             )}
           </div>
-          <h2 className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white tracking-tight">
             {lecture.title}
           </h2>
         </div>
@@ -1048,16 +1048,16 @@ export function StudentCourseView({ course: propCourse, onBack }) {
             to={`/short-courses/manage/${course.id}`}
             className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 transition-colors ml-2 whitespace-nowrap"
           >
-            ⚙️ Manage
+            Manage
           </Link>
         )}
         {(enrolled || isAdmin) && (
-          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 whitespace-nowrap">
-            {isAdmin && !enrolled ? '🛡️ Admin Access' : '✓ Enrolled'}
+          <span className="ml-auto text-xs font-semibold px-2.5 py-0.5 rounded-full bg-green-100 text-green-700 whitespace-nowrap">
+            {isAdmin && !enrolled ? 'Admin access' : 'Enrolled'}
           </span>
         )}
         {pendingEnrollment && !enrolled && !isAdmin && (
-          <span className="ml-auto text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 whitespace-nowrap">⏳ Pending Approval</span>
+          <span className="ml-auto text-xs font-semibold px-2.5 py-0.5 rounded-full bg-yellow-100 text-yellow-700 whitespace-nowrap">Pending approval</span>
         )}
       </div>
 
@@ -1078,7 +1078,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
                 </p>
               </div>
               <button onClick={handleEnroll} disabled={enrolling || pendingEnrollment}
-                className="bg-secondary text-white px-6 py-3 rounded-xl font-bold hover:bg-secondary-600 transition-colors flex-shrink-0 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
+                className="bg-primary-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-primary-700 transition-colors flex-shrink-0 shadow-lg disabled:opacity-50 disabled:cursor-not-allowed">
                 {enrolling ? 'Enrolling…' : course.is_free ? 'Enroll for Free' : `Enroll — Rs. ${course.fee}`}
               </button>
             </div>
@@ -1089,7 +1089,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
             <div className="space-y-4">
               <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-6 flex items-start gap-4">
                 <div className="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center flex-shrink-0">
-                  <span className="text-yellow-600 text-lg">⏳</span>
+                  <Clock className="w-5 h-5 text-yellow-600" />
                 </div>
                 <div>
                   <h3 className="font-semibold text-yellow-800 text-lg mb-1">Enrollment Pending Approval</h3>
@@ -1107,7 +1107,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           {enrollError && (
             <div className="bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-xl p-4 text-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div className="flex items-center gap-2">
-                <span className="text-lg">🔒</span>
+                <Lock className="w-4 h-4 text-neutral-400" />
                 <span>{enrollError}</span>
               </div>
               {!userId && (
@@ -1149,7 +1149,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
               ) : (
                 <div className="aspect-video bg-neutral-900 rounded-2xl flex items-center justify-center relative overflow-hidden border border-neutral-800">
                   <div className="text-center px-6 space-y-2">
-                    <div className="text-4xl mb-2">🎬</div>
+                    <Video className="w-8 h-8 mx-auto mb-2 text-neutral-400" strokeWidth={1.5} />
                     <p className="text-white font-semibold text-base">{activeLecture.title}</p>
                     <p className="text-neutral-400 text-xs sm:text-sm max-w-md">
                       Video lecture not available yet.
@@ -1167,8 +1167,8 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           ) : activeLecture && !canAccessLecture(activeLecture) ? (
             <div className="aspect-video bg-neutral-900 rounded-2xl flex items-center justify-center relative overflow-hidden border border-neutral-800">
               <div className="text-center px-6 space-y-3">
-                <div className="text-5xl">🔒</div>
-                <h3 className="text-white font-bold text-lg">Enroll to Unlock this Course</h3>
+                <Lock className="w-10 h-10 mx-auto text-neutral-400" strokeWidth={1.5} />
+                <h3 className="text-white font-semibold text-lg">Enroll to Unlock this Course</h3>
                 <p className="text-neutral-400 text-xs sm:text-sm max-w-md">
                   This lecture is accessible to enrolled students.
                 </p>
@@ -1187,7 +1187,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           ) : (
             <div className="aspect-video bg-primary-900/90 dark:bg-[#0c1811] rounded-2xl flex items-center justify-center border border-primary-800/40">
               <div className="text-center text-white/70 space-y-2">
-                <div className="text-5xl">🎓</div>
+                <GraduationCap className="w-10 h-10 mx-auto text-primary-600" strokeWidth={1.5} />
                 <p className="text-sm font-medium">Select a lecture from the curriculum sidebar to start reading or watching</p>
               </div>
             </div>
@@ -1208,12 +1208,12 @@ export function StudentCourseView({ course: propCourse, onBack }) {
               </span>
             </div>
 
-            <h1 className="font-serif text-2xl text-primary font-bold mb-1">{course.title}</h1>
+            <h1 className="font-serif text-2xl text-primary font-semibold mb-1">{course.title}</h1>
             {course.subtitle && <p className="text-gray-500 text-sm mb-4">{course.subtitle}</p>}
 
             <div className="flex flex-wrap gap-6 text-sm text-gray-500 py-4 border-y border-gray-100 mb-4">
-              <span>📚 {sections.length} section{sections.length !== 1 ? 's' : ''}</span>
-              <span>🎬 {totalLectures} lecture{totalLectures !== 1 ? 's' : ''}</span>
+              <span>{sections.length} section{sections.length !== 1 ? 's' : ''}</span>
+              <span>{totalLectures} lecture{totalLectures !== 1 ? 's' : ''}</span>
               {totalMinutes > 0 && <span>⏱ {Math.floor(totalMinutes / 60)}h {totalMinutes % 60}m total</span>}
             </div>
 
@@ -1226,12 +1226,12 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           {course.learning_objectives?.length > 0 && (
             <div className="bg-white rounded-xl border border-neutral-200 p-6">
               <h3 className="font-semibold text-gray-800 mb-4 flex items-center gap-2">
-                <span className="text-secondary">✓</span> What You'll Learn
+                <span className="text-primary-600">✓</span> What You'll Learn
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {course.learning_objectives.map((obj, i) => (
                   <div key={i} className="flex items-start gap-2 text-sm text-gray-600">
-                    <span className="text-secondary mt-0.5 flex-shrink-0">✓</span><span>{obj}</span>
+                    <span className="text-primary-600 mt-0.5 flex-shrink-0">✓</span><span>{obj}</span>
                   </div>
                 ))}
               </div>
@@ -1267,11 +1267,11 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           {!checkingEnrollment && !enrolled && !pendingEnrollment && !isAdmin && (
             <div className="bg-white rounded-xl border border-neutral-200 shadow-sm p-4 sm:p-5 mb-4 lg:sticky lg:top-6 z-10 space-y-3">
               <div className="text-center mb-1">
-                <span className="font-serif text-2xl font-bold text-primary">
+                <span className="font-serif text-2xl font-semibold text-primary">
                   {course.is_free ? 'Free' : `Rs. ${course.fee}`}
                 </span>
               </div>
-              <Button variant="primary" className="w-full py-3 font-bold" onClick={handleEnroll} disabled={enrolling || pendingEnrollment}>
+              <Button variant="primary" className="w-full py-3 font-semibold" onClick={handleEnroll} disabled={enrolling || pendingEnrollment}>
                 {enrolling ? 'Enrolling…' : 'Enroll Now'}
               </Button>
               {enrollError && (
@@ -1289,7 +1289,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
                   )}
                 </div>
               )}
-              <p className="text-[10px] text-gray-400 text-center">Full access to all lectures and materials</p>
+              <p className="text-xs text-gray-400 text-center">Full access to all lectures and materials</p>
             </div>
           )}
 
@@ -1314,7 +1314,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
                       className="w-full flex items-center justify-between px-5 py-3 bg-gray-50 hover:bg-neutral-50 transition-colors text-left"
                     >
                       <div>
-                        <span className="text-xs font-bold text-primary-600 uppercase tracking-wide">Section {si + 1}</span>
+                        <span className="text-xs font-semibold text-primary-600">Section {si + 1}</span>
                         <p className="text-sm font-medium text-gray-700 mt-0.5">{section.title}</p>
                       </div>
                       <span className="text-gray-400 text-xs ml-2 flex-shrink-0">
@@ -1337,15 +1337,15 @@ export function StudentCourseView({ course: propCourse, onBack }) {
                                 key={lecture.id}
                                 onClick={() => handleLectureClick(lecture)}
                                 className={`w-full flex items-start gap-3 px-5 py-3 text-left transition-colors ${isActive
-                                  ? 'bg-neutral-100 border-l-4 border-secondary'
+                                  ? 'bg-neutral-100 border-l-4 border-primary-600'
                                   : 'hover:bg-gray-50 border-l-4 border-transparent'
                                   }`}
                               >
                                 <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 text-xs ${locked ? 'bg-gray-100 text-gray-400'
-                                  : isActive ? 'bg-secondary text-white'
+                                  : isActive ? 'bg-primary-600 text-white'
                                     : 'bg-gray-200 text-gray-500'
                                   }`}>
-                                  {locked ? '🔒' : isActive ? '▶' : li + 1}
+                                  {locked ? <Lock className="w-3 h-3" /> : isActive ? <Play className="w-3 h-3" /> : li + 1}
                                 </div>
                                 <div className="flex-1 min-w-0">
                                   <p className={`text-xs font-medium leading-snug ${locked ? 'text-gray-400' : isActive ? 'text-primary' : 'text-gray-700'
@@ -1354,16 +1354,16 @@ export function StudentCourseView({ course: propCourse, onBack }) {
                                   </p>
                                   <div className="flex items-center gap-2 mt-0.5">
                                     {lecture.duration_minutes && (
-                                      <span className="text-[10px] text-gray-400">{lecture.duration_minutes}m</span>
+                                      <span className="text-xs text-gray-400">{lecture.duration_minutes}m</span>
                                     )}
                                     {lecture.is_free_preview && (
-                                      <span className="text-[10px] text-secondary font-medium">Free Preview</span>
+                                      <span className="text-xs text-primary-600 font-medium">Free Preview</span>
                                     )}
                                     {locked && !lecture.is_free_preview && (
-                                      <span className="text-[10px] text-gray-400">Enroll to access</span>
+                                      <span className="text-xs text-gray-400">Enroll to access</span>
                                     )}
                                     {!locked && lecture.video_url && (
-                                      <span className="text-[10px] text-gray-400">▶ Video</span>
+                                      <span className="text-xs text-gray-400">▶ Video</span>
                                     )}
                                   </div>
                                 </div>
@@ -1459,14 +1459,14 @@ function CertificateBanner({ courseId, studentId }) {
   const verifyUrl = `${window.location.origin}/certificate/verify/${cert.verification_code}`
 
   return (
-    <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4">
+    <div className="bg-green-50 border border-green-200 rounded-2xl p-6 flex flex-col sm:flex-row items-center gap-4">
       <div className="w-14 h-14 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0">
-        <span className="text-2xl">🎓</span>
+        <GraduationCap className="w-6 h-6 text-primary-700" strokeWidth={1.5} />
       </div>
       <div className="flex-1 text-center sm:text-left">
-        <h3 className="text-lg font-bold text-green-800 mb-0.5">Course Completed! 🎉</h3>
+        <h3 className="text-lg font-semibold text-green-800 mb-0.5">Course completed</h3>
         <p className="text-sm text-green-700">
-          Certificate: <span className="font-mono font-bold">{cert.certificate_number}</span>
+          Certificate: <span className="font-mono font-semibold">{cert.certificate_number}</span>
         </p>
         <p className="text-xs text-green-600 mt-1">
           Issued: {new Date(cert.issued_at).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
@@ -1474,7 +1474,7 @@ function CertificateBanner({ courseId, studentId }) {
         {/* Primary action: view & download the certificate */}
         <Link
           to={`/certificate/${cert.id}`}
-          className="inline-flex items-center gap-2 mt-3 bg-green-600 hover:bg-green-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-colors"
+          className="inline-flex items-center gap-2 mt-3 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition-colors"
         >
           <Download className="w-4 h-4" />
           View &amp; Download Certificate

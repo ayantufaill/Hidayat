@@ -6,7 +6,7 @@ export default function DirectorMessagePage() {
   return (
     <ContentPage title="Director's Message">
       <PageHero
-        eyebrow="Leadership Vision & Commitment"
+        eyebrow="Leadership vision & commitment"
         title="Director's Message"
         description={`“${DIRECTOR.greeting}”`}
       />

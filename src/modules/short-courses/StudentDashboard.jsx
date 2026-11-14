@@ -108,15 +108,15 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
             if (onSelectCourse) onSelectCourse(continueData.course)
             navigate(`/short-courses/${continueData.courseId}`)
           }}
-          className="bg-gradient-to-r from-primary-500/10 via-emerald-500/5 to-transparent dark:from-primary-950/40 dark:via-[#11241a] dark:to-[#0f1a14] rounded-2xl border border-primary-300/60 dark:border-[#1a2e23] p-5 sm:p-6 cursor-pointer hover:shadow-lg transition-all group"
+          className="bg-primary-50 dark:bg-primary-950/40 rounded-2xl border border-primary-200 dark:border-[#1a2e23] p-5 sm:p-6 cursor-pointer hover:border-primary-300 transition-colors group"
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-4">
-              <div className="w-12 h-12 rounded-xl bg-primary-500 text-white flex items-center justify-center flex-shrink-0 shadow-md group-hover:scale-105 transition-transform">
+              <div className="w-12 h-12 rounded-xl bg-primary-500 text-white flex items-center justify-center flex-shrink-0 shadow-md transition-transform">
                 <Play className="w-5 h-5 ml-0.5" />
               </div>
               <div className="min-w-0">
-                <p className="text-[11px] font-bold text-primary-600 dark:text-emerald-400 uppercase tracking-wider mb-0.5 flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-primary-600 dark:text-emerald-400 mb-0.5 flex items-center gap-1.5">
                   <Sparkles className="w-3 h-3" />
                   Continue where you left off
                 </p>
@@ -125,13 +125,13 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
               </div>
             </div>
             <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center flex-shrink-0">
-              <div className="text-xl font-display font-bold text-primary-600 dark:text-emerald-400">{continueData.watchPercent}%</div>
-              <p className="text-[10px] text-neutral-400">completed</p>
+              <div className="text-xl font-display font-medium text-primary-600 dark:text-emerald-400">{continueData.watchPercent}%</div>
+              <p className="text-xs text-neutral-400">completed</p>
             </div>
           </div>
           {/* Mini progress bar */}
           <div className="mt-4 h-1.5 bg-neutral-200 dark:bg-neutral-800 rounded-full overflow-hidden">
-            <div className="h-full bg-primary-500 dark:bg-emerald-400 rounded-full transition-all" style={{ width: `${continueData.watchPercent}%` }} />
+            <div className="h-full bg-primary-500 dark:bg-emerald-400 rounded-full transition-ui" style={{ width: `${continueData.watchPercent}%` }} />
           </div>
         </div>
       )}
@@ -139,7 +139,7 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {/* Active Courses */}
       {dashData.active.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
             <PlayCircle className="w-5 h-5 text-primary-500 dark:text-emerald-400" />
             Continue Learning
           </h2>
@@ -167,7 +167,7 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {/* Completed Courses */}
       {dashData.completed.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
             <Award className="w-5 h-5 text-emerald-500" />
             Completed Courses
           </h2>
@@ -196,7 +196,7 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {/* Certificates Section */}
       {certificates.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
             <GraduationCap className="w-5 h-5 text-blue-500" />
             My Verified Certificates
           </h2>
@@ -209,7 +209,7 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-semibold text-neutral-800 dark:text-neutral-200 truncate">{cert.course_title}</p>
                   <p className="text-xs text-neutral-400">{cert.certificate_number}</p>
-                  <p className="text-[10px] text-neutral-400 mt-0.5">{new Date(cert.issued_at).toLocaleDateString()}</p>
+                  <p className="text-xs text-neutral-400 mt-0.5">{new Date(cert.issued_at).toLocaleDateString()}</p>
                 </div>
                 <Link
                   to={`/certificate/${cert.id}`}
@@ -227,7 +227,7 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {/* Recent Activity */}
       {activity.length > 0 && (
         <section className="space-y-4">
-          <h2 className="text-lg font-display font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
             <Clock className="w-5 h-5 text-neutral-400" />
             Recent Activity
           </h2>
@@ -290,7 +290,7 @@ function StatCard({ icon: Icon, label, value, color }) {
           <Icon className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xl sm:text-2xl font-display font-bold text-neutral-900 dark:text-white">{value}</p>
+          <p className="text-xl sm:text-2xl font-display font-medium text-neutral-900 dark:text-white">{value}</p>
           <p className="text-xs text-neutral-500 dark:text-neutral-400">{label}</p>
         </div>
       </div>
@@ -305,20 +305,20 @@ function CourseCard({ enrollment, onClick, isCompleted = false }) {
   return (
     <div
       onClick={onClick}
-      className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] overflow-hidden cursor-pointer hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-all duration-300 flex flex-col hover:-translate-y-0.5"
+      className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] overflow-hidden cursor-pointer hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-ui duration-300 flex flex-col"
     >
       {/* Thumbnail */}
       <div className="h-36 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] overflow-hidden relative border-b border-neutral-100 dark:border-[#1a2e23] flex items-center justify-center">
         {course.thumbnail_url ? (
-          <img src={course.thumbnail_url} alt={course.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          <img src={course.thumbnail_url} alt={course.title} className="w-full h-full object-cover transition-transform duration-300" />
         ) : (
-          <div className="w-14 h-14 rounded-2xl bg-white/80 dark:bg-white/5 backdrop-blur-sm border border-neutral-200/50 dark:border-white/10 flex items-center justify-center text-2xl shadow-sm">
-            🎓
+          <div className="w-14 h-14 rounded-2xl bg-white dark:bg-white/5 border border-neutral-200 dark:border-white/10 flex items-center justify-center">
+            <GraduationCap className="w-6 h-6 text-neutral-400" strokeWidth={1.5} />
           </div>
         )}
         {isCompleted && (
-          <div className="absolute top-2.5 right-2.5 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">
-            ✓ Complete
+          <div className="absolute top-2.5 right-2.5 bg-emerald-500 text-white text-xs font-semibold px-2.5 py-0.5 rounded-full">
+            Complete
           </div>
         )}
       </div>

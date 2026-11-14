@@ -186,7 +186,7 @@ export function FatwaResponseEditor({ question, onBack, onComplete }) {
       {/* Question display card */}
       <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6">
         <div className="flex items-start justify-between gap-4 mb-4">
-          <h2 className="text-lg font-bold text-neutral-800">Question: {question.reference_number}</h2>
+          <h2 className="text-lg font-semibold text-neutral-800">Question: {question.reference_number}</h2>
           <Badge variant={statusVariant(question.status)} dot>
             {question.status?.replace('_', ' ')}
           </Badge>

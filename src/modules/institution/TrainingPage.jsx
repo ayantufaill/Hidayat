@@ -9,7 +9,7 @@ export default function TrainingPage() {
   return (
     <ContentPage title="Training & Workshops">
       <PageHero
-        eyebrow="Programs & Training Methodology"
+        eyebrow="Programs & training methodology"
         title="Training & Workshops"
         description={TRAINING_INTRO}
       />
@@ -29,7 +29,7 @@ export default function TrainingPage() {
       </Section>
 
       <Section
-        eyebrow="How We Teach"
+        eyebrow="How we teach"
         title="Our Training Methodology"
         description="Practical, development-focused delivery that turns knowledge into real-world application."
         tone="muted"
@@ -37,7 +37,7 @@ export default function TrainingPage() {
         <CheckList items={TRAINING_METHODOLOGY} columns={2} />
       </Section>
 
-      <Section eyebrow="Track Record" title="Past Training Events" tone="white">
+      <Section eyebrow="Track record" title="Past Training Events" tone="white">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
           {PAST_EVENTS.map((event) => (
             <article key={event.name} className="rounded-xl border border-neutral-200 bg-white p-6">
@@ -46,7 +46,7 @@ export default function TrainingPage() {
               </div>
               <h3 className="font-display font-semibold text-base text-neutral-900 mb-2">{event.name}</h3>
               <p className="text-sm text-neutral-500 leading-relaxed">{event.description}</p>
-              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-primary-500">
+              <p className="mt-4 text-xs font-semibold text-primary-500">
                 {event.focus}
               </p>
             </article>

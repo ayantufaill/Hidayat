@@ -15,7 +15,7 @@ export function WhatsAppButton({ message = '', label = 'Message us on WhatsApp',
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe57] text-white font-bold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-all ${className}`}
+      className={`inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe57] text-white font-semibold px-6 py-3 rounded-full shadow-lg hover:shadow-xl transition-ui ${className}`}
       aria-label={label}
       {...props}
     >

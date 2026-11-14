@@ -180,7 +180,7 @@ export function PublicationRepository() {
           {publications.map(pub => (
             <div key={pub.id} className="bg-white rounded-xl border border-neutral-200 shadow-sm hover:shadow-md transition-shadow flex flex-col overflow-hidden">
               {/* Top accent bar */}
-              <div className="h-1 bg-secondary" />
+              <div className="h-1 bg-primary-600" />
 
               {/* Icon header */}
               <div className="h-32 bg-neutral-50 flex items-center justify-center">

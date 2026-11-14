@@ -49,7 +49,7 @@ export const Checkbox = forwardRef(
           />
           <div
             className={cn(
-              'w-4 h-4 rounded border transition-all duration-150 flex items-center justify-center cursor-pointer',
+              'w-4 h-4 rounded border transition-[color,background-color,border-color,box-shadow] duration-150 flex items-center justify-center cursor-pointer',
               'border-neutral-300 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14]',
               'peer-checked:bg-primary-500 peer-checked:border-primary-500 text-white',
               'peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 peer-focus-visible:ring-offset-2',

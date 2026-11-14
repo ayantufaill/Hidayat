@@ -83,7 +83,7 @@ export function LectureResources({ lectureId, isTeacher = false }) {
 
   return (
     <div className="mt-4">
-      <h4 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Resources</h4>
+      <h4 className="text-xs font-semibold text-gray-500 mb-2">Resources</h4>
 
       {/* Resource List */}
       {resources.length > 0 && (

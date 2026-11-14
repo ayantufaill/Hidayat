@@ -178,7 +178,7 @@ export default function Dashboard() {
       <div className="mb-8 pb-6 border-b border-neutral-200/80 dark:border-[#1a2e23] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <p className="text-neutral-500 dark:text-neutral-400 text-xs sm:text-sm font-medium mb-1">{getFormattedDate()}</p>
-          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl text-neutral-900 dark:text-neutral-100 font-bold tracking-tight mb-1.5">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-4xl text-neutral-900 dark:text-neutral-100 font-medium tracking-tight mb-1.5">
             {getGreeting()}, {firstName}
           </h1>
           <p className="text-neutral-500 dark:text-neutral-400 text-sm sm:text-base">
@@ -188,7 +188,7 @@ export default function Dashboard() {
 
         <button
           onClick={() => navigate('/')}
-          className="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 hover:bg-primary-100/80 dark:hover:bg-primary-900/60 border border-primary-200/80 dark:border-primary-800/60 rounded-xl transition-all shadow-2xs"
+          className="self-start sm:self-center inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-primary-700 dark:text-primary-300 bg-primary-50 dark:bg-primary-950/60 hover:bg-primary-100/80 dark:hover:bg-primary-900/60 border border-primary-200/80 dark:border-primary-800/60 rounded-xl transition-ui shadow-2xs"
         >
           <span>View Public Website</span>
           <ChevronRight className="w-3.5 h-3.5" />
@@ -236,7 +236,7 @@ export default function Dashboard() {
                       {card.desc}
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-neutral-300 dark:text-neutral-600 group-hover:text-primary-500 dark:group-hover:text-primary-400 group-hover:translate-x-0.5 transition-all duration-200 flex-shrink-0 mt-0.5" />
+                  <ChevronRight className="w-4 h-4 text-neutral-300 dark:text-neutral-600 group-hover:text-primary-500 dark:group-hover:text-primary-400 group-hover:translate-x-0.5 transition-ui duration-200 flex-shrink-0 mt-0.5" />
                 </div>
               </motion.button>
             )

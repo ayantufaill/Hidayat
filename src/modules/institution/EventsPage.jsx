@@ -5,7 +5,7 @@ export default function EventsPage() {
   return (
     <ContentPage title="Events & Activities">
       <PageHero
-        eyebrow="Our Activities"
+        eyebrow="Our activities"
         title="Events, Achievements & Activities"
         description={EVENTS_INTRO}
       />
@@ -17,9 +17,9 @@ export default function EventsPage() {
             <caption className="sr-only">Hidayat events with descriptions and focus areas</caption>
             <thead className="bg-neutral-50">
               <tr>
-                <th scope="col" className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Event</th>
-                <th scope="col" className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Description</th>
-                <th scope="col" className="px-6 py-4 text-xs font-bold uppercase tracking-wider text-neutral-500">Focus Area</th>
+                <th scope="col" className="px-6 py-4 text-xs font-semibold text-neutral-500">Event</th>
+                <th scope="col" className="px-6 py-4 text-xs font-semibold text-neutral-500">Description</th>
+                <th scope="col" className="px-6 py-4 text-xs font-semibold text-neutral-500">Focus Area</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-neutral-200 bg-white">
@@ -42,7 +42,7 @@ export default function EventsPage() {
             <article key={event.name} className="rounded-xl border border-neutral-200 bg-white p-5">
               <h3 className="font-display font-semibold text-base text-neutral-900">{event.name}</h3>
               <p className="text-sm text-neutral-600 mt-2 leading-relaxed">{event.description}</p>
-              <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-primary-500">{event.focus}</p>
+              <p className="mt-3 text-xs font-semibold text-primary-500">{event.focus}</p>
             </article>
           ))}
         </div>
@@ -61,7 +61,7 @@ export default function EventsPage() {
                 src={photo.src}
                 alt={photo.caption}
                 loading="lazy"
-                className="h-32 sm:h-44 w-full object-cover group-hover:scale-105 transition-transform duration-500"
+                className="h-32 sm:h-44 w-full object-cover transition-transform duration-500"
               />
               <figcaption className="px-3 py-2.5 text-xs sm:text-sm text-neutral-600">{photo.caption}</figcaption>
             </figure>

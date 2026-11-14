@@ -56,20 +56,20 @@ export function KpiCard({
         {action ? (
           <div>{action}</div>
         ) : Icon ? (
-          <div className="w-10 h-10 rounded-xl bg-primary-50 dark:bg-primary-950/60 text-primary-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 border border-primary-100/60 dark:border-emerald-900/30">
-            <Icon className="w-5 h-5" />
+          <div className="w-8 h-8 rounded-lg text-neutral-400 dark:text-neutral-500 flex items-center justify-center flex-shrink-0">
+            <Icon className="w-4 h-4" />
           </div>
         ) : null}
       </div>
 
       <div className="flex items-baseline gap-2 mb-1">
-        <span className="font-display text-2xl sm:text-3xl font-bold text-neutral-900 dark:text-white tracking-tight">
+        <span className="font-display text-2xl sm:text-3xl font-medium text-neutral-900 dark:text-white tabular-nums">
           {value}
         </span>
         {trend && (
           <span
             className={cn(
-              'inline-flex items-center gap-0.5 text-xs font-semibold px-1.5 py-0.5 rounded-md',
+              'inline-flex items-center gap-0.5 text-xs font-medium px-1.5 py-0.5 rounded-md tabular-nums',
               trend.isPositive === true
                 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-400'
                 : trend.isPositive === false

@@ -88,7 +88,7 @@ export default function SearchPage() {
       <div className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
         {/* Page Header */}
         <header className="mb-8 text-center">
-          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-gray-900 mb-2">
             Search Fatwas
           </h1>
           <p className="text-gray-600 text-sm sm:text-base">
