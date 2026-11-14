@@ -111,7 +111,7 @@ export function RevenueView() {
 
         <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl shadow-xs p-5 transition-colors">
           <div className="flex items-center gap-3.5 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/30 flex items-center justify-center text-blue-600 dark:text-blue-400">
+            <div className="w-10 h-10 rounded-xl bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-500 dark:text-neutral-400">
               <Users className="w-5 h-5" />
             </div>
             <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Total Enrollments</h3>
@@ -121,7 +121,7 @@ export function RevenueView() {
 
         <div className="bg-white dark:bg-[#0f1a14] border border-neutral-200/80 dark:border-[#1a2e23] rounded-2xl shadow-xs p-5 transition-colors">
           <div className="flex items-center gap-3.5 mb-2">
-            <div className="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-100 dark:border-purple-900/30 flex items-center justify-center text-purple-600 dark:text-purple-400">
+            <div className="w-10 h-10 rounded-xl bg-neutral-50 dark:bg-white/5 border border-neutral-200 dark:border-white/10 flex items-center justify-center text-neutral-500 dark:text-neutral-400">
               <BookOpen className="w-5 h-5" />
             </div>
             <h3 className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">Active Courses</h3>

@@ -197,13 +197,13 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
       {certificates.length > 0 && (
         <section className="space-y-4">
           <h2 className="text-lg font-display font-medium text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
-            <GraduationCap className="w-5 h-5 text-blue-500" />
+            <GraduationCap className="w-5 h-5 text-neutral-400" />
             My Verified Certificates
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {certificates.map(cert => (
               <div key={cert.id} className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] p-4 flex items-center gap-4 shadow-xs">
-                <div className="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-950/50 flex items-center justify-center flex-shrink-0 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/30">
+                <div className="w-12 h-12 rounded-xl bg-neutral-50 dark:bg-white/5 flex items-center justify-center flex-shrink-0 text-neutral-500 dark:text-neutral-400 border border-neutral-200 dark:border-white/10">
                   <Award className="w-6 h-6" />
                 </div>
                 <div className="min-w-0 flex-1">
@@ -279,8 +279,8 @@ function StatCard({ icon: Icon, label, value, color }) {
   const colors = {
     primary: 'bg-primary-50 dark:bg-primary-950/50 text-primary-600 dark:text-emerald-400 border-primary-100 dark:border-emerald-900/30',
     green: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border-emerald-100 dark:border-emerald-900/30',
-    blue: 'bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border-blue-100 dark:border-blue-900/30',
-    purple: 'bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 border-purple-100 dark:border-purple-900/30',
+    blue: 'bg-neutral-50 dark:bg-white/5 text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-white/10',
+    purple: 'bg-neutral-50 dark:bg-white/5 text-neutral-500 dark:text-neutral-400 border-neutral-200 dark:border-white/10',
   }
 
   return (
@@ -305,7 +305,7 @@ function CourseCard({ enrollment, onClick, isCompleted = false }) {
   return (
     <div
       onClick={onClick}
-      className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] overflow-hidden cursor-pointer hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 transition-ui duration-300 flex flex-col"
+      className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] overflow-hidden cursor-pointer hover:border-neutral-300 dark:hover:border-[#2a4436] transition-ui duration-300 flex flex-col"
     >
       {/* Thumbnail */}
       <div className="h-36 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] overflow-hidden relative border-b border-neutral-100 dark:border-[#1a2e23] flex items-center justify-center">

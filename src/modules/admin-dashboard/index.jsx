@@ -106,18 +106,18 @@ export default function AdminDashboard() {
       {/* ═══ KPI Cards ═══ */}
       {kpis && (
         <section className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-8">
-          <KpiCard icon={Users} label="Total Students" value={kpis.total_students} sub={`${kpis.active_students} active`} color="blue" />
-          <KpiCard icon={GraduationCap} label="Active Enrollments" value={kpis.active_enrollments} sub={`+${kpis.enrollments_this_month} this month`} color="green" />
+          <KpiCard icon={Users} label="Total students" value={kpis.total_students} sub={`${kpis.active_students} active`} color="blue" />
+          <KpiCard icon={GraduationCap} label="Active enrollments" value={kpis.active_enrollments} sub={`+${kpis.enrollments_this_month} this month`} color="green" />
           <KpiCard icon={DollarSign} label="Revenue (MTD)" value={`Rs. ${Number(kpis.revenue_this_month).toLocaleString()}`} sub={`${kpis.enrollments_this_month} enrollments`} color="emerald" />
           <KpiCard icon={Award} label="Certificates" value={kpis.certificates_issued} sub={`${kpis.completed_enrollments} completions`} color="purple" />
-          <KpiCard icon={Scale} label="Pending Questions" value={kpis.pending_questions} sub={`${kpis.published_fatwas.toLocaleString()} published`} color="amber" alert={kpis.pending_questions > 10} />
+          <KpiCard icon={Scale} label="Pending questions" value={kpis.pending_questions} sub={`${kpis.published_fatwas.toLocaleString()} published`} color="amber" alert={kpis.pending_questions > 10} />
         </section>
       )}
 
       {/* ═══ Row 2: Enrollment Trend + Revenue ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <MiniChart
-          title="Enrollment Activity"
+          title="Enrollment activity"
           subtitle="Last 30 days"
           icon={TrendingUp}
           data={enrollmentTrend}
@@ -149,10 +149,10 @@ export default function AdminDashboard() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <PipelineStat label="Pending" value={fatwaPipeline.pending} color="yellow" />
                 <PipelineStat label="Assigned" value={fatwaPipeline.assigned} color="blue" />
-                <PipelineStat label="Under Review" value={fatwaPipeline.under_review} color="purple" />
+                <PipelineStat label="Under review" value={fatwaPipeline.under_review} color="purple" />
                 <PipelineStat label="Approved" value={fatwaPipeline.approved} color="green" />
                 <PipelineStat label="Published (Month)" value={fatwaPipeline.published_this_month} color="emerald" />
-                <PipelineStat label="Total Published" value={fatwaPipeline.published_fatwas_total?.toLocaleString()} color="gray" />
+                <PipelineStat label="Total published" value={fatwaPipeline.published_fatwas_total?.toLocaleString()} color="gray" />
               </div>
               {(fatwaPipeline.moderation_flagged > 0 || fatwaPipeline.moderation_spam > 0) && (
                 <div className="mt-3 pt-3 border-t border-gray-100 flex items-center gap-3">
@@ -286,7 +286,7 @@ export default function AdminDashboard() {
       {/* ═══ Row 5: User Growth + Recent Activity ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
         <MiniChart
-          title="User Signups"
+          title="User signups"
           subtitle="Last 30 days"
           icon={Users}
           data={userGrowth}
@@ -329,13 +329,13 @@ export default function AdminDashboard() {
             Quick Actions
           </h3>
           <div className="flex flex-wrap gap-2">
-            <QuickActionButton href="/student-admin" icon={Users} label="Manage Students" />
-            <QuickActionButton href="/short-courses" icon={BookOpen} label="Manage Courses" />
-            <QuickActionButton href="/fatwas/moderation" icon={Shield} label="Moderation Queue" />
-            <QuickActionButton href="/fatwas/analytics" icon={BarChart3} label="Search Analytics" />
-            <QuickActionButton href="/fatwas/import" icon={FileText} label="Bulk Import" />
-            <QuickActionButton href="/scholar-admin" icon={GraduationCap} label="Manage Scholars" />
-            <QuickActionButton href="/admin-dashboard/audit-log" icon={Shield} label="Audit Log" />
+            <QuickActionButton href="/student-admin" icon={Users} label="Manage students" />
+            <QuickActionButton href="/short-courses" icon={BookOpen} label="Manage courses" />
+            <QuickActionButton href="/fatwas/moderation" icon={Shield} label="Moderation queue" />
+            <QuickActionButton href="/fatwas/analytics" icon={BarChart3} label="Search analytics" />
+            <QuickActionButton href="/fatwas/import" icon={FileText} label="Bulk import" />
+            <QuickActionButton href="/scholar-admin" icon={GraduationCap} label="Manage scholars" />
+            <QuickActionButton href="/admin-dashboard/audit-log" icon={Shield} label="Audit log" />
           </div>
         </CardContent>
       </Card>
@@ -346,46 +346,39 @@ export default function AdminDashboard() {
 // ─── Sub-Components ──────────────────────────────────────────
 
 function KpiCard({ icon: Icon, label, value, sub, color, alert = false }) {
-  const colors = {
-    blue: 'bg-blue-50 text-blue-600',
-    green: 'bg-green-50 text-green-600',
-    emerald: 'bg-emerald-50 text-emerald-600',
-    purple: 'bg-purple-50 text-purple-600',
-    amber: 'bg-amber-50 text-amber-600',
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className={`bg-white rounded-xl border p-4 ${alert ? 'border-amber-200 ring-1 ring-amber-100' : 'border-gray-100'}`}
+      className={`bg-white rounded-xl border p-5 ${alert ? 'border-amber-300' : 'border-neutral-200'}`}
     >
-      <div className="flex items-center gap-2 mb-2">
-        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${colors[color]}`}>
-          <Icon className="w-4 h-4" />
-        </div>
+      <div className="flex items-center justify-between gap-2 mb-2">
+        <p className="text-sm text-neutral-500">{label}</p>
+        <Icon className={`w-4 h-4 ${alert ? 'text-amber-600' : 'text-neutral-400'}`} />
       </div>
-      <p className="text-xl font-semibold text-gray-900">{value}</p>
-      <p className="text-xs text-gray-500 mt-0.5">{label}</p>
-      {sub && <p className="text-xs text-gray-400 mt-0.5">{sub}</p>}
+      <p className="font-display text-2xl font-medium text-neutral-900 tabular-nums">{value}</p>
+      {sub && <p className="text-xs text-neutral-500 mt-1">{sub}</p>}
     </motion.div>
   )
 }
 
 function PipelineStat({ label, value, color }) {
-  const colors = {
-    yellow: 'bg-yellow-50 text-yellow-700 border-yellow-100',
-    blue: 'bg-blue-50 text-blue-700 border-blue-100',
-    purple: 'bg-purple-50 text-purple-700 border-purple-100',
-    green: 'bg-green-50 text-green-700 border-green-100',
-    emerald: 'bg-emerald-50 text-emerald-700 border-emerald-100',
-    gray: 'bg-gray-50 text-gray-700 border-gray-100',
+  const dots = {
+    yellow: 'bg-amber-500',
+    blue: 'bg-sky-600',
+    purple: 'bg-neutral-500',
+    green: 'bg-primary-500',
+    emerald: 'bg-primary-700',
+    gray: 'bg-neutral-300',
   }
 
   return (
-    <div className={`rounded-lg border px-3 py-2 ${colors[color]}`}>
-      <p className="text-lg font-semibold">{value}</p>
-      <p className="text-xs opacity-70">{label}</p>
+    <div className="rounded-lg border border-neutral-200 bg-white px-3 py-2">
+      <p className="text-lg font-medium text-neutral-900 tabular-nums">{value}</p>
+      <p className="text-xs text-neutral-500 flex items-center gap-1.5">
+        <span className={`w-1.5 h-1.5 rounded-full ${dots[color] || dots.gray}`} />
+        {label}
+      </p>
     </div>
   )
 }
@@ -464,11 +457,11 @@ function MiniChart({ title, subtitle, icon: Icon, data, dataKey, secondaryKey, x
 
 function ActivityIcon({ type }) {
   const map = {
-    edge_function: { icon: Zap, cls: 'bg-blue-50 text-blue-500' },
-    student_status: { icon: Users, cls: 'bg-green-50 text-green-500' },
-    fatwa_status: { icon: Scale, cls: 'bg-purple-50 text-purple-500' },
+    edge_function: { icon: Zap, cls: 'bg-neutral-100 text-neutral-500' },
+    student_status: { icon: Users, cls: 'bg-neutral-100 text-neutral-500' },
+    fatwa_status: { icon: Scale, cls: 'bg-neutral-100 text-neutral-500' },
   }
-  const { icon: Icon, cls } = map[type] || { icon: Activity, cls: 'bg-gray-50 text-gray-500' }
+  const { icon: Icon, cls } = map[type] || { icon: Activity, cls: 'bg-neutral-100 text-neutral-500' }
 
   return (
     <div className={`w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 ${cls}`}>

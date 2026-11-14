@@ -143,7 +143,7 @@ export function AdminCourseReview() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {courses.map(course => (
-            <div key={course.id} className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden flex flex-col hover:shadow-xl hover:border-amber-500/50 dark:hover:border-amber-500/50 transition-ui duration-300">
+            <div key={course.id} className="bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs overflow-hidden flex flex-col hover:border-neutral-300 dark:hover:border-[#2a4436] transition-ui duration-300">
               {/* Thumbnail */}
               <div className="h-40 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] flex items-center justify-center overflow-hidden border-b border-neutral-100 dark:border-[#1a2e23]">
                 {course.thumbnail_url

@@ -205,7 +205,7 @@ export function StudentCourseList({ onSelectCourse }) {
                   if (onSelectCourse) onSelectCourse(course)
                   navigate(`/short-courses/${course.id}`)
                 }}
-                className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs hover:shadow-xl hover:border-emerald-500/50 dark:hover:border-emerald-500/50 overflow-hidden flex flex-col transition-ui duration-300 cursor-pointer"
+                className="group bg-white dark:bg-[#0f1a14] rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] shadow-xs hover:border-neutral-300 dark:hover:border-[#2a4436] overflow-hidden flex flex-col transition-ui duration-300 cursor-pointer"
               >
                 {/* Thumbnail */}
                 <div className="relative h-44 bg-gradient-to-br from-neutral-100 to-neutral-200 dark:from-[#112018] dark:to-[#09140e] overflow-hidden border-b border-neutral-100 dark:border-[#1a2e23] flex items-center justify-center">

@@ -52,12 +52,12 @@ const ENTITY_ICONS = {
 }
 
 const ENTITY_COLORS = {
-  edge_function: 'bg-blue-50 text-blue-600 border-blue-100',
-  student: 'bg-green-50 text-green-600 border-green-100',
-  fatwa_question: 'bg-purple-50 text-purple-600 border-purple-100',
-  hifz: 'bg-amber-50 text-amber-600 border-amber-100',
-  moderation: 'bg-red-50 text-red-600 border-red-100',
-  fatwa_revision: 'bg-indigo-50 text-indigo-600 border-indigo-100',
+  edge_function: 'bg-neutral-50 text-neutral-600 border-neutral-200',
+  student: 'bg-neutral-50 text-neutral-600 border-neutral-200',
+  fatwa_question: 'bg-neutral-50 text-neutral-600 border-neutral-200',
+  hifz: 'bg-neutral-50 text-neutral-600 border-neutral-200',
+  moderation: 'bg-red-50 text-red-700 border-red-100',
+  fatwa_revision: 'bg-neutral-50 text-neutral-600 border-neutral-200',
 }
 
 /**
@@ -141,7 +141,7 @@ export default function AuditLogViewer() {
   return (
     <PageWrapper>
       <PageHeader
-        title="Audit Log"
+        title="Audit log"
         description="Unified timeline of all system actions across the platform."
         icon={<Shield className="text-primary" />}
       />
@@ -356,12 +356,12 @@ function AuditLogEntry({ log, isExpanded, onToggle, index }) {
             >
               <div className="px-4 pb-4 pt-1 border-t border-gray-50">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <DetailField label="Entity Type" value={log.entity_type} />
+                  <DetailField label="Entity type" value={log.entity_type} />
                   <DetailField label="Entity ID" value={log.entity_id} mono />
                   <DetailField label="Action" value={log.action} />
                   <DetailField label="Actor" value={log.actor_name} />
-                  {log.old_value && <DetailField label="Old Value" value={log.old_value} />}
-                  {log.new_value && <DetailField label="New Value" value={log.new_value} />}
+                  {log.old_value && <DetailField label="Old value" value={log.old_value} />}
+                  {log.new_value && <DetailField label="New value" value={log.new_value} />}
                   <DetailField label="Timestamp" value={new Date(log.occurred_at).toLocaleString()} />
                   {log.actor_id && <DetailField label="Actor ID" value={log.actor_id} mono />}
                 </div>
