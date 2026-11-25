@@ -42,7 +42,7 @@ function DarulIftaHero({ showSubmitBtn = false, onSubmitClick }) {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search 70,000+ fatwas"
+                placeholder="Search 50,000+ fatwas"
                 className="w-full h-14 pl-12 pr-28 rounded-xl border-0 bg-white text-gray-900 placeholder-gray-400 text-base focus:outline-none focus:ring-2 focus:ring-white/60"
                 aria-label="Search fatwas"
               />

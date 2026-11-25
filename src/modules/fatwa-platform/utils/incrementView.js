@@ -29,12 +29,16 @@ function markAsViewed(fatwaId) {
  * Increment a published fatwa's view count once per browser session.
  * Failed requests remain retryable and concurrent calls are coalesced.
  *
- * @param {string|number} fatwaId - Numeric public.fatwas ID
+ * @param {string|number} fatwaId - public.fatwas id (uuid in production; numeric accepted)
  * @returns {Promise<boolean>}
  */
 export async function incrementFatwaView(fatwaId) {
   const id = String(fatwaId || '').trim()
-  if (!/^[1-9]\d*$/.test(id) || getViewedFatwas().has(id) || inFlight.has(id)) {
+  // Production ids are uuids; the old numeric-only check rejected every one,
+  // so no view was ever counted.
+  const isNumericId = /^[1-9]\d*$/.test(id)
+  const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)
+  if ((!isNumericId && !isUuid) || getViewedFatwas().has(id) || inFlight.has(id)) {
     return false
   }
 

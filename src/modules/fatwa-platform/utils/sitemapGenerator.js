@@ -1,3 +1,5 @@
+import { categorySlug } from './slugGenerator'
+
 /**
  * Sitemap and robots.txt generators for the Fatwa Knowledge Platform.
  *
@@ -9,21 +11,9 @@
  * - One <url> entry per unique category page URL (cat1, cat1/cat2, cat1/cat2/cat3)
  */
 
-/**
- * Simple slugify helper for category names.
- * Produces URL-friendly lowercase strings with hyphens.
- * @param {string} text
- * @returns {string}
- */
-function slugify(text) {
-  if (!text || typeof text !== 'string') return ''
-  return text
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
+// Same slug the category pages use, so sitemap URLs match real routes.
+// Percent-encoded, as sitemap <loc> values must be.
+const slugify = (text) => encodeURIComponent(categorySlug(text))
 
 /**
  * Compute unique category page URLs from a list of fatwas.

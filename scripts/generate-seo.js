@@ -38,14 +38,20 @@ const STATIC_PAGES = [
   '/fatwas',
 ]
 
+// Must match categorySlug() in src/modules/fatwa-platform/utils/slugGenerator.js.
+// The old ASCII-only version turned every Urdu category into an empty slug,
+// so no category pages reached the sitemap. Percent-encoded for <loc>.
 function slugify(text) {
   if (!text || typeof text !== 'string') return ''
-  return text
+  const slug = text
+    .normalize('NFC')
     .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, '')
-    .replace(/\s+/g, '-')
+    .replace(/[/?#%\\.]+/g, ' ')
+    .trim()
+    .replace(/[\s_]+/g, '-')
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '')
+  return encodeURIComponent(slug)
 }
 
 function computeCategoryUrls(fatwas, baseUrl) {
@@ -139,7 +145,7 @@ async function generateSEO() {
 
   // 3. Add dynamic fatwa pages
   for (const fatwa of fatwas) {
-    const loc = escapeXml(`${BASE_URL}/fatwas/${fatwa.slug}`)
+    const loc = escapeXml(`${BASE_URL}/fatwas/${encodeURIComponent(fatwa.slug)}`)
     const lastmod = fatwa.published_at
       ? new Date(fatwa.published_at).toISOString().split('T')[0]
       : todayStr

@@ -72,3 +72,6 @@ yt-dlp.exe
 # SQL Dumps & Generated Seed Scripts
 scripts/*.sql
 /supabase_personal_branding_course.sql
+
+# Local Claude Code tooling
+.claude/

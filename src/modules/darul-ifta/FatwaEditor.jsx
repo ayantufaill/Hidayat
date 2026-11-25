@@ -52,6 +52,9 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
       const { data: { user } } = await supabase.auth.getUser()
 
       if (isEdit) {
+        if (status === 'published' && fatwa.status !== 'published') {
+          throw new Error('Use "Publish fatwa" to publish. It also adds the fatwa to the public library.')
+        }
         const { error: err } = await supabase
           .from('fatwa_questions')
           .update({ question_text: questionText, context: context || null, status })
@@ -60,12 +63,13 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
 
         // Log status change if changed
         if (status !== fatwa.status) {
-          await supabase.from('fatwa_audit_log').insert({
+          const { error: logErr } = await supabase.from('fatwa_audit_log').insert({
             question_id: fatwa.id,
             old_status: fatwa.status,
             new_status: status,
             actor_id: user.id,
           })
+          if (logErr) console.error('[FatwaEditor] Audit log insert failed:', logErr.message)
         }
         setMsg('Fatwa updated.')
       } else {
@@ -103,7 +107,8 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
 
       // Move to under_review if still pending/assigned
       if (['pending', 'assigned'].includes(status)) {
-        await supabase.from('fatwa_questions').update({ status: 'under_review' }).eq('id', fatwa.id)
+        const { error: statusErr } = await supabase.from('fatwa_questions').update({ status: 'under_review' }).eq('id', fatwa.id)
+        if (statusErr) throw statusErr
         await supabase.from('fatwa_audit_log').insert({
           question_id: fatwa.id,
           old_status: status,
@@ -222,7 +227,10 @@ export function FatwaEditor({ fatwa, onComplete, onCancel }) {
                   <SelectValue placeholder="Select status" />
                 </SelectTrigger>
                 <SelectContent>
-                  {STATUSES.map(s => (
+                  {/* "published" is only reachable through the Publish button, which also
+                      creates the public fatwa. Setting it here would hide the question
+                      from the queue without anything appearing in the library. */}
+                  {STATUSES.filter(s => s !== 'published' || fatwa?.status === 'published').map(s => (
                     <SelectItem key={s} value={s}>{s.replace('_', ' ')}</SelectItem>
                   ))}
                 </SelectContent>

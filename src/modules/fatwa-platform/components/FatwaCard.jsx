@@ -1,13 +1,14 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useBasePath } from '../hooks/useBasePath'
 import { detectDirection } from '../utils/rtlDetection'
+import { fatwaPathSegment } from '../utils/slugGenerator'
 
 /**
  * FatwaCard — displays a fatwa preview card with title,
  * category, and issuing institution. Links to the fatwa detail page.
  */
 export function FatwaCard({ fatwa }) {
-  const { title, slug, category_1, dar_ul_ifta, fatwa_ref, reference_number } = fatwa
+  const { title, category_1, dar_ul_ifta, fatwa_ref, reference_number } = fatwa
   const basePath = useBasePath()
   const location = useLocation()
   const isRtl = detectDirection(title) === 'rtl'
@@ -16,7 +17,7 @@ export function FatwaCard({ fatwa }) {
 
   return (
     <Link
-      to={`${basePath}/${slug}`}
+      to={`${basePath}/${fatwaPathSegment(fatwa)}`}
       state={isFromSearch ? { fromSearch: true } : undefined}
       className="block rounded-2xl border border-neutral-200/80 dark:border-[#1a2e23] p-5 bg-white dark:bg-[#0f1a14] hover:border-neutral-300 dark:hover:border-[#2a4436] transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
     >

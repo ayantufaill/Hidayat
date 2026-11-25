@@ -1,13 +1,13 @@
 import { Scale } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { useFatwaStore } from '../stores/fatwaStore'
+import { useFatwaStore, CATEGORY_PAGE_SIZE } from '../stores/fatwaStore'
 import { useCategories, getCategoryPath } from '../hooks/useCategories'
 import { useBasePath } from '../hooks/useBasePath'
 import { isValidCategoryName } from '../utils/categoryFilter'
 import { detectDirection } from '../utils/rtlDetection'
 import SEOHead from '../components/SEOHead'
-import { generateFAQListSchema } from '../utils/structuredData'
+import { generateItemListSchema } from '../utils/structuredData'
 import BreadcrumbNav from '../components/BreadcrumbNav'
 import { FatwaCard } from '../components/FatwaCard'
 
@@ -64,6 +64,7 @@ export default function CategoryPage() {
   const fetchFatwasByCategory = useFatwaStore((state) => state.fetchFatwasByCategory)
   const loading = useFatwaStore((state) => state.loading)
   const categoryLoading = useFatwaStore((state) => state.categoryLoading)
+  const categoryHasMore = useFatwaStore((state) => state.categoryHasMore)
   const { tree } = useCategories()
   const [fatwas, setFatwas] = useState([])
 
@@ -145,6 +146,22 @@ export default function CategoryPage() {
   // Determine if this is a leaf category (no subcategories → show fatwas)
   const isLeaf = childCategories.length === 0
 
+  // Total fatwas in the current category, from the category counts RPC.
+  // The list itself is loaded a page at a time, so its length is not the total.
+  const totalInCategory = useMemo(() => {
+    if (!resolvedNames || !tree) return null
+    const n1 = tree[resolvedNames.cat1Name]
+    if (depth === 1) return n1?.count ?? null
+    const n2 = n1?.children?.[resolvedNames.cat2Name]
+    if (depth === 2) return n2?.count ?? null
+    return n2?.children?.[resolvedNames.cat3Name]?.count ?? null
+  }, [tree, resolvedNames, depth])
+
+  const cacheKey = resolvedNames
+    ? [resolvedNames.cat1Name, resolvedNames.cat2Name, resolvedNames.cat3Name].filter(Boolean).join('||')
+    : ''
+  const hasMore = !!cacheKey && categoryHasMore[cacheKey] === true
+
   // Fetch fatwas only when at a leaf category
   useEffect(() => {
     if (!resolvedNames || !resolvedNames.cat1Name) return
@@ -157,12 +174,25 @@ export default function CategoryPage() {
       const result = await fetchFatwasByCategory(
         resolvedNames.cat1Name,
         resolvedNames.cat2Name || undefined,
-        resolvedNames.cat3Name || undefined
+        resolvedNames.cat3Name || undefined,
+        0
       )
       setFatwas(result || [])
     }
     load()
   }, [resolvedNames, fetchFatwasByCategory, isLeaf])
+
+  const loadMore = useCallback(async () => {
+    if (!resolvedNames || categoryLoading) return
+    const nextPage = Math.ceil(fatwas.length / CATEGORY_PAGE_SIZE)
+    const result = await fetchFatwasByCategory(
+      resolvedNames.cat1Name,
+      resolvedNames.cat2Name || undefined,
+      resolvedNames.cat3Name || undefined,
+      nextPage
+    )
+    setFatwas(result || [])
+  }, [resolvedNames, categoryLoading, fatwas.length, fetchFatwasByCategory])
 
   // Build breadcrumb items
   const breadcrumbItems = useMemo(() => {
@@ -203,10 +233,10 @@ export default function CategoryPage() {
     return detectDirection(currentCategoryName) === 'rtl' ? 'ur' : 'en'
   }, [currentCategoryName])
 
-  const faqSchema = useMemo(() => {
+  const listSchema = useMemo(() => {
     if (!fatwas || fatwas.length === 0) return []
-    return [generateFAQListSchema(fatwas, lang)]
-  }, [fatwas, lang])
+    return [generateItemListSchema(fatwas, `https://hidayat.org${basePath}`)]
+  }, [fatwas, basePath])
 
   if (loading && !tree) {
     return (
@@ -226,7 +256,7 @@ export default function CategoryPage() {
         description={seoDescription}
         canonicalUrl={canonicalUrl}
         ogType="website"
-        structuredData={faqSchema}
+        structuredData={listSchema}
         lang={lang}
       />
 
@@ -244,7 +274,11 @@ export default function CategoryPage() {
           </h1>
           {isLeaf ? (
             <p className="text-neutral-500 dark:text-neutral-400 text-sm">
-              {categoryLoading ? 'Loading fatwas...' : `${fatwas.length} ${fatwas.length === 1 ? 'fatwa' : 'fatwas'}`}
+              {(() => {
+                const total = totalInCategory ?? fatwas.length
+                if (categoryLoading && fatwas.length === 0) return 'Loading fatwas...'
+                return `${total.toLocaleString()} ${total === 1 ? 'fatwa' : 'fatwas'}`
+              })()}
             </p>
           ) : (
             <p className="text-neutral-500 dark:text-neutral-400 text-sm">
@@ -287,7 +321,7 @@ export default function CategoryPage() {
         {/* Fatwas (when at a leaf category) */}
         {isLeaf && (
           <>
-            {categoryLoading ? (
+            {categoryLoading && fatwas.length === 0 ? (
               <div className="flex items-center justify-center py-16">
                 <div className="flex flex-col items-center gap-3">
                   <div className="w-8 h-8 border-[3px] border-green-600 border-t-transparent rounded-full animate-spin" />
@@ -306,11 +340,29 @@ export default function CategoryPage() {
                 </Link>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {fatwas.map((fatwa) => (
-                  <FatwaCard key={fatwa.id || fatwa.slug} fatwa={fatwa} />
-                ))}
-              </div>
+              <>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {fatwas.map((fatwa) => (
+                    <FatwaCard key={fatwa.id || fatwa.slug} fatwa={fatwa} />
+                  ))}
+                </div>
+                {hasMore && (
+                  <div className="flex flex-col items-center gap-2 mt-8">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                      Showing {fatwas.length.toLocaleString()}
+                      {totalInCategory ? ` of ${totalInCategory.toLocaleString()}` : ''}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={loadMore}
+                      disabled={categoryLoading}
+                      className="px-5 py-2.5 rounded-lg border border-neutral-300 dark:border-[#2a4436] text-sm font-medium text-neutral-800 dark:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-[#14221b] disabled:opacity-60 min-h-[44px]"
+                    >
+                      {categoryLoading ? 'Loading...' : 'Load more'}
+                    </button>
+                  </div>
+                )}
+              </>
             )}
           </>
         )}

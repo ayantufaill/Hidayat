@@ -27,6 +27,7 @@ export default function ModerationQueue() {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('pending_review')
   const [processing, setProcessing] = useState(null)
+  const [error, setError] = useState(null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -41,7 +42,8 @@ export default function ModerationQueue() {
       query = query.eq('moderation_status', filter)
     }
 
-    const { data } = await query
+    const { data, error: loadErr } = await query
+    if (loadErr) setError(`Could not load questions: ${loadErr.message}`)
     setQuestions(data || [])
     setLoading(false)
   }, [filter])
@@ -50,7 +52,13 @@ export default function ModerationQueue() {
 
   const moderateAction = async (questionId, action, reason = '') => {
     setProcessing(questionId)
+    setError(null)
     const { data: { user } } = await supabase.auth.getUser()
+    if (!user) {
+      setError('Your session has expired. Please sign in again.')
+      setProcessing(null)
+      return
+    }
 
     const statusMap = {
       approve: 'approved',
@@ -61,11 +69,14 @@ export default function ModerationQueue() {
       restore: 'pending_review',
     }
 
+    // .select('id') makes a write blocked by RLS show up as 0 rows instead of silent success
+    let result
     if (action === 'delete') {
-      await supabase
+      result = await supabase
         .from('fatwa_questions')
         .update({ is_deleted: true, deleted_at: new Date().toISOString(), deleted_by: user.id })
         .eq('id', questionId)
+        .select('id')
     } else {
       const updates = {
         moderation_status: statusMap[action],
@@ -78,19 +89,27 @@ export default function ModerationQueue() {
         const q = questions.find(q => q.id === questionId)
         updates.flag_count = (q?.flag_count || 0) + 1
       }
-      await supabase
+      result = await supabase
         .from('fatwa_questions')
         .update(updates)
         .eq('id', questionId)
+        .select('id')
+    }
+
+    if (result.error || !result.data?.length) {
+      setError(result.error ? `Action failed: ${result.error.message}` : 'Action failed: you do not have permission to change this question.')
+      setProcessing(null)
+      return
     }
 
     // Log the action
-    await supabase.from('moderation_log').insert({
+    const { error: logErr } = await supabase.from('moderation_log').insert({
       question_id: questionId,
       action,
       reason: reason || null,
       actor_id: user.id,
     })
+    if (logErr) setError(`Saved, but the moderation log entry failed: ${logErr.message}`)
 
     setProcessing(null)
     load()
@@ -120,6 +139,10 @@ export default function ModerationQueue() {
           </button>
         ))}
       </div>
+
+      {error && (
+        <div className="bg-red-50 text-red-700 rounded-lg p-3 text-sm mb-4" role="alert">{error}</div>
+      )}
 
       {loading ? (
         <div className="flex justify-center py-12"><Spinner size="lg" /></div>

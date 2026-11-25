@@ -21,7 +21,7 @@ export default function EnterpriseSearchBar({
   suggestions = [],
   onSuggestionSelect,
   isSuggesting = false,
-  placeholder = 'Search 70,000+ fatwas...',
+  placeholder = 'Search 50,000+ fatwas...',
 }) {
   const [isOpen, setIsOpen] = useState(false)
   const [activeIndex, setActiveIndex] = useState(-1)

@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { useFatwaStore } from '../stores/fatwaStore'
 import { isValidCategoryName } from '../utils/categoryFilter'
-import { slugify } from '../utils/slugGenerator'
+import { categorySlug } from '../utils/slugGenerator'
 
 /**
  * Build a nested 3-level category tree from flat fatwa data.
@@ -21,7 +21,7 @@ export function buildCategoryTree(fatwas) {
     if (!tree[category_1]) {
       tree[category_1] = {
         name: category_1,
-        slug: slugify(category_1),
+        slug: categorySlug(category_1),
         count: 0,
         children: Object.create(null),
       }
@@ -33,7 +33,7 @@ export function buildCategoryTree(fatwas) {
       if (!tree[category_1].children[category_2]) {
         tree[category_1].children[category_2] = {
           name: category_2,
-          slug: slugify(category_2),
+          slug: categorySlug(category_2),
           count: 0,
           children: Object.create(null),
         }
@@ -45,7 +45,7 @@ export function buildCategoryTree(fatwas) {
         if (!tree[category_1].children[category_2].children[category_3]) {
           tree[category_1].children[category_2].children[category_3] = {
             name: category_3,
-            slug: slugify(category_3),
+            slug: categorySlug(category_3),
             count: 0,
             children: Object.create(null),
           }

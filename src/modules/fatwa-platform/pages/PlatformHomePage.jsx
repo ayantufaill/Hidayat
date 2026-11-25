@@ -95,7 +95,7 @@ export default function PlatformHomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search 70,000+ fatwas by topic, question or keyword"
+              placeholder="Search 50,000+ fatwas by topic, question or keyword"
               className="w-full h-13 sm:h-14 rounded-2xl border border-white/20 dark:border-[#1a2e23] bg-white dark:bg-[#0f1a14] shadow-xl pl-12 pr-28 text-neutral-900 dark:text-white placeholder:text-neutral-400 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-emerald-400"
               aria-label="Search fatwas"
             />

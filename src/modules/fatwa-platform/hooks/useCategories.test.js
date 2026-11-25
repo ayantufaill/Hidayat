@@ -56,13 +56,14 @@ describe('useCategories', () => {
     expect(tree['معاملات / Transactions'].count).toBe(1)
   })
 
+  // Slugs keep Urdu letters; ASCII-only slugs made every Urdu category empty.
   it('generates slugs for each category node', () => {
     const { result } = renderHook(() => useCategories())
     const { tree } = result.current
 
-    expect(tree['عبادات / Worship'].slug).toBe('worship')
-    expect(tree['عبادات / Worship'].children['نماز / Prayer'].slug).toBe('prayer')
-    expect(tree['معاملات / Transactions'].slug).toBe('transactions')
+    expect(tree['عبادات / Worship'].slug).toBe('عبادات-worship')
+    expect(tree['عبادات / Worship'].children['نماز / Prayer'].slug).toBe('نماز-prayer')
+    expect(tree['معاملات / Transactions'].slug).toBe('معاملات-transactions')
   })
 
   it('returns a flat list of top-level categories', () => {
@@ -116,8 +117,8 @@ describe('getCategoryPath', () => {
 
     expect(path).toHaveLength(1)
     expect(path[0].name).toBe('عبادات / Worship')
-    expect(path[0].slug).toBe('worship')
-    expect(path[0].path).toBe('/fatwas/category/worship')
+    expect(path[0].slug).toBe('عبادات-worship')
+    expect(path[0].path).toBe('/fatwas/category/عبادات-worship')
   })
 
   it('returns path with two segments for cat1 + cat2', () => {
@@ -126,7 +127,7 @@ describe('getCategoryPath', () => {
     expect(path).toHaveLength(2)
     expect(path[0].name).toBe('عبادات / Worship')
     expect(path[1].name).toBe('نماز / Prayer')
-    expect(path[1].path).toBe('/fatwas/category/worship/prayer')
+    expect(path[1].path).toBe('/fatwas/category/عبادات-worship/نماز-prayer')
   })
 
   it('returns path with three segments for cat1 + cat2 + cat3', () => {
@@ -136,7 +137,7 @@ describe('getCategoryPath', () => {
     expect(path[0].name).toBe('عبادات / Worship')
     expect(path[1].name).toBe('نماز / Prayer')
     expect(path[2].name).toBe('قضا نماز / Missed Prayers')
-    expect(path[2].path).toBe('/fatwas/category/worship/prayer/missed-prayers')
+    expect(path[2].path).toBe('/fatwas/category/عبادات-worship/نماز-prayer/قضا-نماز-missed-prayers')
   })
 
   it('stops at cat1 if cat2 does not exist in tree', () => {

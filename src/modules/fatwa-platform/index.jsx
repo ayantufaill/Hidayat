@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Routes, Route, Link, useLocation } from 'react-router-dom'
 import { Heart } from 'lucide-react'
 import { useLocalSavedFatwas } from './hooks/useLocalSavedFatwas'
+import { useRole } from '../../app/RoleProvider'
 
 // Code-split page components with React.lazy
 const PlatformHomePage = lazy(() => import('./pages/PlatformHomePage'))
@@ -66,9 +67,9 @@ export default function FatwaPlatformModule() {
           <Route path="bookmarks" element={<BookmarksPage />} />
           <Route path="saved" element={<SavedFatwasPage />} />
           <Route path="alerts" element={<SavedSearches />} />
-          <Route path="moderation" element={<ModerationQueue />} />
-          <Route path="analytics" element={<SearchAnalytics />} />
-          <Route path="import" element={<BulkImport />} />
+          <Route path="moderation" element={<RequireRole roles={['admin', 'mufti']}><ModerationQueue /></RequireRole>} />
+          <Route path="analytics" element={<RequireRole roles={['admin']}><SearchAnalytics /></RequireRole>} />
+          <Route path="import" element={<RequireRole roles={['admin']}><BulkImport /></RequireRole>} />
           <Route path="categories" element={<AllCategoriesPage />} />
           <Route path="category/:cat1" element={<CategoryPage />} />
           <Route path="category/:cat1/:cat2" element={<CategoryPage />} />
@@ -80,6 +81,24 @@ export default function FatwaPlatformModule() {
       <FloatingSavedButton />
     </div>
   )
+}
+
+/**
+ * Shows staff pages only to the listed roles. The database policies are the
+ * real protection; this keeps visitors from landing on a broken admin screen.
+ */
+function RequireRole({ roles, children }) {
+  const { role, loading } = useRole() || {}
+  if (loading) return <PageLoader />
+  if (!roles.includes(role)) {
+    return (
+      <div className="min-h-[50vh] flex flex-col items-center justify-center text-center px-4">
+        <p className="text-base text-neutral-700 mb-2">This page is for Darul Ifta staff.</p>
+        <Link to="/fatwas" className="text-sm text-primary-600 hover:underline">Back to fatwas</Link>
+      </div>
+    )
+  }
+  return children
 }
 
 /**

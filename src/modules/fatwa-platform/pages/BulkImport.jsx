@@ -128,14 +128,15 @@ export default function BulkImport() {
           slug: row.slug || null,
         }))
 
-        await supabase.from('import_staged_fatwas').insert(chunk)
+        const { error: stageErr } = await supabase.from('import_staged_fatwas').insert(chunk)
+        if (stageErr) throw new Error(`Rows ${i + 1}-${i + chunk.length} could not be staged: ${stageErr.message}`)
       }
 
       toast.success('File Imported', `Successfully staged ${rows.length} rows for validation.`)
       loadBatches()
     } catch (err) {
       console.error('Import error:', err)
-      toast.error('Import Failed', 'Failed to import file. Check the format and try again.')
+      toast.error('Import Failed', err?.message || 'Failed to import file. Check the format and try again.')
     } finally {
       setUploading(false)
       if (fileInputRef.current) fileInputRef.current.value = ''
@@ -144,8 +145,11 @@ export default function BulkImport() {
 
   const handleValidate = async (batchId) => {
     setValidating(batchId)
-    const { data, error } = await supabase.rpc('validate_import_batch', { p_batch_id: batchId })
-    if (error) console.error('Validation error:', error)
+    const { error } = await supabase.rpc('validate_import_batch', { p_batch_id: batchId })
+    if (error) {
+      console.error('Validation error:', error)
+      toast.error('Validation Failed', error.message)
+    }
     setValidating(null)
     loadBatches()
     if (selectedBatch === batchId) loadStagedRows(batchId)
@@ -172,6 +176,7 @@ export default function BulkImport() {
 
     // Insert into fatwas table
     let publishedCount = 0
+    const failures = []
     for (const row of validRows) {
       const { data: fatwa, error: insertErr } = await supabase
         .from('fatwas')
@@ -195,18 +200,32 @@ export default function BulkImport() {
           .update({ is_published: true, published_fatwa_id: fatwa.id })
           .eq('id', row.id)
         publishedCount++
+      } else {
+        failures.push({ row: row.row_number, message: insertErr?.message || 'No row returned' })
       }
     }
 
-    // Update batch
+    // Update batch. A batch is only "published" when every valid row went in;
+    // otherwise it stays retryable (rows already in are marked is_published).
+    const allPublished = failures.length === 0
     await supabase
       .from('import_batches')
       .update({
-        status: 'published',
+        status: allPublished ? 'published' : (publishedCount > 0 ? 'validated' : 'failed'),
         published_rows: publishedCount,
-        completed_at: new Date().toISOString(),
+        completed_at: allPublished ? new Date().toISOString() : null,
       })
       .eq('id', batchId)
+
+    if (allPublished) {
+      toast.success('Batch Published', `${publishedCount} fatwas added to the library.`)
+    } else {
+      const first = failures[0]
+      toast.error(
+        'Some Rows Failed',
+        `${publishedCount} published, ${failures.length} failed. First failure (row ${first.row}): ${first.message}`
+      )
+    }
 
     setPublishing(null)
     loadBatches()

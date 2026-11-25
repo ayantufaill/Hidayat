@@ -217,14 +217,24 @@ describe('fatwaStore', () => {
   })
 
   describe('getFatwaBySlug', () => {
-    it('should find a fatwa by slug', () => {
-      setFatwasWithDerived(sampleFatwas)
+    it('should find a fully loaded fatwa (with its answer) by slug', () => {
+      setFatwasWithDerived(sampleFatwas.map(f =>
+        f.slug === 'zakat-calculation' ? { ...f, response_text: '<p>Answer</p>' } : f
+      ))
       const state = useFatwaStore.getState()
       const fatwa = state.getFatwaBySlug('zakat-calculation')
 
       expect(fatwa).toBeDefined()
       expect(fatwa.id).toBe('3')
       expect(fatwa.title).toBe('Zakat Calculation')
+    })
+
+    it('should not return a list row without its answer', () => {
+      // List queries leave out the answer column, so the detail page must fetch it.
+      setFatwasWithDerived(sampleFatwas)
+      const state = useFatwaStore.getState()
+
+      expect(state.getFatwaBySlug('zakat-calculation')).toBeUndefined()
     })
 
     it('should return undefined for non-existent slug', () => {

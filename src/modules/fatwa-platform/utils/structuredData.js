@@ -1,3 +1,5 @@
+import { fatwaPathSegment } from './slugGenerator'
+
 /**
  * Structured Data (JSON-LD) generators for the Fatwa Knowledge Platform.
  *
@@ -162,6 +164,27 @@ export function generateFAQListSchema(fatwas, language = 'en') {
         text: f.response_text || 'Under review by Darul Ifta.'
       }
     }))
+  }
+}
+
+/**
+ * Generate an ItemList JSON-LD schema for listing pages (category pages).
+ * Listing pages show titles and links, not answers, so an FAQPage schema
+ * there would describe content that is not on the page.
+ * @param {Array<object>} fatwas - Array of fatwa items with title and slug
+ * @param {string} baseUrl - Absolute URL prefix for fatwa links, no trailing slash
+ * @returns {object} ItemList JSON-LD object
+ */
+export function generateItemListSchema(fatwas, baseUrl) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: (fatwas || []).map((f, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: f.title || (f.question_text ? f.question_text.slice(0, 100) : ''),
+      url: `${baseUrl}/${fatwaPathSegment(f)}`,
+    })),
   }
 }
 

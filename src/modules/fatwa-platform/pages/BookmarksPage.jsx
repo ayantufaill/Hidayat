@@ -3,6 +3,7 @@ import { Bookmark, ExternalLink } from 'lucide-react'
 import { useBookmarks } from '../hooks/useBookmarks'
 import BookmarkButton from '../components/BookmarkButton'
 import { Spinner, EmptyState, PageWrapper, PageHeader } from '../../../shared/ui'
+import { fatwaPathSegment } from '../utils/slugGenerator'
 
 /**
  * BookmarksPage — Displays all saved/bookmarked fatwas for the current user.
@@ -41,7 +42,7 @@ export default function BookmarksPage() {
                 />
                 <div className="flex-1 min-w-0">
                   <Link
-                    to={`/darul-iftaa/${fatwa.slug || fatwa.id}`}
+                    to={`/darul-iftaa/${fatwaPathSegment(fatwa)}`}
                     className="text-sm font-medium text-gray-800 hover:text-primary line-clamp-1 transition-colors"
                   >
                     {fatwa.title}
@@ -58,7 +59,7 @@ export default function BookmarksPage() {
                   </div>
                 </div>
                 <Link
-                  to={`/darul-iftaa/${fatwa.slug || fatwa.id}`}
+                  to={`/darul-iftaa/${fatwaPathSegment(fatwa)}`}
                   className="text-gray-400 hover:text-primary p-1"
                   title="View fatwa"
                 >

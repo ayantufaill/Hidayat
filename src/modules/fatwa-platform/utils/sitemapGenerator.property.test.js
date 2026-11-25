@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import * as fc from 'fast-check'
 import { generateSitemap } from './sitemapGenerator.js'
+import { categorySlug } from './slugGenerator'
 
 /**
  * Feature: fatwa-knowledge-platform, Property 16: Sitemap Completeness
@@ -33,13 +34,7 @@ describe('Property 16: Sitemap Completeness', () => {
    * Helper: slugify matching the implementation in sitemapGenerator.js
    */
   function slugify(text) {
-    if (!text || typeof text !== 'string') return ''
-    return text
-      .toLowerCase()
-      .replace(/[^a-z0-9\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .replace(/^-|-$/g, '')
+    return encodeURIComponent(categorySlug(text))
   }
 
   /**

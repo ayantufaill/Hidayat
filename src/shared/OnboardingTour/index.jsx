@@ -26,7 +26,7 @@ const TOUR_STEPS = {
     {
       icon: Scale,
       title: 'Darul Ifta',
-      description: 'Submit questions to qualified Muftis and browse 60,000+ authenticated Islamic rulings from trusted institutions.',
+      description: 'Submit questions to qualified Muftis and browse 50,000+ authenticated Islamic rulings from trusted institutions.',
       path: '/darul-ifta',
       color: 'bg-primary-700',
     },

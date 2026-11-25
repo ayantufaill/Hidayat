@@ -7,7 +7,6 @@ import SiteFooter from './SiteFooter'
 import SEOHead from '../modules/fatwa-platform/components/SEOHead'
 import FlashcardSlider from './FlashcardSlider'
 import { supabase } from '../lib/supabase'
-import { slugify } from '../modules/fatwa-platform/utils/slugGenerator'
 import { Button, Input, cn } from '../shared/ui'
 import {
   BookOpen,
@@ -319,7 +318,7 @@ function FatwaSection() {
       try {
         const { data } = await supabase
           .from('fatwas')
-          .select('id, title, question, category_1, created_at')
+          .select('id, title, question, category_1, created_at, slug')
           .order('created_at', { ascending: false })
           .limit(4)
 
@@ -364,11 +363,13 @@ function FatwaSection() {
               <p className="text-neutral-400 text-center py-12">No fatwas available yet.</p>
             ) : (
               fatwas.map((fatwa) => {
-                const slug = slugify(fatwa.title || fatwa.question)
+                // Titles are Urdu, which the ASCII slugify turned into an empty
+                // string. Use the stored slug, or the exact id route.
+                const href = fatwa.slug ? `/darul-ifta/${fatwa.slug}` : `/darul-ifta/id/${fatwa.id}`
                 return (
                   <div
                     key={fatwa.id}
-                    onClick={() => navigate(`/darul-ifta/${slug}`)}
+                    onClick={() => navigate(href)}
                     className="bg-white p-5 sm:p-8 rounded-xl border border-neutral-200 shadow-sm hover:shadow-md transition-shadow duration-200 group cursor-pointer"
                   >
                     <div className="flex items-center justify-between mb-3 sm:mb-4 flex-wrap gap-2">

@@ -17,6 +17,7 @@ import { calculateReadingTime } from '../utils/readingTime'
 import { detectDirection } from '../utils/rtlDetection'
 import { getRelatedFatwas } from '../utils/relatedFatwas'
 import { prepareFatwaAnswer } from '../utils/answerContent'
+import { fatwaPathSegment, idFromGeneratedSlug } from '../utils/slugGenerator'
 import {
   generateFAQPageSchema,
   generateQAPageSchema,
@@ -109,12 +110,16 @@ export default function FatwaDetailPage() {
 
     const state = useFatwaStore.getState()
 
+    // Old shared links of the form /fatwas/fatwa-<32 hex> carry the uuid.
+    const lookupId = id || idFromGeneratedSlug(slug)
+
     // Exact ID lookup path (reliable — no title collisions)
-    if (id) {
-      const local = state.fatwas.find(f => String(f.id) === String(id))
+    if (lookupId) {
+      // List rows carry no answer; only reuse a fully loaded fatwa.
+      const local = state.fatwas.find(f => String(f.id) === String(lookupId) && typeof f.response_text === 'string')
       if (local) { setFatwa(local); return }
       fetchAttempted.current = true
-      state.fetchFatwaById(id).then(result => {
+      state.fetchFatwaById(lookupId).then(result => {
         if (result) setFatwa(result)
         else setNotFound(true)
       })
@@ -196,7 +201,7 @@ export default function FatwaDetailPage() {
     for (const cat of categoryPath) {
       items.push({ name: cat.name, url: cat.path })
     }
-    items.push({ name: fatwa.title, url: `/fatwas/${fatwa.slug}` })
+    items.push({ name: fatwa.title, url: `/fatwas/${fatwaPathSegment(fatwa)}` })
     return items
   }, [fatwa, tree])
 
@@ -220,7 +225,7 @@ export default function FatwaDetailPage() {
         title: fatwa.title,
         datePublished: fatwa.published_at || fatwa.created_at,
         author: fatwa.dar_ul_ifta || 'Hidayat Darul Ifta',
-        url: `${BASE_URL}/fatwas/${fatwa.slug}`,
+        url: `${BASE_URL}/fatwas/${fatwaPathSegment(fatwa)}`,
         description: truncateDescription(fatwa.question_text || ''),
       })
     )
@@ -310,7 +315,7 @@ export default function FatwaDetailPage() {
     )
   }
 
-  const canonicalUrl = `${BASE_URL}/fatwas/${fatwa.slug}`
+  const canonicalUrl = `${BASE_URL}/fatwas/${fatwaPathSegment(fatwa)}`
   const seoTitle = generateSEOTitle(fatwa.title)
   const seoDescription = truncateDescription(fatwa.question_text || '')
 
@@ -554,7 +559,7 @@ export default function FatwaDetailPage() {
                         .filter(
                           (item) =>
                             item.url !== '/fatwas' &&
-                            item.url !== `/fatwas/${fatwa.slug}`
+                            item.url !== `/fatwas/${fatwaPathSegment(fatwa)}`
                         )
                         .map((item) => (
                           <li key={item.url}>

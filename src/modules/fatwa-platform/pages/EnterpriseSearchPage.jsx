@@ -86,7 +86,7 @@ export default function EnterpriseSearchPage() {
     <div className="space-y-6">
       <SEOHead
         title="Search Fatwas | Hidayat Islamic Knowledge Platform"
-        description="Search across 70,000+ authentic Islamic fatwas in Urdu, Arabic, and English. Find rulings on worship, transactions, family law, and more."
+        description="Search across 50,000+ authentic Islamic fatwas in Urdu, Arabic, and English. Find rulings on worship, transactions, family law, and more."
         canonicalUrl="https://hidayat.org/fatwas/search"
         ogType="website"
       />
@@ -100,7 +100,7 @@ export default function EnterpriseSearchPage() {
           suggestions={suggestions}
           onSuggestionSelect={handleSuggestionSelect}
           isSuggesting={isSuggesting}
-          placeholder="Search 70,000+ fatwas in Urdu, Arabic, English..."
+          placeholder="Search 50,000+ fatwas in Urdu, Arabic, English..."
         />
       </div>
 
@@ -189,7 +189,7 @@ export default function EnterpriseSearchPage() {
               Search Islamic Fatwas & Rulings
             </h2>
             <p className="text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto mb-8">
-              Search across 70,000+ authentic Islamic fatwas from verified seminaries and muftis.
+              Search across 50,000+ authentic Islamic fatwas from verified seminaries and muftis.
             </p>
             <div className="flex flex-wrap justify-center gap-2 text-sm">
               {['نماز', 'طلاق', 'زکوٰۃ', 'روزہ', 'نکاح', 'وراثت', 'تجارت'].map(term => (

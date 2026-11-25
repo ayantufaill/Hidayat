@@ -4,6 +4,7 @@ import { Heart, ExternalLink, Trash2, AlertTriangle } from 'lucide-react'
 import { useLocalSavedFatwas } from '../hooks/useLocalSavedFatwas'
 import SaveFatwaButton from '../components/SaveFatwaButton'
 import { Button, EmptyState, PageHeader, Badge, ConfirmDialog } from '../../../shared/ui'
+import { fatwaPathSegment } from '../utils/slugGenerator'
 
 /**
  * SavedFatwasPage — Shows all locally-saved fatwas (stored in browser).
@@ -63,7 +64,7 @@ export default function SavedFatwasPage() {
 
               <div className="flex-1 min-w-0">
                 <Link
-                  to={`/fatwas/${fatwa.slug || fatwa.id}`}
+                  to={`/fatwas/${fatwaPathSegment(fatwa)}`}
                   className="text-sm font-display font-semibold text-neutral-900 dark:text-neutral-100 hover:text-primary-600 dark:hover:text-emerald-400 line-clamp-1 transition-colors"
                 >
                   {fatwa.title}
@@ -84,7 +85,7 @@ export default function SavedFatwasPage() {
               </div>
 
               <Link
-                to={`/fatwas/${fatwa.slug || fatwa.id}`}
+                to={`/fatwas/${fatwaPathSegment(fatwa)}`}
                 className="text-neutral-400 hover:text-primary-600 dark:hover:text-emerald-400 p-1 opacity-0 group-hover:opacity-100 transition-opacity"
                 title="View fatwa"
               >

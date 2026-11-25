@@ -1,10 +1,24 @@
 import { create } from 'zustand'
 import { supabase } from '../../../lib/supabase'
 import { incrementFatwaView } from '../utils/incrementView'
-import { generateSlug, slugify } from '../utils/slugGenerator'
+import { generateSlug, categorySlug } from '../utils/slugGenerator'
 
 // Cache duration: 5 minutes in milliseconds
 const CACHE_DURATION = 5 * 60 * 1000
+
+// Columns for list views (cards, category pages). The full `answer` HTML is
+// deliberately left out: cards never show it and it is the largest column,
+// so fetching it for every card multiplied the payload many times over.
+const LIST_COLUMNS = 'id, title, question, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, slug, view_count'
+
+// Columns for the detail page, which renders the answer.
+const DETAIL_COLUMNS = 'id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, slug, view_count'
+
+// Page size for category listings.
+export const CATEGORY_PAGE_SIZE = 30
+
+// A cached list row has no answer; only rows fetched for the detail page do.
+const hasAnswer = (fatwa) => typeof fatwa?.response_text === 'string'
 
 /**
  * Normalize a fatwa row from the `fatwas` table into the shape
@@ -24,7 +38,10 @@ function normalizeFatwa(row, existingSlugs) {
     id: String(row.id),
     title: cleanTitle || rawTitle,
     slug,
+    // Stored slugs can be looked up again; generated ones cannot, so link by id.
+    path_segment: row.slug ? row.slug : `id/${row.id}`,
     question_text: row.question,
+    // undefined (not null) when the row came from a list query without the answer
     response_text: row.answer,
     fatwa_ref: row.fatwa_ref || null,
     category_1: row.category_1 || null,
@@ -39,6 +56,27 @@ function normalizeFatwa(row, existingSlugs) {
 }
 
 /**
+ * Fetch every row of get_fatwa_category_counts. PostgREST caps a response at
+ * 1,000 rows and there are more category combinations than that, so a single
+ * call silently dropped categories and undercounted the rest. The RPC orders
+ * by the category columns, so paging is stable.
+ */
+async function fetchAllCategoryCounts() {
+  const PAGE = 1000
+  const MAX_ROWS = 50000
+  let rows = []
+  for (let from = 0; from < MAX_ROWS; from += PAGE) {
+    const { data, error } = await supabase
+      .rpc('get_fatwa_category_counts')
+      .range(from, from + PAGE - 1)
+    if (error) return { data: null, error }
+    rows = rows.concat(data || [])
+    if (!data || data.length < PAGE) break
+  }
+  return { data: rows, error: null }
+}
+
+/**
  * Build a nested category tree from category rows (category_1, category_2, category_3, count).
  */
 function buildCategoryTreeFromCounts(rows) {
@@ -49,19 +87,19 @@ function buildCategoryTreeFromCounts(rows) {
     if (!category_1) continue
 
     if (!tree[category_1]) {
-      tree[category_1] = { name: category_1, slug: slugify(category_1), count: 0, children: {} }
+      tree[category_1] = { name: category_1, slug: categorySlug(category_1), count: 0, children: {} }
     }
     tree[category_1].count += count
 
     if (category_2) {
       if (!tree[category_1].children[category_2]) {
-        tree[category_1].children[category_2] = { name: category_2, slug: slugify(category_2), count: 0, children: {} }
+        tree[category_1].children[category_2] = { name: category_2, slug: categorySlug(category_2), count: 0, children: {} }
       }
       tree[category_1].children[category_2].count += count
 
       if (category_3) {
         if (!tree[category_1].children[category_2].children[category_3]) {
-          tree[category_1].children[category_2].children[category_3] = { name: category_3, slug: slugify(category_3), count: 0, children: {} }
+          tree[category_1].children[category_2].children[category_3] = { name: category_3, slug: categorySlug(category_3), count: 0, children: {} }
         }
         tree[category_1].children[category_2].children[category_3].count += count
       }
@@ -82,19 +120,19 @@ function buildCategoryTree(fatwas) {
     if (!category_1) continue
 
     if (!tree[category_1]) {
-      tree[category_1] = { name: category_1, slug: slugify(category_1), count: 0, children: {} }
+      tree[category_1] = { name: category_1, slug: categorySlug(category_1), count: 0, children: {} }
     }
     tree[category_1].count++
 
     if (category_2) {
       if (!tree[category_1].children[category_2]) {
-        tree[category_1].children[category_2] = { name: category_2, slug: slugify(category_2), count: 0, children: {} }
+        tree[category_1].children[category_2] = { name: category_2, slug: categorySlug(category_2), count: 0, children: {} }
       }
       tree[category_1].children[category_2].count++
 
       if (category_3) {
         if (!tree[category_1].children[category_2].children[category_3]) {
-          tree[category_1].children[category_2].children[category_3] = { name: category_3, slug: slugify(category_3), count: 0, children: {} }
+          tree[category_1].children[category_2].children[category_3] = { name: category_3, slug: categorySlug(category_3), count: 0, children: {} }
         }
         tree[category_1].children[category_2].children[category_3].count++
       }
@@ -119,6 +157,8 @@ export const useFatwaStore = create((set, get) => ({
 
   // Category page cache: { [categoryName]: fatwa[] }
   categoryFatwas: {},
+  // Whether another page exists for a cached category: { [categoryName]: boolean }
+  categoryHasMore: {},
   categoryLoading: false,
 
   // Actions
@@ -129,7 +169,7 @@ export const useFatwaStore = create((set, get) => ({
    * - Latest 6 fatwas
    * - Total count
    * - Institutions list
-   * Does NOT fetch all 60k rows.
+   * Does NOT fetch all ~50k rows.
    */
   fetchFatwas: async () => {
     const { lastFetched, loading } = get()
@@ -145,20 +185,20 @@ export const useFatwaStore = create((set, get) => ({
         // Latest 6 fatwas
         supabase
           .from('fatwas')
-          .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, view_count')
+          .select(LIST_COLUMNS)
           .order('created_at', { ascending: false })
           .limit(6),
 
         // Most viewed fatwas
         supabase
           .from('fatwas')
-          .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, view_count')
+          .select(LIST_COLUMNS)
           .order('view_count', { ascending: false, nullsFirst: false })
           .order('created_at', { ascending: false })
           .limit(6),
 
-        // All distinct category combinations with counts
-        supabase.rpc('get_fatwa_category_counts'),
+        // All distinct category combinations with counts (all pages)
+        fetchAllCategoryCounts(),
 
         // Total count
         supabase
@@ -246,23 +286,30 @@ export const useFatwaStore = create((set, get) => ({
   },
 
   /**
-   * Fetch fatwas for a specific category (on-demand when user navigates).
-   * Caches results per category name.
+   * Fetch one page of fatwas for a category (on-demand when user navigates).
+   * Pages are appended to the per-category cache, so returning to a category
+   * shows what was already loaded. `categoryHasMore[cacheKey]` says whether
+   * another page exists.
+   *
+   * @param {number} [page=0] - zero-based page index
    */
-  fetchFatwasByCategory: async (cat1, cat2, cat3) => {
+  fetchFatwasByCategory: async (cat1, cat2, cat3, page = 0) => {
     const cacheKey = [cat1, cat2, cat3].filter(Boolean).join('||')
     const cached = get().categoryFatwas[cacheKey]
-    if (cached) return cached
+    const loadedPages = cached ? Math.ceil(cached.length / CATEGORY_PAGE_SIZE) : 0
+    if (cached && (page < loadedPages || get().categoryHasMore[cacheKey] === false)) return cached
 
     set({ categoryLoading: true })
 
     try {
+      const from = page * CATEGORY_PAGE_SIZE
       let query = supabase
         .from('fatwas')
-        .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at')
+        .select(LIST_COLUMNS)
         .eq('category_1', cat1)
         .order('created_at', { ascending: false })
-        .limit(200)
+        .order('id', { ascending: false })
+        .range(from, from + CATEGORY_PAGE_SIZE - 1)
 
       if (cat2) query = query.eq('category_2', cat2)
       if (cat3) query = query.eq('category_3', cat3)
@@ -272,15 +319,18 @@ export const useFatwaStore = create((set, get) => ({
       if (error) {
         console.error('[FatwaStore] Category fetch error:', error.message)
         set({ categoryLoading: false })
-        return []
+        return cached || []
       }
 
-      const existingSlugs = new Set()
-      const fatwas = (data || []).map(row => normalizeFatwa(row, existingSlugs))
+      const previous = page === 0 ? [] : (cached || [])
+      const existingSlugs = new Set(previous.map(f => f.slug))
+      const pageRows = (data || []).map(row => normalizeFatwa(row, existingSlugs))
+      const seen = new Set(previous.map(f => f.id))
+      const fatwas = [...previous, ...pageRows.filter(f => !seen.has(f.id))]
 
-      // Cache the result
       set(state => ({
         categoryFatwas: { ...state.categoryFatwas, [cacheKey]: fatwas },
+        categoryHasMore: { ...state.categoryHasMore, [cacheKey]: pageRows.length === CATEGORY_PAGE_SIZE },
         categoryLoading: false,
       }))
 
@@ -288,7 +338,7 @@ export const useFatwaStore = create((set, get) => ({
     } catch (err) {
       console.error('[FatwaStore] Category fetch error:', err)
       set({ categoryLoading: false })
-      return []
+      return cached || []
     }
   },
 
@@ -300,19 +350,15 @@ export const useFatwaStore = create((set, get) => ({
   fetchFatwaById: async (id) => {
     if (!id) return null
 
-    // Check in-memory caches first
-    const existing = get().fatwas.find(f => String(f.id) === String(id))
+    // Check in-memory caches first (list rows carry no answer, so they don't count)
+    const existing = get().fatwas.find(f => String(f.id) === String(id) && hasAnswer(f))
     if (existing) return existing
-    for (const cached of Object.values(get().categoryFatwas)) {
-      const found = cached.find(f => String(f.id) === String(id))
-      if (found) return found
-    }
 
     set({ loading: true })
     try {
       const { data, error } = await supabase
         .from('fatwas')
-        .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, slug, view_count')
+        .select(DETAIL_COLUMNS)
         .eq('id', id)
         .single()
 
@@ -343,7 +389,7 @@ export const useFatwaStore = create((set, get) => ({
     {
       const { data: slugMatch } = await supabase
         .from('fatwas')
-        .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at, slug, view_count')
+        .select(DETAIL_COLUMNS)
         .eq('slug', slug)
         .limit(1)
         .maybeSingle()
@@ -366,15 +412,9 @@ export const useFatwaStore = create((set, get) => ({
    * Used only when the slug column is not populated for a row.
    */
   _fetchFatwaBySlugFallback: async (slug) => {
-    // First check if we already have it in memory
-    const existing = get().fatwas.find(f => f.slug === slug)
+    // First check if we already have it in memory (with its answer)
+    const existing = get().fatwas.find(f => f.slug === slug && hasAnswer(f))
     if (existing) return existing
-
-    // Also check category cache
-    for (const fatwas of Object.values(get().categoryFatwas)) {
-      const found = fatwas.find(f => f.slug === slug)
-      if (found) return found
-    }
 
     // Convert slug back to search text (replace hyphens with spaces)
     const searchText = slug.replace(/-/g, ' ').trim()
@@ -399,7 +439,7 @@ export const useFatwaStore = create((set, get) => ({
       // Search by title using ilike (case-insensitive pattern match)
       let { data, error } = await supabase
         .from('fatwas')
-        .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at')
+        .select(DETAIL_COLUMNS)
         .or(`title.ilike.%${escaped}%,question.ilike.%${escaped}%`)
         .limit(20)
 
@@ -408,7 +448,7 @@ export const useFatwaStore = create((set, get) => ({
         const shortEscaped = sanitizeForOrFilter(searchText.split(' ').slice(0, 5).join(' '))
         const fallback = await supabase
           .from('fatwas')
-          .select('id, title, question, answer, fatwa_ref, dar_ul_ifta, category_1, category_2, category_3, created_at')
+          .select(DETAIL_COLUMNS)
           .or(`title.ilike.%${shortEscaped}%,question.ilike.%${shortEscaped}%`)
           .limit(20)
 
@@ -495,19 +535,11 @@ export const useFatwaStore = create((set, get) => ({
   },
 
   /**
-   * Find a fatwa by its slug from local state.
+   * Find a fully loaded fatwa (with its answer) by slug from local state.
    */
   getFatwaBySlug: (slug) => {
-    const { fatwas, categoryFatwas } = get()
-    const found = fatwas.find(f => f.slug === slug)
-    if (found) return found
-
-    // Search category cache
-    for (const cached of Object.values(categoryFatwas)) {
-      const f = cached.find(f => f.slug === slug)
-      if (f) return f
-    }
-    return undefined
+    // Only rows fetched for the detail page carry the answer; list rows don't.
+    return get().fatwas.find(f => f.slug === slug && hasAnswer(f))
   },
 
   /**
