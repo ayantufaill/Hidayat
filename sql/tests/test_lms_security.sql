@@ -52,6 +52,11 @@ FROM public.students WHERE profile_id = '00000000-0000-0000-0000-0000000000b1';
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 -- the security file narrows quiz_options again; re-apply it after the broad grant
 \i /sec/lms_security_2026-12-18.sql
+-- Second pass of the runner: also apply the performance rewrite, so every
+-- security test also proves the rewritten policies grant the same access.
+\if :{?with_perf}
+\i /sec/lms_performance_2026-12-18.sql
+\endif
 \set QUIET 1
 
 -- generic checker: run sql, compare a boolean
