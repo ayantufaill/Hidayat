@@ -83,7 +83,12 @@ export async function deleteQuestion(questionId) {
   if (error) throw error
 }
 
-export async function getQuizWithQuestions(quizId) {
+/**
+ * Load a quiz with its questions and options.
+ * Students cannot read quiz_options.is_correct (column-level grant), so the
+ * answer key is only fetched for staff through get_quiz_answer_key.
+ */
+export async function getQuizWithQuestions(quizId, { includeAnswers = false } = {}) {
   const { data: quiz } = await supabase
     .from('quizzes')
     .select('*')
@@ -102,15 +107,22 @@ export async function getQuizWithQuestions(quizId) {
 
   let options = []
   if (questionIds.length > 0) {
-    const { data } = await supabase
+    const { data, error } = await supabase
       .from('quiz_options')
-      .select('id, question_id, option_text, is_correct, position')
+      .select('id, question_id, option_text, position')
       .in('question_id', questionIds)
       .order('position')
+    if (error) throw error
     options = data || []
   }
 
-  // Attach options to questions
+  if (includeAnswers && options.length > 0) {
+    const { data: key, error } = await supabase.rpc('get_quiz_answer_key', { p_quiz_id: quizId })
+    if (error) throw error
+    const correct = new Set((key || []).filter(k => k.is_correct).map(k => k.option_id))
+    options = options.map(o => ({ ...o, is_correct: correct.has(o.id) }))
+  }
+
   const questionsWithOptions = (questions || []).map(q => ({
     ...q,
     options: options.filter(o => o.question_id === q.id),
@@ -132,133 +144,32 @@ export async function getCourseQuizzes(courseId) {
 // ─── Student Operations ──────────────────────────────────────
 
 export async function getQuizForStudent(quizId) {
-  // Returns quiz WITHOUT correct answers marked
-  const quiz = await getQuizWithQuestions(quizId)
-  if (!quiz) return null
-
-  // Strip is_correct from options
-  return {
-    ...quiz,
-    questions: quiz.questions.map(q => ({
-      ...q,
-      options: q.options.map(o => ({ id: o.id, option_text: o.option_text, position: o.position })),
-    })),
-  }
+  // The answer key never leaves the server for students.
+  return getQuizWithQuestions(quizId)
 }
 
-export async function submitQuizAttempt(quizId, studentId, answers) {
-  // answers: { [questionId]: selectedOptionId }
+/**
+ * Submit a quiz. Grading, the attempt limit and course progress all happen
+ * on the server (submit_quiz_attempt); the browser cannot set its own score.
+ * answers: { [questionId]: selectedOptionId }
+ */
+export async function submitQuizAttempt(quizId, _studentId, answers) {
+  const { data, error } = await supabase.rpc('submit_quiz_attempt', {
+    p_quiz_id: quizId,
+    p_answers: answers || {},
+  })
+  if (error) throw error
 
-  // Create attempt
-  const { data: attempt, error: aErr } = await supabase
-    .from('quiz_attempts')
-    .insert({
-      quiz_id: quizId,
-      student_id: studentId,
-      started_at: new Date().toISOString(),
-      submitted_at: new Date().toISOString(),
-    })
-    .select('id')
-    .single()
+  const row = Array.isArray(data) ? data[0] : data
+  if (!row) throw new Error('Quiz could not be submitted.')
 
-  if (aErr) throw aErr
-
-  // Get correct answers
-  const quiz = await getQuizWithQuestions(quizId)
-  if (!quiz) throw new Error('Quiz not found')
-
-  let totalPoints = 0
-  let earnedPoints = 0
-  const answerRows = []
-
-  for (const question of quiz.questions) {
-    totalPoints += question.points
-    const selectedOptionId = answers[question.id]
-    const correctOption = question.options.find(o => o.is_correct)
-    const isCorrect = selectedOptionId === correctOption?.id
-
-    if (isCorrect) earnedPoints += question.points
-
-    answerRows.push({
-      attempt_id: attempt.id,
-      question_id: question.id,
-      selected_option_id: selectedOptionId || null,
-      is_correct: isCorrect,
-      points_earned: isCorrect ? question.points : 0,
-    })
+  return {
+    attemptId: row.attempt_id,
+    score: Number(row.score),
+    totalPoints: Number(row.total_points),
+    percentage: Number(row.percentage),
+    passed: row.passed === true,
   }
-
-  // Save answers
-  await supabase.from('quiz_answers').insert(answerRows)
-
-  // Calculate score
-  const percentage = totalPoints > 0 ? Math.round((earnedPoints / totalPoints) * 100) : 0
-  const passed = percentage >= quiz.passing_score
-
-  // Update attempt with score
-  await supabase
-    .from('quiz_attempts')
-    .update({ score: earnedPoints, percentage, passed })
-    .eq('id', attempt.id)
-
-  // If passed, recalculate course progress (quiz counts toward completion)
-  if (passed) {
-    // Get course_id from quiz
-    const { data: quizRow } = await supabase.from('quizzes').select('course_id').eq('id', quizId).single()
-    if (quizRow) {
-      // Dynamic import to avoid circular deps
-      const { getCourseProgress } = await import('./progressService.js')
-      // Trigger a dummy progress recalc by calling the internal logic
-      // We do this via a direct enrollment update query
-      const { count: totalLectures } = await supabase
-        .from('course_lectures')
-        .select('id', { count: 'exact', head: true })
-        .eq('course_id', quizRow.course_id)
-
-      const { count: completedLectures } = await supabase
-        .from('course_progress')
-        .select('id', { count: 'exact', head: true })
-        .eq('course_id', quizRow.course_id)
-        .eq('student_id', studentId)
-
-      const { data: allQuizzes } = await supabase
-        .from('quizzes')
-        .select('id')
-        .eq('course_id', quizRow.course_id)
-        .eq('is_published', true)
-
-      const totalQuizzes = (allQuizzes || []).length
-      let passedQuizCount = 0
-      if (totalQuizzes > 0) {
-        const { data: passedAttempts } = await supabase
-          .from('quiz_attempts')
-          .select('quiz_id')
-          .eq('student_id', studentId)
-          .in('quiz_id', (allQuizzes || []).map(q => q.id))
-          .eq('passed', true)
-        passedQuizCount = new Set((passedAttempts || []).map(a => a.quiz_id)).size
-      }
-
-      const totalItems = (totalLectures || 0) + totalQuizzes
-      const completedItems = (completedLectures || 0) + passedQuizCount
-      const pct = totalItems > 0 ? Math.round((completedItems / totalItems) * 100 * 10) / 10 : 0
-
-      const updateData = { progress_pct: pct }
-      if (pct >= 100) {
-        updateData.course_completed_at = new Date().toISOString()
-        updateData.status = 'completed'
-      }
-
-      await supabase
-        .from('short_course_enrollments')
-        .update(updateData)
-        .eq('course_id', quizRow.course_id)
-        .eq('student_id', studentId)
-        .in('status', ['active'])
-    }
-  }
-
-  return { attemptId: attempt.id, score: earnedPoints, totalPoints, percentage, passed }
 }
 
 export async function getStudentAttempts(quizId, studentId) {

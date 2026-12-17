@@ -45,7 +45,7 @@ export function QuizBuilder({ courseId, quizId = null, createdBy, onComplete }) 
   const loadQuiz = async () => {
     setLoading(true)
     try {
-      const quiz = await getQuizWithQuestions(quizId)
+      const quiz = await getQuizWithQuestions(quizId, { includeAnswers: true })
       if (quiz) {
         setTitle(quiz.title)
         setPassingScore(quiz.passing_score)

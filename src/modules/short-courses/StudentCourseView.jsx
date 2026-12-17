@@ -667,11 +667,10 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           .order('position')
 
         if (sectionData?.length) {
+          // Full outline for everyone; video/content only for free previews
+          // or enrolled students (decided on the server).
           const { data: lectureData } = await supabase
-            .from('course_lectures')
-            .select('id, section_id, title, position, content_text, video_url, duration_minutes, is_free_preview')
-            .eq('course_id', course.id)
-            .order('position')
+            .rpc('get_course_lectures', { p_course_id: course.id })
 
           const enriched = sectionData.map(s => ({
             ...s,

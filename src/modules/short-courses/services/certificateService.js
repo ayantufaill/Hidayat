@@ -17,41 +17,14 @@ export async function checkEligibility(studentId, courseId) {
 }
 
 /**
- * Generate a certificate for a student who completed a course.
+ * Get (or issue) the caller's certificate for a completed course.
+ * The server checks completion and fills in the name; the browser cannot
+ * create certificates directly. Extra arguments are kept for older callers.
  */
-export async function generateCertificate(studentId, courseId, studentName, courseTitle, instructorName) {
-  // Check if already has certificate
-  const { data: existing } = await supabase
-    .from('certificates')
-    .select('id, certificate_number, verification_code')
-    .eq('student_id', studentId)
-    .eq('course_id', courseId)
-    .limit(1)
-    .maybeSingle()
-
-  if (existing) return existing
-
-  // Generate certificate number and verification code
-  const { data: certNumber } = await supabase.rpc('generate_certificate_number')
-  const { data: verCode } = await supabase.rpc('generate_verification_code')
-
-  const { data: cert, error } = await supabase
-    .from('certificates')
-    .insert({
-      student_id: studentId,
-      course_id: courseId,
-      certificate_number: certNumber,
-      verification_code: verCode,
-      student_name: studentName,
-      course_title: courseTitle,
-      instructor_name: instructorName || 'Hidayat Academy',
-      is_active: true,
-    })
-    .select('*')
-    .single()
-
+export async function generateCertificate(_studentId, courseId) {
+  const { data, error } = await supabase.rpc('issue_my_certificate', { p_course_id: courseId })
   if (error) throw error
-  return cert
+  return data
 }
 
 /**
