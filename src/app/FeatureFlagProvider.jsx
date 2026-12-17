@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, useEffect } from 'react'
+import { createContext, useContext, useState, useEffect, useRef } from 'react'
 import { supabase } from '../lib/supabase'
 
 const defaultFlags = {
@@ -20,7 +20,7 @@ const FeatureFlagContext = createContext({
 export function FeatureFlagProvider({ children }) {
   const [flags, setFlags] = useState(defaultFlags)
   const [loading, setLoading] = useState(true)
-  const initializedRef = { current: false }
+  const initializedRef = useRef(false)
 
   const fetchFlags = async (showLoading = false) => {
     if (showLoading) setLoading(true)
@@ -43,12 +43,12 @@ export function FeatureFlagProvider({ children }) {
     // Initial fetch — show loading only the first time
     fetchFlags(true)
 
-    // Re-fetch when auth state changes (login/logout) — silently
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      // Only refetch silently after initial load
-      if (initializedRef.current) {
-        fetchFlags(false)
-      }
+    // Re-fetch silently on login/logout only. Token refreshes (hourly for
+    // every signed-in visitor) and the initial session event do not change
+    // what the flags are.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+      if (!initializedRef.current) return
+      if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') fetchFlags(false)
     })
 
     // Realtime subscription for live updates

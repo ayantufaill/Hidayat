@@ -345,9 +345,16 @@ export function StudentCourseView({ course: propCourse, onBack }) {
   useEffect(() => {
     if (!course?.id) return
 
+    // Enrolment check and curriculum do not depend on each other, so they
+    // load at the same time; the page shows once both are done.
     const init = async () => {
       setLoading(true)
       setCheckingEnrollment(true)
+      await Promise.all([checkEnrollment(), loadCurriculum()])
+      setLoading(false)
+    }
+
+    const checkEnrollment = async () => {
       try {
         if (userId) {
           const { data: studentRow } = await supabase
@@ -390,20 +397,23 @@ export function StudentCourseView({ course: propCourse, onBack }) {
       } finally {
         setCheckingEnrollment(false)
       }
+    }
 
-      // Load curriculum
+    const loadCurriculum = async () => {
       try {
-        const { data: sectionData } = await supabase
-          .from('course_sections')
-          .select('id, title, position')
-          .eq('course_id', course.id)
-          .order('position')
+        // Sections and lectures are independent: fetch both at once.
+        // Full outline for everyone; video/content only for free previews
+        // or enrolled students (decided on the server).
+        const [{ data: sectionData }, { data: lectureData }] = await Promise.all([
+          supabase
+            .from('course_sections')
+            .select('id, title, position')
+            .eq('course_id', course.id)
+            .order('position'),
+          supabase.rpc('get_course_lectures', { p_course_id: course.id }),
+        ])
 
         if (sectionData?.length) {
-          // Full outline for everyone; video/content only for free previews
-          // or enrolled students (decided on the server).
-          const { data: lectureData } = await supabase
-            .rpc('get_course_lectures', { p_course_id: course.id })
 
           const enriched = sectionData.map(s => ({
             ...s,
@@ -467,8 +477,8 @@ export function StudentCourseView({ course: propCourse, onBack }) {
           }
         }
       }
-      finally { setLoading(false) }
     }
+
     init()
   }, [course?.id, userId, accessVersion])
 
