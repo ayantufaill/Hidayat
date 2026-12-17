@@ -15,6 +15,7 @@ import { CourseDiscussion } from './components/CourseDiscussion'
 import { LectureResources } from './components/LectureResources'
 import { LectureProgressButton } from './components/LectureProgressButton'
 import { ProtectedVideoPlayer, YouTubeEmbed } from './components/LectureVideoPlayer'
+import { enrollInFreeCourse } from './services/enrollmentService'
 import { personalBrandingCourse } from './data/personalBrandingCourse'
 import { FileText, CheckCircle, XCircle, PlayCircle, Download, Megaphone, FolderOpen, MessageSquare, BookOpen, Video, Lock, Smartphone, GraduationCap , Clock, Play } from 'lucide-react'
 
@@ -279,6 +280,8 @@ export function StudentCourseView({ course: propCourse, onBack }) {
   const [enrolling, setEnrolling] = useState(false)
   const [enrollError, setEnrollError] = useState(null)
   const [enrollSuccess, setEnrollSuccess] = useState(false)
+  // Bumped after enrolling, to reload lectures with their videos unlocked.
+  const [accessVersion, setAccessVersion] = useState(0)
   const [checkingEnrollment, setCheckingEnrollment] = useState(true)
 
   // Payment state
@@ -467,7 +470,7 @@ export function StudentCourseView({ course: propCourse, onBack }) {
       finally { setLoading(false) }
     }
     init()
-  }, [course?.id, userId])
+  }, [course?.id, userId, accessVersion])
 
   // Sync active lecture when URL paramLectureId changes (e.g. browser back/forward)
   useEffect(() => {
@@ -508,81 +511,25 @@ export function StudentCourseView({ course: propCourse, onBack }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [resumeEnroll, userId, course?.id, checkingEnrollment])
 
+  // Free courses: the server enrols the student as active straight away
+  // (sql/lms_enrolment_2026-12-18.sql), then we reload the lectures so the
+  // videos unlock without a page refresh.
   const enrollFree = async () => {
     setEnrolling(true); setEnrollError(null)
-    if (!userId) {
-      setEnrollError('Please log in before enrolling.')
-      setEnrolling(false)
+    const res = await enrollInFreeCourse(course.id)
+    setEnrolling(false)
+    if (!res.ok) {
+      setEnrollError(res.error)
       return
     }
-    try {
-      let { data: studentRow } = await supabase
-        .from('students')
-        .select('id')
-        .eq('profile_id', userId)
-        .maybeSingle()
-
-      if (!studentRow) {
-        // Automatically create a student record for authenticated user if not existing
-        const enrollmentNum = 'STD-' + new Date().getFullYear() + '-' + Math.floor(Math.random() * 90000 + 10000)
-        const { data: newStudent } = await supabase
-          .from('students')
-          .insert({
-            profile_id: userId,
-            enrollment_number: enrollmentNum,
-            status: 'active',
-            enrollment_date: new Date().toISOString().split('T')[0],
-          })
-          .select('id')
-          .maybeSingle()
-
-        if (newStudent) {
-          studentRow = newStudent
-          setStudentId(newStudent.id)
-        }
-      }
-
-      if (!studentRow) {
-        throw new Error('Please log in before enrolling.')
-      }
-
-      const { data: existing } = await supabase
-        .from('short_course_enrollments')
-        .select('id, status')
-        .eq('course_id', course.id)
-        .eq('student_id', studentRow.id)
-        .limit(1)
-        .maybeSingle()
-
-      if (existing) {
-        if (existing.status === 'pending') setPendingEnrollment(true)
-        else setEnrolled(true)
-        return
-      }
-
-      const { error: eErr } = await supabase.from('short_course_enrollments').insert({
-        course_id: course.id,
-        student_id: studentRow.id,
-        enrolled_at: new Date().toISOString().split('T')[0],
-        status: 'pending',
-      })
-
-      if (eErr) {
-        if (eErr.code === '23505' || eErr.message?.includes('duplicate')) {
-          setPendingEnrollment(true)
-          return
-        }
-        throw eErr
-      }
-
+    if (res.status === 'pending') {
       setPendingEnrollment(true)
-      setEnrollSuccess(true)
-      setTimeout(() => setEnrollSuccess(false), 5000)
-    } catch (err) {
-      setEnrollError(err.message)
-    } finally {
-      setEnrolling(false)
+      return
     }
+    setEnrolled(true)
+    setEnrollSuccess(true)
+    setTimeout(() => setEnrollSuccess(false), 5000)
+    setAccessVersion((v) => v + 1)
   }
 
   const handlePaymentSubmit = async ({ transactionId, paymentMethod }) => {
@@ -868,7 +815,9 @@ export function StudentCourseView({ course: propCourse, onBack }) {
             <div className="bg-green-50 border border-green-200 rounded-xl p-4 text-sm text-green-700">
               {invoice
                 ? 'Payment submitted successfully! Your invoice has been generated. An admin will verify your payment shortly.'
-                : 'Enrollment request submitted! An admin will approve your access shortly.'}
+                : enrolled
+                  ? 'You are enrolled. All lectures are now open.'
+                  : 'Enrollment request submitted! An admin will approve your access shortly.'}
             </div>
           )}
 
