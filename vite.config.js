@@ -14,7 +14,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           vendor: ['react', 'react-dom', 'react-router-dom'],
-          ui: ['framer-motion', 'lucide-react', 'class-variance-authority', 'clsx', 'tailwind-merge'],
+          ui: ['framer-motion', 'class-variance-authority', 'clsx', 'tailwind-merge'],
           supabase: ['@supabase/supabase-js'],
           state: ['zustand', 'fuse.js'],
         },
@@ -25,6 +25,6 @@ export default defineConfig({
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
-    exclude: [...configDefaults.exclude, 'supabase/**'],
+    exclude: [...configDefaults.exclude, 'supabase/**', '.claude/**'],
   },
 })

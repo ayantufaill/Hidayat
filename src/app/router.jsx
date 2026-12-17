@@ -6,20 +6,20 @@ import ResetPasswordPage from './ResetPasswordPage'
 import ProtectedRoute from './ProtectedRoute'
 import FeatureFlagGuard from './FeatureFlagGuard'
 import HomePage from './HomePage'
-import Dashboard from './Dashboard'
+const Dashboard = lazy(() => import('./Dashboard'))
 import PublicTopNav from './PublicTopNav'
 import AuthenticatedLayout from './AuthenticatedLayout'
 import { useRole } from './RoleProvider'
 
 // Module imports
-import DarsENizamiModule from '../modules/dars-e-nizami'
-import HifzModule from '../modules/hifz'
-import NazraModule from '../modules/nazra'
-import ShortCoursesModule from '../modules/short-courses'
-import DarulIftaModule from '../modules/darul-ifta'
-import ResearchCenterModule from '../modules/research-center'
-import WazifaModule from '../modules/wazifa'
-import ThemeShowcase from './ThemeShowcase'
+const DarsENizamiModule = lazy(() => import('../modules/dars-e-nizami'))
+const HifzModule = lazy(() => import('../modules/hifz'))
+const NazraModule = lazy(() => import('../modules/nazra'))
+const ShortCoursesModule = lazy(() => import('../modules/short-courses'))
+const DarulIftaModule = lazy(() => import('../modules/darul-ifta'))
+const ResearchCenterModule = lazy(() => import('../modules/research-center'))
+const WazifaModule = lazy(() => import('../modules/wazifa'))
+const ThemeShowcase = lazy(() => import('./ThemeShowcase'))
 
 // Lazy-loaded public pages
 const CertificateVerifyPage = lazy(() => import('../modules/short-courses/CertificateVerifyPage'))
@@ -39,14 +39,14 @@ const EventsPage = lazy(() => import('../modules/institution/EventsPage'))
 const ContactPage = lazy(() => import('../modules/institution/ContactPage'))
 const PrivacyPolicyPage = lazy(() => import('../modules/institution/PrivacyPolicyPage'))
 const TermsOfServicePage = lazy(() => import('../modules/institution/TermsOfServicePage'))
-import StudentReportsModule from '../modules/reports'
-import StudentAdminModule from '../modules/student-admin'
-import ScholarAdminModule from '../modules/scholar-admin'
-import ArticlesPage from '../modules/articles'
-import DownloadsPage from '../modules/downloads'
-import FatwaPlatformModule from '../modules/fatwa-platform'
-import AdminDashboard from '../modules/admin-dashboard'
-import AuditLogViewer from '../modules/admin-dashboard/AuditLogViewer'
+const StudentReportsModule = lazy(() => import('../modules/reports'))
+const StudentAdminModule = lazy(() => import('../modules/student-admin'))
+const ScholarAdminModule = lazy(() => import('../modules/scholar-admin'))
+const ArticlesPage = lazy(() => import('../modules/articles'))
+const DownloadsPage = lazy(() => import('../modules/downloads'))
+const FatwaPlatformModule = lazy(() => import('../modules/fatwa-platform'))
+const AdminDashboard = lazy(() => import('../modules/admin-dashboard'))
+const AuditLogViewer = lazy(() => import('../modules/admin-dashboard/AuditLogViewer'))
 
 /**
  * PublicShell — top navbar for public marketing and institutional pages.
@@ -56,7 +56,8 @@ function PublicShell({ children }) {
     <div className="min-h-screen flex flex-col bg-background">
       <PublicTopNav />
       <main className="flex-1">
-        {children}
+        {/* Modules load on demand; keep the navbar visible while they do. */}
+        <Suspense fallback={<PageFallback />}>{children}</Suspense>
       </main>
     </div>
   )
@@ -89,6 +90,8 @@ function ContentRoute({ children }) {
 
 export default function AppRouter() {
   return (
+    // Catch-all boundary for lazily loaded modules outside PublicShell (admin, dashboard).
+    <Suspense fallback={<PageFallback />}>
     <Routes>
       {/* Home page — public landing accessible to everyone (guests + authenticated) */}
       <Route path="/" element={<HomePage />} />
@@ -288,5 +291,6 @@ export default function AppRouter() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   )
 }
