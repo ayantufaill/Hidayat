@@ -162,12 +162,25 @@ END $$;
 -- for any table; otherwise undo that table's rewrite and leave it as it was.
 DO $$
 DECLARE
-  baseline int := pg_temp.rls_recursion_errors();
+  baseline int;
   tbl name;
   n int;
   changed int := 0;
   skipped text[] := '{}';
+  r text;
 BEGIN
+  -- The safety check needs to act as anon and authenticated. If it cannot,
+  -- it would silently find nothing, so stop instead of rewriting blind.
+  FOREACH r IN ARRAY ARRAY['authenticated', 'anon'] LOOP
+    BEGIN
+      EXECUTE format('SET LOCAL ROLE %I', r);
+      RESET ROLE;
+    EXCEPTION WHEN OTHERS THEN
+      RAISE EXCEPTION 'lms_performance: cannot switch to role % (%). Run this file as postgres or supabase_admin.', r, SQLERRM;
+    END;
+  END LOOP;
+
+  baseline := pg_temp.rls_recursion_errors();
   FOR tbl IN
     SELECT DISTINCT tablename FROM pg_policies WHERE schemaname = 'public' ORDER BY 1
   LOOP
