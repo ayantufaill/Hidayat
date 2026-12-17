@@ -73,3 +73,6 @@ scripts/*.sql
 
 # Local Claude Code tooling
 .claude/
+
+# Load-test access tokens (never commit)
+loadtest/tokens*.json
