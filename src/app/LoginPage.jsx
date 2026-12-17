@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { sanitizeReturnTo, rememberReturnTo, consumeReturnTo } from '../lib/returnTo'
 import { motion } from 'framer-motion'
 import { Mail, Lock, User, Eye, EyeOff } from 'lucide-react'
 import { supabase } from '../lib/supabase'
@@ -27,8 +28,14 @@ export default function LoginPage() {
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
 
-  // Where to redirect after login (from session guard or deep link)
-  const returnTo = searchParams.get('returnTo') || '/dashboard'
+  // Where to redirect after login (from session guard or deep link).
+  // Only same-site paths are accepted. It is also remembered so Google sign-in
+  // and email confirmation (which return via /auth/callback) can come back here.
+  const requestedReturnTo = sanitizeReturnTo(searchParams.get('returnTo'))
+  const returnTo = requestedReturnTo || '/dashboard'
+  useEffect(() => {
+    if (requestedReturnTo) rememberReturnTo(requestedReturnTo)
+  }, [requestedReturnTo])
 
   async function handleSignIn(e) {
     e.preventDefault()
@@ -38,7 +45,10 @@ export default function LoginPage() {
     try {
       const { error: signInError } = await supabase.auth.signInWithPassword({ email, password })
       if (signInError) setError(signInError.message)
-      else navigate(returnTo)
+      else {
+        consumeReturnTo()
+        navigate(returnTo)
+      }
     } catch (err) {
       setError(err.message)
     } finally {

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
-import { Link, useParams, useNavigate } from 'react-router-dom'
+import { Link, useParams, useNavigate, useLocation, useSearchParams } from 'react-router-dom'
+import { loginUrlFor } from '../../lib/returnTo'
 import { supabase } from '../../lib/supabase'
 import { useRole } from '../../app/RoleProvider'
 import { Button, Input, Label, Spinner, Modal } from '../../shared/ui'
@@ -533,6 +534,8 @@ function LectureDetails({ lecture, courseId, studentId, enrolled }) {
 export function StudentCourseView({ course: propCourse, onBack }) {
   const { courseId: paramCourseId, lectureId: paramLectureId } = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
+  const [searchParams, setSearchParams] = useSearchParams()
   const { userId, role } = useRole()
   const isAdmin = role === 'admin'
 
@@ -755,7 +758,9 @@ export function StudentCourseView({ course: propCourse, onBack }) {
   const handleEnroll = () => {
     if (enrolling || pendingEnrollment || enrolled) return
     if (!userId) {
-      setEnrollError('Please log in before enrolling.')
+      // Visitors browse freely; we ask them to log in only when they enrol.
+      // After login they come back here and enrolment continues (?enroll=1).
+      navigate(loginUrlFor(`${location.pathname}?enroll=1`))
       return
     }
     if (!course.is_free && course.fee) {
@@ -764,6 +769,17 @@ export function StudentCourseView({ course: propCourse, onBack }) {
       enrollFree()
     }
   }
+
+  // Back from login with ?enroll=1: continue the enrolment the visitor started.
+  const resumeEnroll = searchParams.get('enroll') === '1'
+  useEffect(() => {
+    if (!resumeEnroll || !userId || !course || checkingEnrollment) return
+    const next = new URLSearchParams(searchParams)
+    next.delete('enroll')
+    setSearchParams(next, { replace: true })
+    handleEnroll()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resumeEnroll, userId, course?.id, checkingEnrollment])
 
   const enrollFree = async () => {
     setEnrolling(true); setEnrollError(null)

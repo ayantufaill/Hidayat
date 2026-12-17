@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { CheckCircle, XCircle, Loader2 } from 'lucide-react'
 import Logo from './Logo'
+import { consumeReturnTo } from '../lib/returnTo'
 
 /**
  * /auth/callback — Landing page for email verification links.
@@ -48,7 +49,8 @@ export default function AuthCallbackPage() {
       // Check if the current action is a password recovery flow
       const requestedType = searchParams.get('type') || hashParams.get('type') || 'signup'
       const isRecovery = requestedType === 'recovery'
-      const redirectUrl = isRecovery ? '/reset-password' : '/'
+      // Send the user back to where they were (e.g. the course they tried to enrol in).
+      const redirectUrl = isRecovery ? '/reset-password' : (consumeReturnTo() || '/')
 
       // Custom self-hosted email template flow. The email lands directly on
       // this frontend route and supplies GoTrue's hashed one-time token. Calling
