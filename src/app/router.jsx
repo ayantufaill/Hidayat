@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
 import LoginPage from './LoginPage'
 import AuthCallbackPage from './AuthCallbackPage'
@@ -6,6 +6,7 @@ import ResetPasswordPage from './ResetPasswordPage'
 import ProtectedRoute from './ProtectedRoute'
 import FeatureFlagGuard from './FeatureFlagGuard'
 import HomePage from './HomePage'
+import NotFoundPage from './NotFoundPage'
 const Dashboard = lazy(() => import('./Dashboard'))
 import PublicTopNav from './PublicTopNav'
 import AuthenticatedLayout from './AuthenticatedLayout'
@@ -289,7 +290,7 @@ export default function AppRouter() {
         }
       />
 
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<ContentRoute><NotFoundPage /></ContentRoute>} />
     </Routes>
     </Suspense>
   )

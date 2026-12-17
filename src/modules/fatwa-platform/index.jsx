@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, Link, useLocation } from 'react-router-dom'
+import { Routes, Route, Link, useLocation, Navigate } from 'react-router-dom'
 import { Heart } from 'lucide-react'
 import { useLocalSavedFatwas } from './hooks/useLocalSavedFatwas'
 import { useRole } from '../../app/RoleProvider'
@@ -71,6 +71,8 @@ export default function FatwaPlatformModule() {
           <Route path="analytics" element={<RequireRole roles={['admin']}><SearchAnalytics /></RequireRole>} />
           <Route path="import" element={<RequireRole roles={['admin']}><BulkImport /></RequireRole>} />
           <Route path="categories" element={<AllCategoriesPage />} />
+          {/* Old address still linked from outside the site */}
+          <Route path="browse" element={<Navigate to="../categories" replace />} />
           <Route path="category/:cat1" element={<CategoryPage />} />
           <Route path="category/:cat1/:cat2" element={<CategoryPage />} />
           <Route path="category/:cat1/:cat2/:cat3" element={<CategoryPage />} />
