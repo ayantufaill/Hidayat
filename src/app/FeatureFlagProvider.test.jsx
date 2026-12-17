@@ -99,7 +99,7 @@ describe('FeatureFlagProvider', () => {
     expect(screen.getByTestId('student_reports')).toHaveTextContent('disabled')
   })
 
-  it('should initialize with default flags when no data is returned', async () => {
+  it('should keep every module enabled when no flag rows are returned', async () => {
     // Mock the select query to return empty data
     const mockSelect = vi.fn().mockResolvedValue({
       data: [],
@@ -130,14 +130,15 @@ describe('FeatureFlagProvider', () => {
       expect(screen.getByTestId('loading')).toHaveTextContent('loaded')
     })
 
-    // All flags should be disabled (default state)
-    expect(screen.getByTestId('dars_e_nizami')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('hifz')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('nazra')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('short_courses')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('darul_ifta')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('research_center')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('wazifa')).toHaveTextContent('disabled')
-    expect(screen.getByTestId('student_reports')).toHaveTextContent('disabled')
+    // With no rows in feature_flags, every module stays on: the defaults were
+    // switched to enabled on 2026-10-07 (commit 282c9fd) so the site works without flag rows.
+    expect(screen.getByTestId('dars_e_nizami')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('hifz')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('nazra')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('short_courses')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('darul_ifta')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('research_center')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('wazifa')).toHaveTextContent('enabled')
+    expect(screen.getByTestId('student_reports')).toHaveTextContent('enabled')
   })
 })
