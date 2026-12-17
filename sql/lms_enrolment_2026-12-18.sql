@@ -90,6 +90,57 @@ $$;
 REVOKE EXECUTE ON FUNCTION public.enroll_in_free_course(uuid) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.enroll_in_free_course(uuid) TO authenticated;
 
+-- ─── One payment, one enrolment ────────────────────────────────────────
+-- A student could copy someone else's EasyPaisa/NayaPay transaction ID
+-- (or reuse their own) to claim a second payment. A transaction ID may now
+-- appear on only one invoice that is not rejected. Spaces, dashes and
+-- letter case are ignored when comparing. Existing duplicates are left
+-- alone (a unique index would fail on them); new ones are refused.
+
+CREATE OR REPLACE FUNCTION public.normalize_transaction_id(p text)
+RETURNS text LANGUAGE sql IMMUTABLE AS $$
+  SELECT upper(regexp_replace(COALESCE(p, ''), '[\s\-_.]', '', 'g'));
+$$;
+
+CREATE INDEX IF NOT EXISTS idx_payment_invoices_txn_normalized
+  ON public.payment_invoices (public.normalize_transaction_id(transaction_id));
+
+CREATE OR REPLACE FUNCTION public.trg_payment_invoices_unique_txn()
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE v_txn text := public.normalize_transaction_id(NEW.transaction_id);
+BEGIN
+  IF NEW.status = 'rejected' THEN RETURN NEW; END IF;
+  -- Staff reviewing an existing invoice (pending -> verified) is not
+  -- re-checked, so old duplicates do not block the review screen.
+  IF TG_OP = 'UPDATE'
+     AND NEW.transaction_id IS NOT DISTINCT FROM OLD.transaction_id
+     AND OLD.status <> 'rejected' THEN
+    RETURN NEW;
+  END IF;
+  IF length(v_txn) < 4 THEN
+    RAISE EXCEPTION 'Please enter the full transaction ID from your payment receipt.' USING ERRCODE = '23514';
+  END IF;
+  -- Two students submitting the same ID at the same moment: one waits.
+  PERFORM pg_advisory_xact_lock(hashtext('hidayat_txn:' || v_txn));
+  IF EXISTS (
+    SELECT 1 FROM public.payment_invoices i
+    WHERE public.normalize_transaction_id(i.transaction_id) = v_txn
+      AND i.status <> 'rejected'
+      AND i.id <> NEW.id
+  ) THEN
+    RAISE EXCEPTION 'This transaction ID has already been used for another payment. Please check it, or contact us if you think this is a mistake.'
+      USING ERRCODE = '23505';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION public.trg_payment_invoices_unique_txn() FROM PUBLIC, anon, authenticated;
+
+DROP TRIGGER IF EXISTS payment_invoices_unique_txn ON public.payment_invoices;
+CREATE TRIGGER payment_invoices_unique_txn
+  BEFORE INSERT OR UPDATE OF transaction_id, status ON public.payment_invoices
+  FOR EACH ROW EXECUTE FUNCTION public.trg_payment_invoices_unique_txn();
+
 COMMIT;
 
 NOTIFY pgrst, 'reload schema';
