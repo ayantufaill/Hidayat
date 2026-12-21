@@ -1,6 +1,6 @@
 import { CheckCircle2 } from 'lucide-react'
 import { useState } from 'react'
-import { supabase } from '../../lib/supabase'
+import { addScholar } from './services/scholarAdminService'
 import { Button, Input, Label, Textarea, Badge, Spinner } from '../../shared/ui'
 
 /**
@@ -42,19 +42,12 @@ function TagListEditor({ label, placeholder, items, onChange }) {
 }
 
 /**
- * ScholarForm — Admin creates a new scholar.
+ * ScholarForm — Admin adds a scholar or mufti.
  *
- * Flow:
- *  1. Admin fills in all scholar details including the scholar's email.
- *  2. On submit:
- *     a. A Supabase Auth user is invited via signUp (password set by scholar later).
- *        If the email already has an account, we look up the existing profile.
- *     b. A `profiles` row is upserted with role = 'scholar'.
- *     c. A `scholars` row is inserted linked to that profile.
- *
- * Because the Supabase Admin API (createUser) requires the service role key
- * which must never be exposed to the frontend, we use supabase.auth.signUp
- * with a random temporary password. The scholar resets it via "Forgot Password".
+ * The server function admin_add_scholar finds the account by email, sets its
+ * role and saves the scholar details in one step (admin only). If the email
+ * has no account yet, a login is created first and the scholar is emailed a
+ * link to set their password. See services/scholarAdminService.js.
  */
 export function ScholarForm({ onComplete }) {
   // Identity
@@ -82,86 +75,17 @@ export function ScholarForm({ onComplete }) {
     if (!fullName.trim() || !email.trim()) return
     setSaving(true); setError(null)
 
-    try {
-      const { data: adminUser } = await supabase.auth.getUser()
+    const contact = {}
+    if (email.trim()) contact.email = email.trim()
+    if (phone.trim()) contact.phone = phone.trim()
+    if (address.trim()) contact.address = address.trim()
 
-      // ── Step 1: Create auth user via signUp ──────────────────
-      // We use a random strong password; the scholar will reset it.
-      const tempPassword = crypto.randomUUID() + 'Aa1!'
-      const { data: authData, error: signUpErr } = await supabase.auth.signUp({
-        email: email.trim(),
-        password: tempPassword,
-        options: {
-          data: {
-            full_name: fullName.trim(),
-            role,
-          },
-        },
-      })
-
-      let profileId
-
-      if (signUpErr) {
-        // If the user already exists, try to find their profile
-        if (signUpErr.message?.toLowerCase().includes('already registered')) {
-          const { data: existingProfile, error: lookupErr } = await supabase
-            .from('profiles')
-            .select('id')
-            .eq('id', (await supabase.auth.getUser()).data.user?.id)
-            .single()
-
-          // Fall back: search by full_name match (best effort)
-          if (lookupErr || !existingProfile) {
-            throw new Error(`Email already registered. Ask the user to sign in and update their role, or use a different email.`)
-          }
-          profileId = existingProfile.id
-        } else {
-          throw signUpErr
-        }
-      } else {
-        profileId = authData.user?.id
-      }
-
-      if (!profileId) throw new Error('Could not determine profile ID.')
-
-      // ── Step 2: Upsert the profiles row ──────────────────────
-      // The trigger may have already created it; update role + name.
-      const { error: profileErr } = await supabase
-        .from('profiles')
-        .upsert({
-          id: profileId,
-          role,
-          full_name: fullName.trim(),
-          first_name: fullName.trim().split(' ')[0],
-          last_name: fullName.trim().split(' ').slice(1).join(' ') || null,
-        }, { onConflict: 'id' })
-
-      if (profileErr) throw profileErr
-
-      // ── Step 3: Insert the scholars row ──────────────────────
-      const contactInfo = {}
-      if (email.trim()) contactInfo.email = email.trim()
-      if (phone.trim()) contactInfo.phone = phone.trim()
-      if (address.trim()) contactInfo.address = address.trim()
-
-      const { error: scholarErr } = await supabase.from('scholars').insert({
-        profile_id: profileId,
-        title: title.trim() || null,
-        bio: bio.trim() || null,
-        qualifications,
-        specializations,
-        contact_info: contactInfo,
-        employment_status: employmentStatus,
-      })
-
-      if (scholarErr) throw scholarErr
-
-      setCreated({ name: fullName.trim(), email: email.trim() })
-    } catch (err) {
-      setError(err.message)
-    } finally {
-      setSaving(false)
-    }
+    const res = await addScholar({
+      email, fullName, role, title, bio, qualifications, specializations, contact, employmentStatus,
+    })
+    setSaving(false)
+    if (!res.ok) { setError(res.error); return }
+    setCreated({ name: fullName.trim(), email: email.trim(), ...res.data })
   }
 
   // ── Success screen ────────────────────────────────────────
@@ -170,13 +94,14 @@ export function ScholarForm({ onComplete }) {
       <div className="max-w-[1280px] mx-auto px-4 py-6 md:px-6 md:py-8 max-w-lg">
         <div className="bg-white border border-neutral-200 rounded-xl shadow-sm p-6 text-center py-10">
           <CheckCircle2 className="w-10 h-10 mx-auto mb-4 text-primary-600" strokeWidth={1.5} />
-          <h2 className="font-serif text-xl text-primary mb-2">Scholar Added</h2>
+          <h2 className="font-serif text-xl text-primary mb-2">{created.status === 'updated' ? 'Scholar Updated' : 'Scholar Added'}</h2>
           <p className="text-sm text-gray-600 mb-1">
-            <span className="font-semibold">{created.name}</span> has been added as a scholar.
+            <span className="font-semibold">{created.name}</span> is now a {role === 'mufti' ? 'mufti' : 'scholar'}.
           </p>
           <p className="text-xs text-gray-400 mb-6">
-            A confirmation email was sent to <span className="font-mono">{created.email}</span>.
-            They should use "Forgot Password" to set their password on first login.
+            {!created.newAccount && <>They can sign in with their existing account (<span className="font-mono">{created.email}</span>).</>}
+            {created.newAccount && created.linkSent && <>A link to set their password was sent to <span className="font-mono">{created.email}</span>.</>}
+            {created.newAccount && !created.linkSent && <>Their login was created, but the password email could not be sent. Ask them to use "Forgot Password" on the login page with <span className="font-mono">{created.email}</span>.</>}
           </p>
           <div className="flex gap-3 justify-center">
             <Button variant="outline" onClick={() => { setCreated(null); setFullName(''); setEmail(''); setTitle(''); setBio(''); setQualifications([]); setSpecializations([]); setPhone(''); setAddress('') }}>Add Another</Button>

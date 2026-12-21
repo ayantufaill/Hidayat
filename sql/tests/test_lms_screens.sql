@@ -170,3 +170,67 @@ SELECT pg_temp.ok('admin 17: approving again changes nothing',
 SELECT pg_temp.blocked('admin 18: more than 500 at once refused',
   $q$SELECT public.admin_approve_enrollments(ARRAY(SELECT gen_random_uuid() FROM generate_series(1, 501)))$q$);
 RESET ROLE;
+
+-- ── admin_add_scholar ───────────────────────────────────────────────────
+INSERT INTO auth.users (id, email) VALUES
+ ('00000000-0000-0000-0000-0000000000f7', 'New.Scholar@T.pk'),
+ ('00000000-0000-0000-0000-0000000000f8', 'admin2@t.pk')
+ON CONFLICT DO NOTHING;
+UPDATE public.profiles SET role = 'admin' WHERE id = '00000000-0000-0000-0000-0000000000f8';
+
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000b1');
+SET ROLE authenticated;
+SELECT pg_temp.blocked('scholar 1: student cannot add a scholar',
+  $q$SELECT public.admin_add_scholar('new.scholar@t.pk', 'Mufti X')$q$);
+RESET ROLE;
+SELECT pg_temp.ok('scholar 2: account still a student after the student tried',
+  (SELECT role FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000f7') = 'student');
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000c1');
+SET ROLE authenticated;
+SELECT pg_temp.blocked('scholar 3: scholar cannot add a scholar',
+  $q$SELECT public.admin_add_scholar('new.scholar@t.pk', 'Mufti X')$q$);
+RESET ROLE;
+
+SELECT pg_temp.as_user('00000000-0000-0000-0000-0000000000a1');
+SET ROLE authenticated;
+SELECT pg_temp.ok('scholar 4: unknown email reports no_account and changes nothing',
+  public.admin_add_scholar('nobody@t.pk', 'Nobody')->>'status' = 'no_account');
+CREATE TEMP TABLE sc AS SELECT public.admin_add_scholar(
+  '  NEW.scholar@t.pk ', 'Mufti Abdul Rahman', 'mufti', 'Mufti', 'Bio',
+  ARRAY['Dars-e-Nizami'], ARRAY['Fiqh'], '{"phone":"0300"}'::jsonb) AS j;
+SELECT pg_temp.ok('scholar 5: existing account found by email (any case, spaces) and created',
+  (SELECT j->>'status' FROM sc) = 'created'
+  AND (SELECT (j->>'profile_id')::uuid FROM sc) = '00000000-0000-0000-0000-0000000000f7');
+SELECT pg_temp.ok('scholar 6: role, name and scholar details saved',
+  (SELECT role = 'mufti' AND full_name = 'Mufti Abdul Rahman' AND first_name = 'Mufti' AND last_name = 'Abdul Rahman'
+     FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000f7')
+  AND (SELECT title = 'Mufti' AND specializations = ARRAY['Fiqh'] AND contact_info->>'phone' = '0300'
+     FROM public.scholars WHERE profile_id = '00000000-0000-0000-0000-0000000000f7'));
+CREATE TEMP TABLE sc2 AS SELECT public.admin_add_scholar('new.scholar@t.pk', 'Mufti Abdul Rahman', 'scholar') AS j;
+SELECT pg_temp.ok('scholar 7: running again updates the same scholar, no duplicate',
+  (SELECT j->>'status' FROM sc2) = 'updated'
+  AND (SELECT count(*) FROM public.scholars WHERE profile_id = '00000000-0000-0000-0000-0000000000f7') = 1
+  AND (SELECT role FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000f7') = 'scholar');
+SELECT pg_temp.blocked('scholar 8: an admin account is never changed',
+  $q$SELECT public.admin_add_scholar('admin2@t.pk', 'Someone')$q$);
+SELECT pg_temp.ok('scholar 9: the other admin is still admin and the caller still admin',
+  (SELECT role FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000f8') = 'admin'
+  AND (SELECT role FROM public.profiles WHERE id = '00000000-0000-0000-0000-0000000000a1') = 'admin');
+SELECT pg_temp.blocked('scholar 10: role admin refused',
+  $q$SELECT public.admin_add_scholar('new.scholar@t.pk', 'X', 'admin')$q$);
+SELECT pg_temp.blocked('scholar 11: bad email refused',
+  $q$SELECT public.admin_add_scholar('not-an-email', 'X')$q$);
+SELECT pg_temp.blocked('scholar 12: empty name refused',
+  $q$SELECT public.admin_add_scholar('new.scholar@t.pk', '   ')$q$);
+RESET ROLE;
+SELECT pg_temp.as_user(NULL);
+SET ROLE anon;
+SELECT pg_temp.blocked('scholar 13: visitors cannot call it',
+  $q$SELECT public.admin_add_scholar('new.scholar@t.pk', 'X')$q$);
+RESET ROLE;
+
+-- ── request time limits ─────────────────────────────────────────────────
+SELECT pg_temp.ok('limits 1: visitors and signed-in users have a statement time limit',
+  (SELECT count(*) FROM pg_db_role_setting s JOIN pg_roles ro ON ro.oid = s.setrole
+    WHERE ro.rolname IN ('anon', 'authenticated') AND s.setdatabase = 0
+      AND EXISTS (SELECT 1 FROM unnest(s.setconfig) c WHERE c LIKE 'statement_timeout=%')) = 2);

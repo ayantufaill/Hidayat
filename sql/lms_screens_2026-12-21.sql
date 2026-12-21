@@ -290,3 +290,127 @@ GRANT EXECUTE ON FUNCTION public.admin_search_students(uuid, text) TO authentica
 COMMIT;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ─── Admin: add a scholar or mufti ─────────────────────────────────────
+-- Replaces the browser doing signUp + profile upsert + scholars insert as
+-- three separate steps. That flow had two bugs: when the email was already
+-- registered it looked up the ADMIN's own profile and changed the admin's
+-- role to scholar; and when sign-up auto-confirms, the browser switched to
+-- the new user's session halfway through, so the role change was refused.
+--
+-- This function does the role change and the scholars row in one
+-- transaction, admin only. If no account exists for the email it returns
+-- {"status":"no_account"}; the admin screen then creates the account (with
+-- a separate client that does not touch the admin's session) and calls
+-- again. It never changes an admin account.
+CREATE OR REPLACE FUNCTION public.admin_add_scholar(
+  p_email             text,
+  p_full_name         text,
+  p_role              text    DEFAULT 'scholar',
+  p_title             text    DEFAULT NULL,
+  p_bio               text    DEFAULT NULL,
+  p_qualifications    text[]  DEFAULT '{}',
+  p_specializations   text[]  DEFAULT '{}',
+  p_contact           jsonb   DEFAULT '{}'::jsonb,
+  p_employment_status text    DEFAULT 'active'
+)
+RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+DECLARE
+  v_email   text := lower(btrim(COALESCE(p_email, '')));
+  v_name    text := btrim(COALESCE(p_full_name, ''));
+  v_uid     uuid;
+  v_current text;
+  v_scholar uuid;
+  v_status  text;
+BEGIN
+  IF NOT COALESCE(public.is_admin(), false) THEN
+    RAISE EXCEPTION 'Only an admin can add scholars' USING ERRCODE = '42501';
+  END IF;
+  IF v_email !~ '^[^@[:space:]]+@[^@[:space:]]+\.[^@[:space:]]+$' OR length(v_email) > 320 THEN
+    RAISE EXCEPTION 'Enter a valid email address' USING ERRCODE = '22023';
+  END IF;
+  IF v_name = '' OR length(v_name) > 200 THEN
+    RAISE EXCEPTION 'Enter the scholar''s full name (up to 200 characters)' USING ERRCODE = '22023';
+  END IF;
+  IF p_role IS NULL OR p_role NOT IN ('scholar', 'mufti') THEN
+    RAISE EXCEPTION 'Role must be scholar or mufti' USING ERRCODE = '22023';
+  END IF;
+  IF p_employment_status IS NULL OR p_employment_status NOT IN ('active', 'inactive') THEN
+    RAISE EXCEPTION 'Status must be active or inactive' USING ERRCODE = '22023';
+  END IF;
+  IF p_contact IS NOT NULL AND jsonb_typeof(p_contact) <> 'object' THEN
+    RAISE EXCEPTION 'Contact details are not valid' USING ERRCODE = '22023';
+  END IF;
+
+  SELECT id INTO v_uid FROM auth.users WHERE lower(email) = v_email LIMIT 1;
+  IF v_uid IS NULL THEN
+    RETURN jsonb_build_object('status', 'no_account');
+  END IF;
+
+  PERFORM pg_advisory_xact_lock(hashtextextended('admin_add_scholar:' || v_uid::text, 0));
+
+  SELECT role INTO v_current FROM public.profiles WHERE id = v_uid;
+  IF v_current = 'admin' THEN
+    RAISE EXCEPTION 'This email belongs to an admin account. Its role was not changed.' USING ERRCODE = '22023';
+  END IF;
+
+  IF NOT FOUND THEN
+    INSERT INTO public.profiles (id, role, full_name, first_name, last_name)
+    VALUES (v_uid, p_role, v_name, split_part(v_name, ' ', 1),
+            NULLIF(btrim(substr(v_name, length(split_part(v_name, ' ', 1)) + 1)), ''));
+  ELSE
+    UPDATE public.profiles
+       SET role = p_role, full_name = v_name,
+           first_name = split_part(v_name, ' ', 1),
+           last_name = NULLIF(btrim(substr(v_name, length(split_part(v_name, ' ', 1)) + 1)), '')
+     WHERE id = v_uid;
+  END IF;
+
+  SELECT id INTO v_scholar FROM public.scholars WHERE profile_id = v_uid ORDER BY created_at LIMIT 1;
+  IF v_scholar IS NULL THEN
+    INSERT INTO public.scholars (profile_id, title, bio, qualifications, specializations, contact_info, employment_status)
+    VALUES (v_uid, NULLIF(btrim(p_title), ''), NULLIF(btrim(p_bio), ''),
+            COALESCE(p_qualifications, '{}'), COALESCE(p_specializations, '{}'),
+            COALESCE(p_contact, '{}'::jsonb), p_employment_status)
+    RETURNING id INTO v_scholar;
+    v_status := 'created';
+  ELSE
+    UPDATE public.scholars
+       SET title = NULLIF(btrim(p_title), ''), bio = NULLIF(btrim(p_bio), ''),
+           qualifications = COALESCE(p_qualifications, '{}'),
+           specializations = COALESCE(p_specializations, '{}'),
+           contact_info = COALESCE(p_contact, '{}'::jsonb),
+           employment_status = p_employment_status
+     WHERE id = v_scholar;
+    v_status := 'updated';
+  END IF;
+
+  RETURN jsonb_build_object('status', v_status, 'profile_id', v_uid, 'scholar_id', v_scholar);
+END;
+$$;
+
+REVOKE EXECUTE ON FUNCTION public.admin_add_scholar(text, text, text, text, text, text[], text[], jsonb, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_add_scholar(text, text, text, text, text, text[], text[], jsonb, text) TO authenticated;
+
+-- ─── Request time limits ───────────────────────────────────────────────
+-- One slow query must not hold a database connection for minutes while
+-- thousands of students wait. PostgREST (v12+) applies these per request.
+-- Hosted Supabase already uses 3s for visitors and 8s for signed-in users;
+-- a limit already set on the server is left as it is.
+DO $$
+DECLARE r record;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES ('anon', '3s'), ('authenticated', '8s')) AS t(role_name, limit_value) LOOP
+    IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = r.role_name)
+       AND NOT EXISTS (
+         SELECT 1 FROM pg_db_role_setting s JOIN pg_roles ro ON ro.oid = s.setrole
+          WHERE ro.rolname = r.role_name AND s.setdatabase = 0
+            AND EXISTS (SELECT 1 FROM unnest(s.setconfig) c WHERE c LIKE 'statement_timeout=%'))
+    THEN
+      EXECUTE format('ALTER ROLE %I SET statement_timeout = %L', r.role_name, r.limit_value);
+      RAISE NOTICE 'statement_timeout for % set to %', r.role_name, r.limit_value;
+    ELSE
+      RAISE NOTICE 'statement_timeout for % left unchanged', r.role_name;
+    END IF;
+  END LOOP;
+END $$;
