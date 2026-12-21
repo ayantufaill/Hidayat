@@ -3,8 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { BookOpen, Award, Clock, PlayCircle, GraduationCap, Download, Play, Sparkles } from 'lucide-react'
 import { useRole } from '../../app/RoleProvider'
-import { supabase } from '../../lib/supabase'
-import { getStudentDashboardData, getRecentActivity } from './services/progressService'
+import { loadStudentDashboard } from './services/dashboardService'
 import { CourseProgressBar } from './components/CourseProgressBar'
 import { Button, Spinner, EmptyState, Badge, DashboardSkeleton } from '../../shared/ui'
 
@@ -14,12 +13,12 @@ import { Button, Spinner, EmptyState, Badge, DashboardSkeleton } from '../../sha
 export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
   const navigate = useNavigate()
   const { userId } = useRole()
-  const [studentId, setStudentId] = useState(null)
   const [dashData, setDashData] = useState({ active: [], completed: [] })
   const [activity, setActivity] = useState([])
   const [certificates, setCertificates] = useState([])
   const [continueData, setContinueData] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(null)
 
   useEffect(() => {
     if (userId) loadDashboard()
@@ -27,62 +26,13 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
 
   const loadDashboard = async () => {
     setLoading(true)
-    try {
-      // Get student ID
-      const { data: student } = await supabase
-        .from('students')
-        .select('id')
-        .eq('profile_id', userId)
-        .single()
-
-      if (!student) { setLoading(false); return }
-      setStudentId(student.id)
-
-      // Load all dashboard data in parallel
-      const [dash, activityData, certData] = await Promise.all([
-        getStudentDashboardData(student.id),
-        getRecentActivity(student.id, 5),
-        supabase
-          .from('certificates')
-          .select('id, certificate_number, course_title, issued_at, pdf_url')
-          .eq('student_id', student.id)
-          .order('issued_at', { ascending: false })
-          .limit(10),
-      ])
-
-      setDashData(dash)
-      setActivity(activityData)
-      setCertificates(certData.data || [])
-
-      // Load "continue where you left off" — most recent partially-watched lecture
-      const { data: lastWatched } = await supabase
-        .from('course_progress')
-        .select(`
-          lecture_id, watch_percent, course_id, completed_at,
-          course_lectures:lecture_id (id, title, section_id, video_url),
-          short_courses:course_id (id, title, thumbnail_url)
-        `)
-        .eq('student_id', student.id)
-        .is('completed_at', null)
-        .gt('watch_percent', 0)
-        .order('created_at', { ascending: false })
-        .limit(1)
-        .maybeSingle()
-
-      if (lastWatched && lastWatched.course_lectures && lastWatched.short_courses) {
-        setContinueData({
-          lectureTitle: lastWatched.course_lectures.title,
-          courseTitle: lastWatched.short_courses.title,
-          courseId: lastWatched.course_id,
-          watchPercent: lastWatched.watch_percent,
-          course: lastWatched.short_courses,
-        })
-      }
-    } catch (err) {
-      console.error('Dashboard load error:', err)
-    } finally {
-      setLoading(false)
-    }
+    const res = await loadStudentDashboard()
+    setDashData({ active: res.data.active, completed: res.data.completed })
+    setActivity(res.data.activity)
+    setCertificates(res.data.certificates)
+    setContinueData(res.data.continue)
+    setLoadError(res.ok ? null : res.error)
+    setLoading(false)
   }
 
   if (loading) {
@@ -93,6 +43,11 @@ export function StudentDashboard({ onSelectCourse, onBrowseCourses }) {
 
   return (
     <div className="space-y-8">
+      {loadError && (
+        <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700 dark:border-red-900/40 dark:bg-red-950/30 dark:text-red-300">
+          {loadError}
+        </div>
+      )}
       {/* Quick Stats Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <StatCard icon={BookOpen} label="Enrolled" value={dashData.active.length} color="primary" />
