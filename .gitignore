@@ -24,6 +24,8 @@ hidayat design/
 *.md
 *.txt
 TASK_*.md
+# The ops runbook belongs in the repository (docs/work-log.md stays local)
+!docs/RUNBOOK.md
 
 # Editor
 .vscode/

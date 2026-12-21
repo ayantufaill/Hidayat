@@ -287,9 +287,6 @@ GRANT EXECUTE ON FUNCTION public.admin_list_enrollments(uuid, text, text, int, i
 GRANT EXECUTE ON FUNCTION public.admin_approve_enrollments(uuid[]) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.admin_search_students(uuid, text) TO authenticated;
 
-COMMIT;
-
-NOTIFY pgrst, 'reload schema';
 
 -- ─── Admin: add a scholar or mufti ─────────────────────────────────────
 -- Replaces the browser doing signUp + profile upsert + scholars insert as
@@ -414,3 +411,7 @@ BEGIN
     END IF;
   END LOOP;
 END $$;
+
+COMMIT;
+
+NOTIFY pgrst, 'reload schema';
